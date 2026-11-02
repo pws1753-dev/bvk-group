@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -13,6 +14,7 @@ import { JsonLd, organisationSchema, websiteSchema } from "@/lib/seo/jsonLd";
 
 const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "BVK Hydrotech";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bvkhydrotech.com";
+const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-5ZLR8S6TXN";
 
 const description =
   "Precision woven and knitted metal mesh for green hydrogen electrolysers, fuel cells and industrial filtration. IATF 16949 certified, exporting to 25+ countries.";
@@ -122,6 +124,19 @@ export default async function RootLayout({
         <Footer menus={menus} settings={settings} />
         <MotionObserver />
         <PopupManager popups={popups} />
+
+        {/* Google Analytics (gtag.js), loaded after the page is interactive. */}
+        {gaId && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            <Script id="gtag-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );
