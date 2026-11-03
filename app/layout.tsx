@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     images: [OG_DEFAULT.url],
   },
   alternates: { canonical: "/" },
-  verification: { google: process.env.GOOGLE_SEARCH_CONSOLE_ID },
+  verification: { google: process.env.GOOGLE_SEARCH_CONSOLE_ID || "6ETcZqnd0BSusInB189NYtElNXP_5seVPue-lKUIWic" },
 };
 
 export const viewport: Viewport = {
