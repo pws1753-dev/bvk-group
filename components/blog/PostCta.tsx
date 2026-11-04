@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { PostCta as PostCtaData } from "@/lib/wordpress/blog";
+import GatedDownload from "@/components/downloads/GatedDownload";
 
 /** The brand wave pattern, the same background as every CtaBand. */
 const CTA_BG = "/media/pattern-scaled.png";
@@ -12,10 +13,10 @@ function CtaLink({ href, label, variant }: { href: string; label: string; varian
   const cls = `btn ${variant === "green" ? "btn-green" : "btn-outline-light"} group`;
   const arrow = <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />;
   return external(href) ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <GatedDownload href={href} documentTitle={label} className={cls}>
       {label}
       {arrow}
-    </a>
+    </GatedDownload>
   ) : (
     <Link href={href} className={cls}>
       {label}

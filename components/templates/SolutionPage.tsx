@@ -6,6 +6,7 @@ import { getIcon } from "@/lib/content/icons";
 import type { LinkAction, SolutionPageContent } from "@/lib/content/types";
 import CtaBand from "@/components/sections/CtaBand";
 import LabelledImage from "@/components/ui/LabelledImage";
+import GatedDownload from "@/components/downloads/GatedDownload";
 import styles from "./SolutionPage.module.css";
 
 /**
@@ -38,9 +39,9 @@ function Action({ action, variant }: { action: LinkAction; variant: "solid" | "o
 
   if (action.external) {
     return (
-      <a href={action.href} target="_blank" rel="noopener noreferrer" className={className}>
+      <GatedDownload href={action.href} documentTitle={action.label} className={className}>
         {action.label} {glyph}
-      </a>
+      </GatedDownload>
     );
   }
 

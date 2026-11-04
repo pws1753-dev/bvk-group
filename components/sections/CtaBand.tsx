@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, Mail, Phone } from "lucide-react";
 import type { LinkAction } from "@/lib/content/types";
+import GatedDownload from "@/components/downloads/GatedDownload";
 
 /** The brand wave pattern, shared by every closing CTA on the site. */
 const CTA_BG = "/media/pattern-scaled.png";
@@ -32,10 +33,10 @@ function CtaLink({ action, variant }: { action: LinkAction; variant: "green" | "
 
   if (action.external) {
     return (
-      <a href={action.href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <GatedDownload href={action.href} documentTitle={action.label} className={cls}>
         {action.label}
         {glyph}
-      </a>
+      </GatedDownload>
     );
   }
   return (

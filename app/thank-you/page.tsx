@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { getHomeData } from "@/lib/wordpress/home";
+import GatedDownload from "@/components/downloads/GatedDownload";
 
 export const revalidate = 900;
 
@@ -56,18 +57,29 @@ export default async function ThankYouPage() {
                 While you wait
               </h2>
               <ul className="mt-6 space-y-3">
-                {downloads.slice(0, 3).map((item) => (
-                  <li key={item.slug}>
-                    <a
-                      href={item.fileUrl ?? "/resources"}
-                      {...(item.fileUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-center justify-between gap-6 border border-ink-line p-5 transition-colors hover:border-brand/60 hover:bg-ink-raised"
-                    >
+                {downloads.slice(0, 3).map((item) => {
+                  const className =
+                    "group flex items-center justify-between gap-6 border border-ink-line p-5 transition-colors hover:border-brand/60 hover:bg-ink-raised";
+                  const inner = (
+                    <>
                       <span className="text-sm font-medium text-on-dark">{item.title}</span>
                       <ArrowRight className="h-4 w-4 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
-                    </a>
-                  </li>
-                ))}
+                    </>
+                  );
+                  return (
+                    <li key={item.slug}>
+                      {item.fileUrl ? (
+                        <GatedDownload href={item.fileUrl} documentTitle={item.title} className={className}>
+                          {inner}
+                        </GatedDownload>
+                      ) : (
+                        <Link href="/resources" className={className}>
+                          {inner}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}

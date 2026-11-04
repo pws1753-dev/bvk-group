@@ -7,6 +7,7 @@ import CtaBand from "@/components/sections/CtaBand";
 import GroupCompanies from "@/components/sections/GroupCompanies";
 import LeadershipTeam from "@/components/sections/LeadershipTeam";
 import InnerHeroImage from "@/components/sections/InnerHeroImage";
+import GatedDownload from "@/components/downloads/GatedDownload";
 import styles from "./CorporatePage.module.css";
 
 /**
@@ -32,10 +33,10 @@ function Action({ action, variant }: { action: LinkAction; variant: "green" | "o
 
   if (action.external) {
     return (
-      <a href={action.href} target="_blank" rel="noopener noreferrer" className={className}>
+      <GatedDownload href={action.href} documentTitle={action.label} className={className}>
         {action.label}
         {glyph}
-      </a>
+      </GatedDownload>
     );
   }
   return (
@@ -186,19 +187,14 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
             <ul className={styles.downloadGrid}>
               {content.downloads.items.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.downloadCard}
-                  >
+                  <GatedDownload href={item.href} documentTitle={item.title} className={styles.downloadCard}>
                     <span className={styles.downloadFormat}>{item.format}</span>
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
                     <span className={styles.downloadAction}>
                       Download <Download aria-hidden className="h-4 w-4" />
                     </span>
-                  </a>
+                  </GatedDownload>
                 </li>
               ))}
             </ul>

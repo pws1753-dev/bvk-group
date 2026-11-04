@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Check, Download } from "lucide-react";
 import { getIcon } from "@/lib/content/icons";
 import CtaBand from "@/components/sections/CtaBand";
 import InnerHeroImage from "@/components/sections/InnerHeroImage";
+import GatedDownload from "@/components/downloads/GatedDownload";
 import { fuelCell as c } from "@/content/fuel-cell";
 
 /**
@@ -61,10 +62,10 @@ export function Cta({
   } w-fit`;
   const glyph = external ? <Download aria-hidden className="h-4 w-4" /> : <ArrowRight aria-hidden className="h-4 w-4" />;
   return external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <GatedDownload href={href} documentTitle={typeof children === "string" ? children : undefined} className={cls}>
       {children}
       {glyph}
-    </a>
+    </GatedDownload>
   ) : (
     <Link href={href} className={cls}>
       {children}
@@ -407,14 +408,13 @@ export default function FuelCellPage() {
             {c.downloads.items.map((item) => (
               <li key={item.title}>
                 {item.external ? (
-                  <a
+                  <GatedDownload
                     href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    documentTitle={item.title}
                     className={`flex h-full flex-col gap-3 rounded-lg border border-hairline bg-surface p-6 ${cardHover}`}
                   >
                     <DownloadCard item={item} />
-                  </a>
+                  </GatedDownload>
                 ) : (
                   <Link
                     href={item.href}

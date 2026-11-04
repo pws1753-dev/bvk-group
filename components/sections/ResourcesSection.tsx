@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Download, FileText } from "lucide-react";
 import type { DownloadItem } from "@/lib/wordpress/home";
+import GatedDownload from "@/components/downloads/GatedDownload";
 import SectionHeading from "./SectionHeading";
 
 const TYPE_LABEL: Record<string, string> = {
@@ -41,16 +42,10 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
             const label = TYPE_LABEL[item.type ?? "other"] ?? "Document";
             const href = item.fileUrl ?? `/resources`;
             const external = Boolean(item.fileUrl);
+            const cardClassName = "card-light group flex h-full flex-col overflow-hidden";
 
-            return (
-              <li key={item.slug}>
-                <a
-                  href={href}
-                  {...(external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="card-light group flex h-full flex-col overflow-hidden"
-                >
+            const card = (
+              <>
                   {item.image?.sourceUrl && (
                     <div className="relative aspect-16/9 w-full overflow-hidden bg-surface-raised">
                       <Image
@@ -82,7 +77,20 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
                       Download PDF
                     </span>
                   </div>
-                </a>
+              </>
+            );
+
+            return (
+              <li key={item.slug}>
+                {external ? (
+                  <GatedDownload href={href} documentTitle={item.title} className={cardClassName}>
+                    {card}
+                  </GatedDownload>
+                ) : (
+                  <Link href={href} className={cardClassName}>
+                    {card}
+                  </Link>
+                )}
               </li>
             );
           })}
