@@ -1,5 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap");
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+/* Scan only the code that holds class names. Without this Tailwind walks the
+   whole project (public/, output/, .next/ ...), which is slow and can stall
+   compilation. */
+@source "../app";
+@source "../components";
+@source "../lib";
+@source "../content";
 
 /* =============================================================================
    BVK HYDROTECH — DESIGN TOKENS
