@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, ReactNode, useId, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 import { Loader2, X } from "lucide-react";
 import { isDownloadable } from "@/lib/downloads/isDownloadable";
 
@@ -25,6 +26,8 @@ export default function GatedDownload({ href, children, className, documentTitle
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
   const titleId = useId();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   if (!isDownloadable(href)) {
     return (
@@ -89,14 +92,14 @@ export default function GatedDownload({ href, children, className, documentTitle
         {children}
       </button>
 
-      {visible && (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4">
+      {visible && mounted && createPortal(
+        <div className="fixed inset-0 z-[999] flex items-center justify-center overflow-y-auto p-4">
           <div aria-hidden className="absolute inset-0 bg-black/60" onClick={close} />
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative w-full max-w-sm rounded-lg bg-white p-6 shadow-2xl"
+            className="relative my-auto w-full max-w-sm rounded-lg bg-white p-6 text-left shadow-2xl"
           >
             <button
               type="button"
@@ -152,7 +155,8 @@ export default function GatedDownload({ href, children, className, documentTitle
               </p>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
