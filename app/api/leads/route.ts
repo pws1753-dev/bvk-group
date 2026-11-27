@@ -61,7 +61,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const upstream = await fetch(`${wpUrl.replace(/\/$/, "")}/wp-json/bvk/v1/leads`, {
+    const upstream = await fetch(`${wpUrl.replace(/\/$/, "")}/index.php?bvk_lead_capture=1`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Bvk-Key": apiKey },
       body: JSON.stringify(payload),
