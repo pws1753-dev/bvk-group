@@ -4,6 +4,8 @@ import { ArrowRight, Check } from "lucide-react";
 import { getIcon } from "@/lib/content/icons";
 import CtaBand from "@/components/sections/CtaBand";
 import { filtration as c } from "@/content/filtration";
+
+const SHOW_PUBLIC_SELECTION_TABLES = false;
 import { Cta, cardHover } from "./FuelCellPage";
 
 /**
@@ -219,8 +221,8 @@ export default function FiltrationPage() {
         </div>
       </section>
 
-      {/* ============ MEDIA SELECTION ============ */}
-      <section id="specifications" className="scroll-mt-24 bg-surface pb-12 lg:pb-16">
+      {/* Detailed selection values are supplied after an application review. */}
+      {SHOW_PUBLIC_SELECTION_TABLES && <section id="specifications" className="scroll-mt-24 bg-surface pb-12 lg:pb-16">
         <div className="shell">
           <p className="eyebrow justify-center text-brand-deep">{c.media.eyebrow}</p>
 
@@ -249,7 +251,7 @@ export default function FiltrationPage() {
             </table>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ============ SUSTAINABILITY ============ */}
       <section className="on-ink relative isolate overflow-hidden bg-ink py-10 lg:py-12">

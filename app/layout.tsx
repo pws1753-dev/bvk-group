@@ -15,9 +15,10 @@ import { JsonLd, organisationSchema, websiteSchema } from "@/lib/seo/jsonLd";
 const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "BVK Hydrotech";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bvkhydrotech.com";
 const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-5ZLR8S6TXN";
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 const description =
-  "Precision woven and knitted metal mesh for green hydrogen electrolysers, fuel cells and industrial filtration. IATF 16949 certified, exporting to 25+ countries.";
+  "Precision woven and knitted metal mesh for hydrogen electrolysers, fuel cells and industrial filtration.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -97,6 +98,17 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="bg-ink font-sans antialiased">
+        {gtmId && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        )}
         {/* Identity and site graph, declared once for every route. */}
         <JsonLd
           data={[
@@ -124,6 +136,16 @@ export default async function RootLayout({
         <Footer menus={menus} settings={settings} />
         <MotionObserver />
         <PopupManager popups={popups} />
+
+        {gtmId && (
+          <Script id="gtm-init" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${gtmId}');`}
+          </Script>
+        )}
 
         {/* Google Analytics (gtag.js), loaded after the page is interactive. */}
         {gaId && (

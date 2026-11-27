@@ -347,7 +347,7 @@ const BLOG_SETTINGS_FALLBACK: BlogSettings = {
   side: {
     eyebrow: "",
     title: "Talk to an engineer",
-    text: "Send your drawing, material and duty. We reply with a mesh route and lead time.",
+    text: "Send your drawing, material and duty for an application review.",
     label: "Contact our engineers",
     url: "/contact#enquiry-general",
     label2: "",
@@ -356,7 +356,7 @@ const BLOG_SETTINGS_FALLBACK: BlogSettings = {
   bottom: {
     eyebrow: "Ask the engineers",
     title: "Have a question this article doesn't answer?",
-    text: "Send the application, the duty and the envelope. Our application engineers will review the requirement and respond with the appropriate next steps.",
+    text: "Send the application, duty and available envelope for review by our application engineers.",
     label: "Contact our engineers",
     url: "/contact#enquiry-general",
     label2: "",

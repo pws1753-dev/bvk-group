@@ -15,30 +15,29 @@ const FAMILIES = [
     href: "/precision-mesh-solutions",
     image: "/bvk-assets/precision-mesh/01_precision_mesh_hero_transparent_1920x1080.webp",
     description: "Woven and knitted mesh engineered around your application.",
-    specs: [
-      ["Material", "14 catalogued alloys"],
-      ["Forms", "Woven and knitted, cut to drawing"],
-    ],
+    specs: [["Scope", "Woven and knitted components made to application requirements"]],
   },
   {
     title: "Woven Mesh Solutions",
     href: "/woven-mesh-solutions",
     image: "/bvk-assets/woven-mesh/woven-roll.webp",
     description: "A stable, repeatable opening for rated filtration and electrode support.",
-    specs: [
-      ["Material", "Stainless steel 304 to 904L, Hastelloy C-22"],
-      ["Build", "Controlled aperture"],
-    ],
+    specs: [["Scope", "Controlled-aperture mesh made to drawing"]],
   },
   {
     title: "Knitted Mesh Solutions",
     href: "/knitted-mesh-solutions",
     image: "/bvk-assets/precision-mesh/11_knitted_mesh_solutions_card_1200x800.webp",
     description: "Single, double and multi-end knits for stacks, GDLs and elastic elements.",
-    specs: [
-      ["Wire Ø", "0.05 mm to 0.30 mm"],
-      ["Build", "Single, double and multi-end, large single-piece diameters"],
-    ],
+    specs: [["Scope", "Conformable knitted components made to drawing"]],
+  },
+  {
+    title: "Catalyst-Coated Electrodes",
+    href: "/catalyst-coated-electrodes",
+    image: "/bvk-assets/bvk-surface-coating-line-plant.webp",
+    description:
+      "Woven metal-mesh electrode substrates with application-specific catalytic coatings.",
+    specs: [["Scope", "Substrate and coating route reviewed together"]],
   },
 ];
 

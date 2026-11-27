@@ -210,7 +210,7 @@ export const industrialFiltration: SolutionPageContent = {
       {
         icon: "badge",
         title: "Audited Systems",
-        text: "ISO 9001, ISO 14001, ISO 45001 and IATF 16949.",
+        text: "Current qualification documentation supplied after scope review.",
       },
       {
         icon: "scan",
@@ -341,7 +341,7 @@ export const energyCleanTech: SolutionPageContent = {
       },
       {
         title: "Fuel Cell Electrodes",
-        text: "Gas diffusion, current collection and electrode support in AFC, SOFC and PEM.",
+        text: "Gas diffusion, current collection and electrode support in reviewed fuel-cell applications.",
       },
       {
         title: "Purification & Drying",
@@ -391,7 +391,7 @@ export const energyCleanTech: SolutionPageContent = {
     points: [
       "31% renewable-energy consumption in FY 2025–26",
       "Digital energy management system driving conservation",
-      "ISO 14001 environmental and ISO 50001 energy management systems",
+      "Environmental and energy controls reviewed during qualification",
     ],
     image: {
       src: img.solarMountains,
@@ -434,7 +434,7 @@ export const energyCleanTech: SolutionPageContent = {
         note: "Per the fourteen-alloy material table",
       },
       {
-        parameter: "Fuel cell electrodes (AFC, SOFC, PEM)",
+        parameter: "Fuel-cell electrode components",
         value: "Woven mesh",
         note: "—",
       },
@@ -494,12 +494,12 @@ export const energyCleanTech: SolutionPageContent = {
       {
         icon: "handshake",
         title: "Government R&D Collaboration",
-        text: "Joint R&D programmes with the Government of India through DSIR recognition.",
+        text: "Joint and in-house research programmes supporting application development.",
       },
       {
         icon: "network",
         title: "Certified Supply Chain",
-        text: "A reliable, certified network enabling risk mitigation and robust supply.",
+        text: "A documented supply network supporting risk review and continuity planning.",
       },
       {
         icon: "cpu",
@@ -549,7 +549,7 @@ export const industriesApplications: SolutionPageContent = {
     {
       question: "What is wire mesh used for in the automotive industry?",
       answer:
-        "Drive technology, hydraulic filters, general filtration and EGR applications. Automotive work is run under the IATF 16949:2016 quality system.",
+        "Drive technology, hydraulic filters, general filtration and EGR applications. Current programme-specific qualification documents are supplied on request.",
     },
     {
       question: "How is metal mesh used in aerospace?",
@@ -590,7 +590,7 @@ export const industriesApplications: SolutionPageContent = {
     { icon: "globe", title: "25+ Export Countries", text: "Presence wherever customers build." },
     { icon: "ruler", title: "2M+ sqm Capacity", text: "Integrated annual weaving capacity." },
     { icon: "trending", title: "650+ MT p.a.", text: "Annual metal volume converted." },
-    { icon: "badge", title: "Multi-Sector Certified", text: "IATF, ISO and DSIR recognition." },
+    { icon: "badge", title: "Qualification Support", text: "Current documents reviewed per programme." },
   ],
   overview: {
     eyebrow: "Overview",
@@ -653,7 +653,7 @@ export const industriesApplications: SolutionPageContent = {
       "Plastic & polymer — fibre and filaments",
       "Battery cell separation and cooling systems",
       "Sensor protection",
-      "E-mobility components — stainless steel and nickel alloy meshes aligned with IATF standards",
+      "E-mobility components — metal mesh reviewed against programme requirements",
     ],
     image: {
       src: img.industryElectronics,
@@ -698,7 +698,7 @@ export const industriesApplications: SolutionPageContent = {
         image: { src: img.industryAutomotive, alt: "Illustration: Automotive application" },
         icon: "truck",
         title: "Automotive",
-        text: "Hydraulic and EGR filtration under IATF 16949 discipline.",
+        text: "Hydraulic and EGR filtration under documented programme controls.",
       },
       {
         image: { src: img.industryEnergy, alt: "Illustration: Energy application" },
@@ -729,7 +729,7 @@ export const industriesApplications: SolutionPageContent = {
       {
         icon: "clipboard",
         title: "Automotive Discipline",
-        text: "Automotive work runs under the IATF 16949:2016 quality system.",
+        text: "Automotive work is reviewed against the applicable programme and qualification requirements.",
       },
       {
         icon: "flask",

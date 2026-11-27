@@ -21,6 +21,15 @@ const APPLICATIONS = [
   "Custom Industrial Component",
 ];
 
+const PRODUCTS = [
+  "Woven Mesh",
+  "Knitted Mesh",
+  "Catalyst-Coated Electrodes",
+  "Filter Component",
+  "Custom Mesh Component",
+  "Not sure — recommend",
+];
+
 const MATERIALS = [
   "Nickel 201 / 202",
   "Nickel 99.6 / 99.2",
@@ -131,8 +140,12 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
       body.delete("attachment");
       if (file) body.set("attachment", file);
       // Campaign attribution, read at submit time so no render depends on it.
+      const campaign = new URLSearchParams(window.location.search);
       body.set("source", window.location.search);
       body.set("landingPage", window.location.pathname);
+      body.set("utmSource", campaign.get("utm_source") ?? "");
+      body.set("utmMedium", campaign.get("utm_medium") ?? "");
+      body.set("utmCampaign", campaign.get("utm_campaign") ?? "");
 
       const response = await fetch("/api/rfq", { method: "POST", body });
 
@@ -143,6 +156,23 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
 
       form.reset();
       setFile(null);
+      const analyticsWindow = window as Window & {
+        dataLayer?: Record<string, unknown>[];
+        gtag?: (...args: unknown[]) => void;
+      };
+      analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? [];
+      analyticsWindow.dataLayer.push({
+        event: "bvk_rfq_submit",
+        enquiry_type: technical ? "technical" : "general",
+        application: String(body.get("application") ?? ""),
+        product_interest: String(body.get("productInterest") ?? ""),
+      });
+      analyticsWindow.dataLayer.push({ event: "generate_lead", lead_type: technical ? "rfq" : "enquiry" });
+      analyticsWindow.gtag?.("event", "generate_lead", {
+        lead_type: technical ? "rfq" : "enquiry",
+        application: String(body.get("application") ?? ""),
+        product_interest: String(body.get("productInterest") ?? ""),
+      });
       router.push("/thank-you");
     } catch (err) {
       setState("error");
@@ -171,14 +201,14 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
         <Field id="rfq-company" label="Company Name" required={technical}>
           <input id="rfq-company" name="company" required={technical} autoComplete="organization" className="field" placeholder="Company name" />
         </Field>
-        <Field id="rfq-email" label={technical ? "Work Email" : "Email"}>
-          <input id="rfq-email" name="email" type="email" autoComplete="email" className="field" placeholder="you@company.com" />
+        <Field id="rfq-email" label={technical ? "Work Email" : "Email"} required>
+          <input id="rfq-email" name="email" type="email" required autoComplete="email" className="field" placeholder="you@company.com" />
         </Field>
-        <Field id="rfq-phone" label="Phone" required>
+        <Field id="rfq-phone" label="Phone / WhatsApp" required>
           <input id="rfq-phone" name="phone" type="tel" required autoComplete="tel" className="field" placeholder="+91 …" />
         </Field>
-        <Field id="rfq-country" label="Country">
-          <input id="rfq-country" name="country" autoComplete="country-name" className="field" placeholder="India" />
+        <Field id="rfq-country" label="Country" required={technical}>
+          <input id="rfq-country" name="country" required={technical} autoComplete="country-name" className="field" placeholder="India" />
         </Field>
         {technical ? (
           <Field id="rfq-application" label="Application / End Use" required>
@@ -193,11 +223,14 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
 
       {technical && (
       <div className="grid gap-4 sm:grid-cols-3">
+        <Field id="rfq-product" label="Product of Interest" required>
+          <Select id="rfq-product" name="productInterest" options={PRODUCTS} placeholder="Select product" required />
+        </Field>
         <Field id="rfq-material" label="Material">
           <Select id="rfq-material" name="material" options={MATERIALS} placeholder="Select material" />
         </Field>
         <Field id="rfq-wire" label="Wire Diameter">
-          <input id="rfq-wire" name="wireDiameter" className="field" placeholder="e.g. 0.05 – 0.30 mm" />
+          <input id="rfq-wire" name="wireDiameter" className="field" placeholder="Enter the required wire diameter" />
         </Field>
         <Field id="rfq-density" label="Mesh Density / Porosity">
           <input id="rfq-density" name="meshDensity" className="field" placeholder="Target density or porosity" />
@@ -206,7 +239,7 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
           <Select id="rfq-meshtype" name="meshType" options={MESH_TYPES} placeholder="Select type" />
         </Field>
         <Field id="rfq-size" label="Piece Size / Diameter">
-          <input id="rfq-size" name="pieceSize" className="field" placeholder="e.g. 100 × 200 mm" />
+          <input id="rfq-size" name="pieceSize" className="field" placeholder="Enter the required size or diameter" />
         </Field>
         <Field id="rfq-treatment" label="Surface Treatment">
           <Select id="rfq-treatment" name="surfaceTreatment" options={TREATMENTS} placeholder="Select option" />
@@ -214,8 +247,8 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
         <Field id="rfq-stage" label="Prototype / Sample Requirement">
           <Select id="rfq-stage" name="stage" options={STAGES} placeholder="Select stage" />
         </Field>
-        <Field id="rfq-qty" label="Expected Quantity">
-          <input id="rfq-qty" name="quantity" className="field" placeholder="e.g. 500 m² / 1000 pcs" />
+        <Field id="rfq-qty" label="Expected Quantity" required>
+          <input id="rfq-qty" name="quantity" required className="field" placeholder="e.g. annual or prototype quantity" />
         </Field>
         <Field id="rfq-timeline" label="Target Delivery Timeline">
           <Select id="rfq-timeline" name="timeline" options={TIMELINES} placeholder="Select timeline" />

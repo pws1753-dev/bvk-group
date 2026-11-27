@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import CtaBand from "@/components/sections/CtaBand";
 import LinkedInIcon from "@/components/ui/LinkedInIcon";
-import { certifications as credentials } from "@/content/certifications";
 import type { MenuLink, SiteSettings } from "@/lib/wordpress/home";
 
 const LOGO = "/media/BVK-Hydrotech-White-Logo.png";
@@ -99,14 +98,14 @@ export default function Footer({ menus, settings }: FooterProps) {
     <>
       {/* The site-wide closing CTA. Pages that end on their own CtaBand hide
           this one (see .footer-cta in globals.css), so a page never shows two.
-          The technical RFQ form is not public; first contact is the general enquiry. */}
+          The technical RFQ is the primary public enquiry route. */}
       <CtaBand
         className="footer-cta"
         compact
         eyebrow="B2B technical enquiry"
         title="Need precision mesh matched to your stack, filter or industrial component?"
-        body="Tell us about your application and our engineers will get back to you."
-        primary={{ label: "Start Technical RFQ", href: "/contact#enquiry" }}
+        body="Share the application, quantity and any available drawing for technical review."
+        primary={{ label: "Start Technical RFQ", href: "/contact?stage=rfq#enquiry" }}
       />
 
       <footer className="on-ink bg-ink text-on-dark">
@@ -179,24 +178,6 @@ export default function Footer({ menus, settings }: FooterProps) {
               {settings.copyright ??
                 `© ${year} BVK Hydrotech India Pvt. Ltd. A BVK Group Company. All rights reserved.`}
             </p>
-
-            <ul aria-label="Certifications" className="flex items-center gap-1.5">
-              {credentials.map((credential) => (
-                <li key={credential.name} title={credential.name}>
-                  <span className="flex h-8 w-8 items-center justify-center rounded bg-white p-0.5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/media/${credential.file}`}
-                      alt={credential.name}
-                      width={28}
-                      height={28}
-                      loading="lazy"
-                      className="h-full w-full object-contain"
-                    />
-                  </span>
-                </li>
-              ))}
-            </ul>
 
             <ul className="flex flex-wrap gap-x-5 gap-y-1">
               {legal.map((link) => (

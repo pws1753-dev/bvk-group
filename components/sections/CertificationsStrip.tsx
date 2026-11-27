@@ -2,6 +2,10 @@ import Image from "next/image";
 import InfiniteSlider from "@/components/ui/InfiniteSlider";
 import { certifications } from "@/content/certifications";
 
+// Re-enable only after Quality supplies current certificates with entity,
+// validity and scope confirmed for public use.
+const SHOW_PUBLIC_CERTIFICATIONS = false;
+
 /**
  * Quality credentials. B2B buyers screen on these before they read anything
  * else, so they get a clear white carousel band near the bottom of the page.
@@ -15,6 +19,8 @@ export default function CertificationsStrip({
   title?: string;
   description?: string;
 }) {
+  if (!SHOW_PUBLIC_CERTIFICATIONS) return null;
+
   return (
     <section
       aria-labelledby="certifications-heading"

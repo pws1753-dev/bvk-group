@@ -145,11 +145,11 @@ export const electrolyserSolutions: SolutionPageContent = {
     titleAccent: "Performance",
     body: "Precision woven and knitted metal mesh delivers the permeability, conductivity and mechanical conformity your electrolyser stack needs.",
     points: [
-      "Wire diameter range from 0.05 mm to 0.30 mm",
+      "Wire diameter selected against application requirements",
       "Single, double and multi-end knitted mesh options",
       "Large single-piece diameters for seamless circular components",
       "Nickel 201/202, titanium, stainless steel and specialty alloys",
-      "ASTM B164, ISO 9044 and ISO 22734-ready QMS references",
+      "Applicable standards and qualification documents reviewed per project",
     ],
     image: {
       src: img.heatExchangerLine,
@@ -257,7 +257,7 @@ export const electrolyserSolutions: SolutionPageContent = {
       {
         icon: "badge",
         title: "Certified Systems",
-        text: "IATF 16949, ISO 9001, ISO 14001 and ISO 45001 backed manufacturing.",
+        text: "Documented manufacturing and quality controls, with current qualification documents available on request.",
       },
       {
         icon: "factory",
@@ -303,7 +303,7 @@ export const fuelCellSolutions: SolutionPageContent = {
     title: "Fuel Cell",
     titleAccent: "Solutions",
     subtitle:
-      "Woven and knitted metal mesh for gas diffusion, current collection and electrode support in AFC, SOFC and PEM stacks.",
+      "Woven and knitted metal mesh for gas diffusion, current collection and electrode support in reviewed fuel-cell applications.",
     features: [
       { icon: "zap", title: "High Conductivity" },
       { icon: "bubble", title: "Gas Diffusion" },
@@ -349,7 +349,7 @@ export const fuelCellSolutions: SolutionPageContent = {
       src: img.heatExchangerLine,
       alt: "Illustration: Fuel cell stack components on an assembly line",
     },
-    badge: { title: "AFC · SOFC · PEM", text: "compatible component families" },
+    badge: { title: "Application review", text: "architecture and duty confirmed per project" },
   },
   components: {
     eyebrow: "The mesh advantage",
@@ -398,7 +398,7 @@ export const fuelCellSolutions: SolutionPageContent = {
       "Electrical conductivity — target resistance and current density",
       "Pressure drop — allowable loss across the diffusion layer",
       "Mechanical strength — clamping load and deformation limits",
-      "Cell chemistry — alkaline, solid oxide or polymer electrolyte membrane",
+      "Fuel-cell architecture and operating environment",
       "Envelope — active area, thickness budget and sealing geometry",
     ],
     image: {
@@ -413,7 +413,7 @@ export const fuelCellSolutions: SolutionPageContent = {
     rows: [
       {
         parameter: "Cell chemistry",
-        value: "AFC, SOFC, PEM",
+        value: "Confirmed during application review",
         note: "Determines alloy, operating temperature and corrosion exposure",
       },
       {
@@ -454,25 +454,25 @@ export const fuelCellSolutions: SolutionPageContent = {
     title: "Fuel cells across",
     titleAccent: "mobility and power",
     intro:
-      "BVK mesh is compatible with three fuel cell families, and is also used for hydrogen storage protection.",
+      "Public scope is organised by component function; architecture compatibility is confirmed during application review.",
     cards: [
       {
         image: { src: img.fuelCellStack, alt: "Fuel cell stack assembly" },
         icon: "layers",
-        title: "Alkaline Fuel Cells (AFC)",
+        title: "Gas Diffusion Components",
         text: "Mesh for electrode support, current collection and gas diffusion.",
       },
       {
         image: { src: img.fuelCellMesh, alt: "Fuel cell mesh components" },
         icon: "zap",
-        title: "Solid Oxide Fuel Cells (SOFC)",
+        title: "Current Collection Components",
         text: "Woven and knitted mesh for electrode components.",
       },
       {
         image: { src: img.explodedPlate, alt: "Illustration: Exploded plate assembly showing stacked layers" },
         icon: "wind",
-        title: "PEM Fuel Cells",
-        text: "Polymer electrolyte membrane stacks: mass transport and conductivity.",
+        title: "Electrode Support Components",
+        text: "Mesh support reviewed against the approved stack drawing and duty.",
       },
       {
         image: { src: img.hydrogenFilterModule, alt: "Illustration: Hydrogen plant filter module" },
@@ -501,8 +501,8 @@ export const fuelCellSolutions: SolutionPageContent = {
       },
       {
         icon: "badge",
-        title: "IATF 16949",
-        text: "Automotive-grade quality system, alongside ISO 9001, 14001 and 45001.",
+        title: "Documented Quality",
+        text: "Current qualification documents supplied after entity and scope review.",
       },
       {
         icon: "flask",
@@ -778,7 +778,7 @@ export const precisionMeshSolutions: SolutionPageContent = {
       },
       {
         icon: "microscope",
-        title: "DSIR-Recognised R&D",
+        title: "In-house R&D",
         text: "In-house R&D centre recognised by the Government of India.",
       },
       {
@@ -923,7 +923,7 @@ export const wovenMeshSolutions: SolutionPageContent = {
       src: img.wireMeshLine,
       alt: "Illustration: Industrial wire mesh production line",
     },
-    badge: { title: "DSIR-recognised", text: "in-house R&D centre" },
+    badge: { title: "In-house R&D", text: "application-led development" },
   },
   specs: {
     caption: "Woven mesh alloy selection",
@@ -1159,7 +1159,7 @@ export const knittedMeshSolutions: SolutionPageContent = {
     body: "The knit is only half of it. Finishing and forming decide whether the part drops into your assembly or needs secondary work.",
     points: [
       "Knit type — single, double and multi-end",
-      "Wire diameter — 0.05 mm to 0.30 mm, adapted to strength and porosity needs",
+      "Wire diameter adapted to strength, porosity and conductivity needs",
       "Materials — Nickel 201/202, copper, stainless steel, titanium, Hastelloy, specialty alloys",
       "Mesh density — adjustable for porosity, permeability and mechanical resilience",
       "Forms — continuous rolls, custom die-cut geometries, laser-cut precision parts",
@@ -1170,7 +1170,7 @@ export const knittedMeshSolutions: SolutionPageContent = {
       src: "/bvk-assets/knitted-mesh/02_Knitted_Wire_Mesh_Industrial_Closeup.webp",
       alt: "Illustration: knitted wire mesh showing the interlocking loop structure",
     },
-    badge: { title: "Corrugation 4–10 mm", text: "set against required elasticity" },
+    badge: { title: "Formed to requirement", text: "set against required elasticity" },
   },
   specs: {
     caption: "Knitted mesh parameters",
@@ -1267,7 +1267,7 @@ export const knittedMeshSolutions: SolutionPageContent = {
       {
         icon: "microscope",
         title: "CFD-Backed Development",
-        text: "Flow modelling before scale-up, from a DSIR-recognised R&D centre.",
+        text: "Flow modelling and prototyping before scale-up.",
       },
       {
         icon: "globe",

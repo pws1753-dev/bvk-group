@@ -22,7 +22,13 @@ export async function POST(request: Request) {
 
   const email = str(body.email);
   const phone = str(body.phone);
+  const name = str(body.name);
+  const company = str(body.company);
+  const consent = body.consent === true;
 
+  if (!name || !company || !consent) {
+    return NextResponse.json({ ok: false, error: "Name, company and privacy consent are required." }, { status: 400 });
+  }
   if (!email || !EMAIL_RE.test(email)) {
     return NextResponse.json({ ok: false, error: "A valid email address is required." }, { status: 400 });
   }
@@ -35,19 +41,23 @@ export async function POST(request: Request) {
 
   const payload = {
     type: body.type === "enquiry" ? "enquiry" : "download",
-    name: str(body.name),
-    company: str(body.company),
+    name,
+    company,
     email,
     phone,
     documentTitle: str(body.documentTitle),
     documentUrl: str(body.documentUrl),
     pageUrl: str(body.pageUrl),
     message: str(body.message),
+    consent: true,
+    utmSource: str(body.utmSource),
+    utmMedium: str(body.utmMedium),
+    utmCampaign: str(body.utmCampaign),
   };
 
   if (!wpUrl || !apiKey) {
-    console.warn("[leads] BVK_LEADS_API_KEY / NEXT_PUBLIC_WORDPRESS_URL not configured — lead logged only:", JSON.stringify(payload));
-    return NextResponse.json({ ok: true, stored: false });
+    console.error("[leads] Lead storage is not configured.");
+    return NextResponse.json({ ok: false, error: "Document access is temporarily unavailable." }, { status: 503 });
   }
 
   try {
@@ -66,6 +76,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, stored: true });
   } catch (err) {
     console.error("[leads] Failed to store lead in WordPress:", err);
-    return NextResponse.json({ ok: true, stored: false });
+    return NextResponse.json({ ok: false, error: "We could not record your details. Please try again." }, { status: 502 });
   }
 }

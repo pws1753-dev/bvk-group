@@ -4,7 +4,7 @@ import { ArrowRight, FileCheck2, FlaskConical, Handshake, ShieldCheck } from "lu
 import { rndItems } from "@/content/home";
 
 const icons = [FlaskConical, ShieldCheck, FileCheck2, Handshake];
-const badges = ["CFD analysis", "Rapid prototyping", "DSIR-recognised R&D"];
+const badges = ["CFD analysis", "Rapid prototyping", "Application testing"];
 
 /** R&D and quality assurance: the laboratory on the left, the evidence on the right. */
 export default function HomeRnd() {

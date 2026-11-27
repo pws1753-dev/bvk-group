@@ -29,7 +29,7 @@ export const about: SolutionPageContent = {
     {
       question: "Which certifications does BVK Hydrotech hold?",
       answer:
-        "IATF 16949:2016, ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 and ISO 50001:2018, plus DSIR recognition for in-house R&D from the Government of India. Material compliance covers CE marking, RoHS and REACH.",
+        "Current management-system certificates, recognition documents and material declarations are supplied during qualification after the applicable entity, validity and product scope have been checked.",
     },
     {
       question: "What other companies are in the BVK Group?",
@@ -79,7 +79,7 @@ export const about: SolutionPageContent = {
     title: "What customers are",
     titleAccent: "actually buying",
     intro:
-      "BVK's competent technical team, multiple certifications and nearly two decades of experience in the energy space generate trust for long-term relationships.",
+      "BVK Hydrotech combines application engineering, manufacturing and controlled documentation for long-term industrial programmes.",
     image: {
       src: img.gembaReview,
       alt: "BVK team reviewing the Gemba quality board",
@@ -91,7 +91,7 @@ export const about: SolutionPageContent = {
       },
       {
         title: "Strong Supply Chain Network",
-        text: "A reliable and certified supply chain network enables risk mitigation and robust supply.",
+        text: "A documented supply-chain network supports risk review and continuity planning.",
       },
       {
         title: "Certified Processes",
@@ -341,12 +341,12 @@ export const sustainability: SolutionPageContent = {
     title: "Sustainability",
     titleAccent: "at BVK",
     subtitle:
-      "In FY 2025–26, 31% of BVK's energy consumption came from renewable sources, supported by certified environmental, energy and safety management systems.",
+      "In FY 2025–26, 31% of BVK's energy consumption came from renewable sources. The figure is reviewed at the end of each financial year.",
     features: [
       { icon: "turbine", title: "31% Renewable" },
-      { icon: "leaf", title: "ISO 14001" },
-      { icon: "bolt", title: "ISO 50001" },
-      { icon: "shield", title: "ISO 45001" },
+      { icon: "leaf", title: "Measured Energy Use" },
+      { icon: "bolt", title: "Annual Review" },
+      { icon: "shield", title: "Controlled Operations" },
     ],
     primary: { label: "Talk to Our Team", href: "/contact" },
     secondary: { label: "Download Brochure", href: docs.greenEnergy, external: true },
@@ -364,24 +364,24 @@ export const sustainability: SolutionPageContent = {
     {
       icon: "leaf",
       title: "Environmental Management",
-      text: "ISO 14001-certified systems.",
+      text: "Environmental controls reviewed through the qualification process.",
     },
     {
       icon: "bolt",
       title: "Energy Management",
-      text: "ISO 50001-certified systems.",
+      text: "Energy use measured and reviewed by financial year.",
     },
     {
       icon: "shield",
       title: "Health & Safety",
-      text: "ISO 45001-certified systems.",
+      text: "Operational controls and documentation supplied on request.",
     },
   ],
   overview: {
     eyebrow: "Overview",
     title: "Responsibility",
     titleAccent: "in action",
-    body: "BVK works to reduce the environmental impact of manufacturing through renewable-energy use and certified environmental and energy management systems. The renewable share was 31% in FY 2025–26 and is reviewed at the end of each financial year.",
+    body: "BVK works to reduce the environmental impact of manufacturing through measured renewable-energy use and operational improvement. The renewable share was 31% in FY 2025–26 and is reviewed at the end of each financial year.",
     action: { label: "See Our Commitments", href: "#components" },
     image: {
       src: img.womenTechnician,
@@ -410,7 +410,7 @@ export const sustainability: SolutionPageContent = {
       },
       {
         title: "Certified Systems",
-        text: "ISO 14001 environmental and ISO 50001 energy management systems.",
+        text: "Environmental and energy controls reviewed through the qualification process.",
       },
       {
         title: "Social Responsibility",
@@ -425,16 +425,16 @@ export const sustainability: SolutionPageContent = {
     body: "If you are building electrolysers or fuel cells, your product's environmental case depends partly on where its components came from. These are the things a customer's sustainability team usually asks us for.",
     points: [
       "Renewable share of manufacturing energy — 31% in FY 2025–26",
-      "Energy management system certification — ISO 50001:2018",
-      "Environmental management system certification — ISO 14001:2015",
-      "Occupational health and safety certification — ISO 45001:2018",
-      "Material compliance declarations — RoHS and REACH",
+      "Current energy-management documentation",
+      "Current environmental-management documentation",
+      "Current occupational health and safety documentation",
+      "Applicable material-compliance declarations",
     ],
     image: {
       src: img.hydrogenValley,
       alt: "Illustration: Hydrogen plant set in a forested valley",
     },
-    badge: { title: "Certified systems", text: "ISO 14001 and ISO 50001" },
+    badge: { title: "Qualification documents", text: "current scope supplied on request" },
   },
   specs: {
     caption: "Sustainability commitments and evidence",
@@ -486,7 +486,7 @@ export const sustainability: SolutionPageContent = {
     title: "A circular",
     titleAccent: "approach",
     intro:
-      "BVK combines measured renewable-energy use with certified environmental and energy management systems, while continuing to improve resource efficiency across manufacturing.",
+      "BVK combines measured renewable-energy use with operational controls while continuing to improve resource efficiency across manufacturing.",
     cards: [
       {
         icon: "recycle",
@@ -506,7 +506,7 @@ export const sustainability: SolutionPageContent = {
       {
         icon: "award",
         title: "Audited, Not Asserted",
-        text: "ISO 14001, ISO 45001 and ISO 50001 certified management systems.",
+        text: "Current management-system documents supplied after scope review.",
       },
     ],
   },

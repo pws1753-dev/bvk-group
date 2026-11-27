@@ -21,7 +21,7 @@ export const pageSeo: Record<string, PageSeo> = {
       "wire mesh manufacturer Jaipur",
       "BVK Group",
       "technical mesh company India",
-      "IATF 16949 mesh supplier",
+      "precision mesh supplier qualification",
     ],
     schema: {
       type: "AboutPage",
@@ -99,7 +99,7 @@ export const pageSeo: Record<string, PageSeo> = {
   "knitted-mesh-solutions": {
     title: "Knitted Wire Mesh | GDL & Elastic Elements",
     description:
-      "Single, double and multi-end knitted wire mesh in nickel, titanium and stainless steel. Wire 0.05–0.30 mm, large single-piece diameters.",
+      "Knitted metal mesh and formed components engineered around stack and industrial requirements.",
     keywords: [
       "knitted wire mesh",
       "knitted wire mesh manufacturer India",
@@ -145,21 +145,21 @@ export const pageSeo: Record<string, PageSeo> = {
   "fuel-cell-solutions": {
     title: "Fuel Cell Mesh | Gas Diffusion & Electrode Support",
     description:
-      "Fuel cell mesh for gas diffusion, current collection and electrode support in AFC, SOFC and PEM stacks. Specified against conductivity and pressure drop.",
+      "Fuel-cell mesh for gas diffusion, current collection and electrode support, reviewed against the architecture and operating duty.",
     keywords: [
       "fuel cell mesh",
       "fuel cell electrode mesh",
       "gas diffusion layer mesh",
       "current collector mesh",
-      "SOFC interconnect mesh",
-      "PEM fuel cell components",
+      "fuel cell current collection mesh",
+      "fuel cell electrode support",
       "bipolar plate mesh",
     ],
     schema: {
       type: "Product",
       name: "Fuel Cell Mesh Components",
       description:
-        "Woven and knitted metal mesh for alkaline, solid oxide and polymer electrolyte membrane fuel cell stacks, serving gas diffusion, current collection and electrode support.",
+        "Woven and knitted metal mesh for gas diffusion, current collection and electrode support in reviewed fuel-cell applications.",
       material: [
         "Stainless steel 316L",
         "Crofer 22",
@@ -221,7 +221,7 @@ export const pageSeo: Record<string, PageSeo> = {
       "wire mesh manufacturing process",
       "mesh manufacturing India",
       "integrated weaving plant",
-      "IATF 16949 manufacturing",
+      "documented mesh manufacturing",
       "production part approval mesh",
       "traceable mesh production",
     ],
@@ -237,7 +237,7 @@ export const pageSeo: Record<string, PageSeo> = {
   "process-treatments": {
     title: "Wire Mesh Coating, Forming & Treatment | BVK",
     description:
-      "Wire mesh surface treatment and forming: micro-structure annealing, modulated coating, corrugation 4–10 mm, flattening, slitting and laser cutting.",
+      "Wire mesh treatment and manufacturing processes selected around material, geometry and operating duty.",
     keywords: [
       "wire mesh surface treatment",
       "mesh annealing",
@@ -257,13 +257,13 @@ export const pageSeo: Record<string, PageSeo> = {
   },
 
   "rd-cfd-prototyping": {
-    title: "Mesh CFD & Prototyping | DSIR-Recognised R&D",
+    title: "Mesh CFD & Prototyping | BVK Hydrotech R&D",
     description:
-      "Mesh CFD simulation, rapid prototyping, air permeability topography, grain structure examination and stress testing from a DSIR-recognised R&D centre.",
+      "Mesh CFD simulation, rapid prototyping and application testing through BVK Hydrotech's in-house R&D function.",
     keywords: [
       "mesh CFD simulation",
       "wire mesh prototyping",
-      "DSIR recognised R&D",
+      "mesh application R&D",
       "air permeability testing",
       "mesh design optimisation",
       "filtration simulation India",
@@ -272,7 +272,7 @@ export const pageSeo: Record<string, PageSeo> = {
       type: "Service",
       name: "Mesh R&D, CFD and Prototyping",
       description:
-        "Computational Fluid Dynamics analysis, rapid prototyping, physical testing and mesh design optimisation from a Government of India DSIR-recognised R&D centre.",
+        "Computational Fluid Dynamics analysis, rapid prototyping, physical testing and mesh design optimisation through in-house R&D.",
       serviceType: "Research, simulation and prototyping",
     },
   },
@@ -301,12 +301,12 @@ export const pageSeo: Record<string, PageSeo> = {
   sustainability: {
     title: "Sustainable Mesh Manufacturing | 31% Renewable Energy",
     description:
-      "Sustainable mesh manufacturing with 31% renewable-energy consumption in FY 2025–26 and ISO 14001, ISO 45001 and ISO 50001 systems.",
+      "Sustainable mesh manufacturing with 31% renewable-energy consumption in FY 2025–26 and measured operational improvement.",
     keywords: [
       "sustainable mesh manufacturing",
       "ESG mesh supplier",
       "renewable energy manufacturing India",
-      "ISO 50001 energy management",
+      "industrial energy management",
       "recyclable industrial packaging",
       "low carbon supply chain",
     ],
@@ -314,7 +314,7 @@ export const pageSeo: Record<string, PageSeo> = {
       type: "WebPage",
       name: "Sustainability at BVK Hydrotech",
       description:
-        "BVK Hydrotech's renewable-energy share and certified environmental, safety and energy management systems.",
+        "BVK Hydrotech's renewable-energy share and operational improvement approach.",
     },
   },
 
@@ -327,8 +327,8 @@ export const pageSeo: Record<string, PageSeo> = {
       "knitted mesh brochure",
       "green hydrogen mesh leaflet",
       "mesh technical datasheet",
-      "ISO certificate mesh supplier",
-      "REACH RoHS declaration",
+      "mesh supplier qualification documents",
+      "material compliance declaration",
     ],
     schema: {
       type: "CollectionPage",
@@ -361,7 +361,7 @@ export const pageSeo: Record<string, PageSeo> = {
   faqs: {
     title: "Wire Mesh FAQ | Materials, Capability & Enquiry Process",
     description:
-      "Wire mesh FAQ: materials and alloys, wire diameter 0.05–0.30 mm, knit types, single-piece capability, certifications and what we need to quote.",
+      "Wire mesh FAQ covering applications, materials, construction, validation and technical enquiry requirements.",
     keywords: [
       "wire mesh FAQ",
       "knitted mesh wire diameter",

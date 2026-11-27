@@ -2,6 +2,7 @@
 
 import { FormEvent, ReactNode, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { Loader2, X } from "lucide-react";
 import { isDownloadable } from "@/lib/downloads/isDownloadable";
 
@@ -49,19 +50,25 @@ export default function GatedDownload({ href, children, className, documentTitle
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const campaign = new URLSearchParams(window.location.search);
     const payload = {
       type: "download",
       name: String(data.get("name") ?? "").trim(),
+      company: String(data.get("company") ?? "").trim(),
       email: String(data.get("email") ?? "").trim(),
       phone: String(data.get("phone") ?? "").trim(),
+      consent: data.get("consent") === "on",
       documentTitle: documentTitle ?? "",
       documentUrl: href,
       pageUrl: window.location.pathname,
+      utmSource: campaign.get("utm_source") ?? "",
+      utmMedium: campaign.get("utm_medium") ?? "",
+      utmCampaign: campaign.get("utm_campaign") ?? "",
     };
 
-    if (!payload.email || !payload.phone) {
+    if (!payload.name || !payload.company || !payload.email || !payload.phone || !payload.consent) {
       setPhase("error");
-      setError("Please enter both your email and phone number.");
+      setError("Please complete every field and confirm the privacy consent.");
       return;
     }
 
@@ -79,6 +86,21 @@ export default function GatedDownload({ href, children, className, documentTitle
         throw new Error(body?.error ?? "We could not verify your details. Please try again.");
       }
       setPhase("idle");
+      const analyticsWindow = window as Window & {
+        dataLayer?: Record<string, unknown>[];
+        gtag?: (...args: unknown[]) => void;
+      };
+      analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? [];
+      analyticsWindow.dataLayer.push({
+        event: "bvk_download_lead",
+        document_title: documentTitle ?? "",
+        document_url: href,
+      });
+      analyticsWindow.dataLayer.push({ event: "generate_lead", lead_type: "download" });
+      analyticsWindow.gtag?.("event", "generate_lead", {
+        lead_type: "download",
+        document_title: documentTitle ?? "",
+      });
       window.open(href, "_blank", "noopener,noreferrer");
     } catch (err) {
       setPhase("error");
@@ -114,11 +136,12 @@ export default function GatedDownload({ href, children, className, documentTitle
               {documentTitle ? `Get: ${documentTitle}` : "Get this document"}
             </h2>
             <p className="mt-2 text-sm text-grey">
-              Enter your email and phone number to open this file.
+              Complete the short form to access this approved document.
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-5 grid gap-3">
-              <input name="name" placeholder="Name (optional)" autoComplete="name" className="field" />
+              <input name="name" required placeholder="Name" autoComplete="name" className="field" />
+              <input name="company" required placeholder="Company" autoComplete="organization" className="field" />
               <input
                 name="email"
                 type="email"
@@ -127,6 +150,15 @@ export default function GatedDownload({ href, children, className, documentTitle
                 autoComplete="email"
                 className="field"
               />
+              <label className="flex items-start gap-2 text-xs text-grey">
+                <input name="consent" type="checkbox" required className="mt-0.5 accent-[var(--color-brand-deep)]" />
+                <span>
+                  I agree that BVK Hydrotech may use these details to provide the document and follow up, as described in the{" "}
+                  <Link href="/privacy-policy" className="font-semibold text-brand-deep underline underline-offset-2">
+                    Privacy Policy
+                  </Link>.
+                </span>
+              </label>
               <input
                 name="phone"
                 type="tel"
@@ -151,7 +183,7 @@ export default function GatedDownload({ href, children, className, documentTitle
                 {busy ? "Verifying…" : "Continue to download"}
               </button>
               <p className="text-center text-[0.6875rem] text-grey-mid">
-                We&apos;ll use these details only to follow up on your request.
+                Access is provided only after the lead has been recorded.
               </p>
             </form>
           </div>

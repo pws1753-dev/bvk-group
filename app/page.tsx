@@ -11,7 +11,6 @@ import HomeRnd from "@/components/sections/HomeRnd";
 import HomeApplications from "@/components/sections/HomeApplications";
 import AboutSection from "@/components/sections/AboutSection";
 import KnitTypes from "@/components/sections/KnitTypes";
-import CertificationsStrip from "@/components/sections/CertificationsStrip";
 import SustainabilitySection from "@/components/sections/SustainabilitySection";
 import ResourcesSection from "@/components/sections/ResourcesSection";
 import FaqAccordion from "@/components/sections/FaqAccordion";
@@ -19,6 +18,13 @@ import CtaSection from "@/components/sections/CtaSection";
 import { OG_DEFAULT } from "@/lib/seo/defaults";
 import { JsonLd, faqSchema } from "@/lib/seo/jsonLd";
 import { faqs as faqPageContent } from "@/content/pages/knowledge";
+
+const HYDROTECH_ABOUT = {
+  title: "Precision mesh engineered for hydrogen and industrial applications",
+  content:
+    "BVK Hydrotech India Pvt. Ltd. designs and manufactures precision woven and knitted metal mesh, electrode substrates and finished mesh components for electrolysers, fuel cells, hydrogen purification and industrial filtration.\n\nOur application-led approach brings material selection, mesh engineering, manufacturing, treatment and inspection together around the customer’s operating duty and drawing.",
+  image: null,
+};
 
 const APPROVED_HOME_STATS = [
   { number: "60+", label: "Years of industrial heritage" },
@@ -34,25 +40,27 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: { absolute: "BVK Hydrotech | Precision Mesh for Electrolysers & Fuel Cells" },
   description:
-    "Woven and knitted precision mesh for electrolyser stacks, fuel cells and filtration. Nickel, titanium and stainless steel. IATF 16949 certified since 1963.",
+    "Woven and knitted precision mesh for electrolyser stacks, fuel cells and filtration, engineered around the application.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
     title: "BVK Hydrotech | Precision Mesh for Electrolysers & Fuel Cells",
     description:
-      "Woven and knitted precision mesh for electrolyser stacks, fuel cells and filtration. IATF 16949 certified since 1963.",
+      "Woven and knitted precision mesh for electrolyser stacks, fuel cells and filtration, engineered around the application.",
     images: [OG_DEFAULT],
   },
 };
 
 export default async function HomePage() {
   const [data, bannerData] = await Promise.all([getHomeData(), getHomeBanners()]);
+  const approvedText = (value: string) =>
+    value.replace(/hydrogen economy/gi, "Hydrogen Industry").replace(/\bPEM\b/gi, "AEM");
   const approvedSlides = data.slides.map((slide) => ({
     ...slide,
-    title: slide.title.replace(/hydrogen economy/gi, "Hydrogen Industry"),
-    titleMuted: slide.titleMuted?.replace(/hydrogen economy/gi, "Hydrogen Industry"),
-    subtitle: slide.subtitle?.replace(/alkaline and PEM/gi, "alkaline and AEM"),
+    title: approvedText(slide.title),
+    titleMuted: slide.titleMuted ? approvedText(slide.titleMuted) : slide.titleMuted,
+    subtitle: slide.subtitle ? approvedText(slide.subtitle) : slide.subtitle,
   }));
 
   // Editor-managed banner carousel when there are live banners; otherwise the
@@ -75,7 +83,7 @@ export default async function HomePage() {
       )}
       <StatsBand stats={APPROVED_HOME_STATS} />
       <HomeSolutionsDuo />
-      <AboutSection about={data.about} />
+      <AboutSection about={{ ...HYDROTECH_ABOUT, image: data.about.image }} />
       <KnitTypes />
       <HomeMaterials />
       <HomeProcess />
@@ -89,8 +97,17 @@ export default async function HomePage() {
       />
       <ResourcesSection downloads={data.downloads} />
       <FaqAccordion faqs={APPROVED_HOME_FAQS} />
-      <CertificationsStrip items={data.certifications} />
-      <CtaSection cta={data.cta} settings={data.settings} />
+      <CtaSection
+        cta={{
+          ...data.cta,
+          title: "Bring us your application requirement",
+          description:
+            "Share the application, operating conditions, quantity and any available drawing for technical review.",
+          buttonText: "Start Technical RFQ",
+          buttonUrl: "/contact?stage=rfq#enquiry",
+        }}
+        settings={data.settings}
+      />
     </>
   );
 }

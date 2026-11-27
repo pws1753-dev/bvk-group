@@ -4,8 +4,8 @@ import { docs } from "./assets";
  * Copy for the Fuel Cell Solutions landing page (components/templates/
  * FuelCellPage.tsx). Images are in public/bvk-assets/fuel-cell.
  *
- * Only PEM, Alkaline and Solid Oxide are published as supported technologies;
- * other architectures are handled through the enquiry route.
+ * Public copy describes functions rather than claiming compatibility with a
+ * named fuel-cell architecture before the engineering review.
  */
 
 const IMG = "/bvk-assets/fuel-cell";
@@ -65,24 +65,24 @@ export const fuelCell = {
   },
 
   types: {
-    eyebrow: "Fuel Cell Types",
-    title: "Supporting multiple fuel-cell technologies",
+    eyebrow: "Fuel Cell Functions",
+    title: "Mesh selected around the component duty",
     intro:
-      "Different fuel-cell technologies operate under different temperature, material and environmental conditions. Our mesh solutions are selected and engineered according to the needs of the specific fuel-cell architecture.",
+      "Material, construction and finished geometry are reviewed against the operating environment and the function the mesh must perform.",
     cards: [
       {
-        title: "PEM Fuel Cells",
-        text: "Precision mesh solutions for selected Proton Exchange Membrane fuel-cell applications where controlled flow, electrical performance and compact integration are important.",
+        title: "Gas Diffusion",
+        text: "Open mesh structures reviewed for gas movement and component integration.",
         image: `${IMG}/type-pem.webp`,
       },
       {
-        title: "Alkaline Fuel Cells",
-        text: "Mesh solutions for alkaline fuel-cell applications, with material and construction selected around conductivity, stability and operating conditions.",
+        title: "Current Collection",
+        text: "Metallic mesh paths reviewed for electrical and mechanical requirements.",
         image: `${IMG}/type-alkaline.webp`,
       },
       {
-        title: "Solid Oxide Fuel Cells",
-        text: "Application-specific mesh solutions for selected SOFC requirements where material durability and higher-temperature operating environments need to be considered.",
+        title: "Electrode Support",
+        text: "Woven or knitted support components developed around the approved stack drawing.",
         image: `${IMG}/type-sofc.webp`,
       },
       {
@@ -412,7 +412,7 @@ export const fuelCell = {
     {
       question: "Which fuel-cell technologies does BVK Hydrotech work with?",
       answer:
-        "PEM, Alkaline and Solid Oxide fuel-cell systems, for relevant mesh applications. Other architectures can be reviewed through the engineering team.",
+        "Fuel-cell applications are reviewed project by project. Share the architecture, operating duty and component function so the engineering team can confirm whether BVK’s mesh capability is suitable.",
     },
     {
       question: "Which parameters matter when selecting fuel-cell mesh?",

@@ -28,7 +28,7 @@ export const revalidate = 900;
 export const metadata: Metadata = {
   title: { absolute: "Contact BVK Hydrotech | Wire Mesh RFQ India" },
   description:
-    "Send drawings, cell chemistry and target porosity. BVK Hydrotech engineers will review the requirement and respond with the appropriate next steps.",
+    "Send drawings, cell chemistry, target porosity and quantity for review by BVK Hydrotech engineers.",
   keywords: [
     "wire mesh RFQ India",
     "contact BVK Hydrotech",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "Contact BVK Hydrotech | Wire Mesh RFQ India",
     description:
-      "Send drawings, cell chemistry and target porosity. Our application engineers will review the requirement and respond with the appropriate next steps.",
+      "Send drawings, cell chemistry, target porosity and quantity for application review.",
     url: "/contact",
     images: [OG_DEFAULT],
   },

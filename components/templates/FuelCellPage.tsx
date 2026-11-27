@@ -8,6 +8,8 @@ import InnerHeroImage from "@/components/sections/InnerHeroImage";
 import GatedDownload from "@/components/downloads/GatedDownload";
 import { fuelCell as c } from "@/content/fuel-cell";
 
+const SHOW_PUBLIC_SPEC_TABLES = false;
+
 /**
  * Fuel Cell Solutions landing page.
  *
@@ -356,8 +358,8 @@ export default function FuelCellPage() {
         </div>
       </section>
 
-      {/* ============ TECHNICAL SPECIFICATIONS ============ */}
-      <section id="specifications" className="section scroll-mt-24 bg-surface">
+      {/* Detailed values are supplied only in approved, gated documents. */}
+      {SHOW_PUBLIC_SPEC_TABLES && <section id="specifications" className="section scroll-mt-24 bg-surface">
         <div className="shell grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
           <div>
             <Heading eyebrow={c.specs.eyebrow} title={c.specs.title} intro={c.specs.intro} />
@@ -397,7 +399,7 @@ export default function FuelCellPage() {
             />
           </figure>
         </div>
-      </section>
+      </section>}
 
       {/* ============ DOWNLOADS ============ */}
       <section className="section bg-surface-raised">

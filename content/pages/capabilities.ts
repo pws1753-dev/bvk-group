@@ -53,7 +53,7 @@ export const engineeringManufacturing: SolutionPageContent = {
     { icon: "ruler", title: "2M+ sqm Capacity", text: "Integrated annual weaving capacity." },
     { icon: "trending", title: "650+ MT p.a.", text: "Annual metal volume converted." },
     { icon: "globe", title: "German Equipment", text: "Equipment origin: Germany." },
-    { icon: "badge", title: "IATF 16949", text: "Automotive-grade process discipline." },
+    { icon: "badge", title: "Documented Quality", text: "Qualification documents supplied on request." },
   ],
   overview: {
     eyebrow: "Overview",
@@ -69,35 +69,55 @@ export const engineeringManufacturing: SolutionPageContent = {
   },
   process: {
     eyebrow: "Manufacturing route",
-    title: "From raw wire to",
-    titleAccent: "dispatched part",
+    title: "Nine controlled",
+    titleAccent: "manufacturing processes",
     intro:
-      "Five stages from raw wire to dispatched part.",
+      "The approved manufacturing scope, selected and sequenced for each component.",
     steps: [
       {
-        icon: "package",
-        title: "Material Sourcing",
-        text: "Certified alloy sourcing against a documented supply chain.",
-      },
-      {
-        icon: "spool",
-        title: "Weaving / Knitting",
-        text: "Setup and production on German-origin equipment.",
-      },
-      {
         icon: "flame",
-        title: "Treatment & Forming",
-        text: "Annealing, coating, corrugation, flattening and cutting.",
+        title: "Annealing",
+        text: "Heat treatment selected for the required material condition.",
+      },
+      {
+        icon: "combine",
+        title: "Brazing & Seaming",
+        text: "Joining routes for finished mesh assemblies.",
+      },
+      {
+        icon: "layers",
+        title: "Calendaring",
+        text: "Controlled forming to the required finished profile.",
+      },
+      {
+        icon: "layers3",
+        title: "Coating",
+        text: "Application-specific coating after substrate manufacture.",
       },
       {
         icon: "scan",
-        title: "Inspection",
-        text: "Light-box and video inspection against the control plan.",
+        title: "Laser Cutting & Marking",
+        text: "Finished geometry and identification to approved drawings.",
       },
       {
-        icon: "truck",
-        title: "Pack & Dispatch",
-        text: "Reusable, recyclable packaging with batch documentation.",
+        icon: "spark",
+        title: "Mesh Cleaning",
+        text: "Cleaning selected for the required surface condition.",
+      },
+      {
+        icon: "scan",
+        title: "Optical Inspection",
+        text: "Visual and optical checks against the agreed control plan.",
+      },
+      {
+        icon: "zap",
+        title: "Welding",
+        text: "Joining for finished components and assemblies.",
+      },
+      {
+        icon: "scissors",
+        title: "Cutting & Slitting",
+        text: "Conversion to the required outline and finished width.",
       },
     ],
   },
@@ -253,12 +273,12 @@ export const processTreatments: SolutionPageContent = {
     title: "Process &",
     titleAccent: "Treatments",
     subtitle:
-      "The same mesh behaves very differently after treatment. Annealing, coating, forming and cutting are where a woven roll becomes a component that fits.",
+      "Four approved treatment families prepare, condition and finish mesh for the customer’s application.",
     features: [
-      { icon: "flame", title: "Annealing" },
-      { icon: "layers3", title: "Coating" },
-      { icon: "shapes", title: "Forming" },
-      { icon: "scissors", title: "Laser Cutting" },
+      { icon: "spark", title: "Ultrasonic Cleaning" },
+      { icon: "flame", title: "Micro-structure Annealing" },
+      { icon: "shapes", title: "Edge Treatments" },
+      { icon: "layers3", title: "Specialised Coatings" },
     ],
     primary: { label: "Discuss a Treatment", href: "/contact" },
     secondary: { label: "Download Brochure", href: docs.greenEnergy, external: true },
@@ -303,38 +323,30 @@ export const processTreatments: SolutionPageContent = {
   },
   components: {
     eyebrow: "Capability",
-    title: "Six treatment and",
-    titleAccent: "forming routes",
+    title: "Four approved",
+    titleAccent: "treatment families",
     intro:
-      "Each one changes a different property. Most components use two or three in sequence.",
+      "The applicable treatment route is confirmed against the material, geometry and operating duty.",
     image: {
       src: img.meshRollFactory,
       alt: "Woven mesh roll running through a heat treatment line at BVK",
     },
     callouts: [
       {
+        title: "Ultrasonic Cleaning",
+        text: "Removes process residues and prepares the mesh for the next controlled operation.",
+      },
+      {
         title: "Micro-structure Annealing",
-        text: "Alters material physical properties — the controlling step for formability.",
+        text: "Conditions the material structure for the required downstream forming and service duty.",
       },
       {
-        title: "Coating",
-        text: "Alternative coating possibilities with pre- and post-coating processes, and the ability to modulate coating thickness and pattern.",
+        title: "Edge Treatments",
+        text: "Finishes component edges to suit handling, assembly and drawing requirements.",
       },
       {
-        title: "Forming",
-        text: "Crimped, corrugated in herringbone, W and V profiles with variable angles, or flattened.",
-      },
-      {
-        title: "Work Hardening",
-        text: "Work-hardened material compensates forming tensions in the finished part.",
-      },
-      {
-        title: "Surface Preparation",
-        text: "Degreasing and plating for cleanliness, conductivity and corrosion resistance.",
-      },
-      {
-        title: "Cutting",
-        text: "Laser cutting, slitting and die-cut geometries to the final component outline.",
+        title: "Specialised Coatings",
+        text: "Applies an application-specific surface route after the substrate has been manufactured.",
       },
     ],
   },
@@ -465,7 +477,7 @@ export const rdCfdPrototyping: SolutionPageContent = {
     {
       question: "Is BVK's R&D recognised by the Government of India?",
       answer:
-        "Yes. BVK has received recognition from the Government of India through the DSIR programme for its in-house research and development efforts.",
+        "BVK operates an in-house research and development function. Current recognition documents can be supplied through the qualification process after scope review.",
     },
     {
       question: "Which tests can BVK run?",
@@ -484,7 +496,7 @@ export const rdCfdPrototyping: SolutionPageContent = {
     },
   ],
   hero: {
-    eyebrow: "DSIR-recognised R&D centre",
+    eyebrow: "In-house R&D",
     title: "R&D, CFD &",
     titleAccent: "Prototyping",
     subtitle:
@@ -493,7 +505,7 @@ export const rdCfdPrototyping: SolutionPageContent = {
       { icon: "microscope", title: "CFD Analysis" },
       { icon: "box", title: "Rapid Prototyping" },
       { icon: "flask", title: "Physical Testing" },
-      { icon: "award", title: "DSIR Recognised" },
+      { icon: "award", title: "Controlled Development" },
     ],
     primary: { label: "Start a Development", href: "/contact" },
     secondary: { label: "Download Brochure", href: docs.greenEnergy, external: true },
@@ -516,7 +528,7 @@ export const rdCfdPrototyping: SolutionPageContent = {
     {
       icon: "award",
       title: "Government Recognised",
-      text: "DSIR-recognised in-house R&D centre.",
+      text: "In-house research and application development.",
     },
     {
       icon: "handshake",
@@ -534,7 +546,7 @@ export const rdCfdPrototyping: SolutionPageContent = {
       src: img.meshTestingLab,
       alt: "Quality engineer inspecting a woven mesh roll at BVK",
     },
-    badge: { title: "DSIR recognised", text: "Dept. of Scientific & Industrial Research" },
+    badge: { title: "In-house R&D", text: "application-led development" },
   },
   components: {
     eyebrow: "Services",
@@ -611,9 +623,9 @@ export const rdCfdPrototyping: SolutionPageContent = {
     eyebrow: "Recognition",
     title: "Government-recognised",
     titleAccent: "R&D",
-    body: "BVK's R&D efforts have received recognition from the Government of India through the DSIR programme, and BVK takes part in joint R&D programmes.",
+    body: "BVK develops mesh, coating and application routes through in-house research, modelling, prototyping and joint development programmes.",
     points: [
-      "DSIR recognition for in-house research and development",
+      "Controlled in-house research and development",
       "Joint R&D programmes with the Government of India",
       "Advanced Computational Fluid Dynamics (CFD) analysis",
       "Examination of grain structure",
@@ -625,7 +637,7 @@ export const rdCfdPrototyping: SolutionPageContent = {
       src: img.weavingMachine,
       alt: "Illustration: Precision mesh weaving machine used for prototype production",
     },
-    badge: { title: "DSIR recognised", text: "in-house R&D" },
+    badge: { title: "In-house R&D", text: "application development" },
   },
   specs: {
     caption: "Test methods and what each one tells you",
@@ -679,7 +691,7 @@ export const rdCfdPrototyping: SolutionPageContent = {
       {
         icon: "award",
         title: "Recognised Laboratory",
-        text: "In-house R&D recognised by the Government of India through DSIR.",
+        text: "In-house R&D supporting application development and validation.",
       },
       {
         icon: "cpu",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { getHomeData } from "@/lib/wordpress/home";
 import GatedDownload from "@/components/downloads/GatedDownload";
+import ThankYouConversion from "@/components/analytics/ThankYouConversion";
 
 export const revalidate = 900;
 
@@ -18,6 +19,7 @@ export default async function ThankYouPage() {
 
   return (
     <section className="on-ink flex min-h-screen items-center bg-ink pb-24 pt-40">
+      <ThankYouConversion />
       <div className="shell">
         <div className="max-w-2xl">
           <span className="flex h-14 w-14 items-center justify-center border border-brand text-brand">
@@ -27,8 +29,7 @@ export default async function ThankYouPage() {
           <h1 className="display-section mt-8 text-balance text-white">Enquiry received</h1>
 
           <p className="mt-6 text-base leading-relaxed text-on-dark-muted lg:text-lg">
-            Thank you. Your requirement is with our application engineering team, who will respond
-            to your enquiry.
+            Thank you. Your requirement has been received for review by our application engineering team.
           </p>
 
           {settings.email && (

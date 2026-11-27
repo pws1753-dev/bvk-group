@@ -7,29 +7,26 @@ import RfqForm, { type EnquiryMode } from "./RfqForm";
 /**
  * The public enquiry form.
  *
- * The technical RFQ form is built but deliberately not visible: it belongs to
- * the second stage of communication, after the team has spoken to the buyer.
- * Visitors only ever see the short general enquiry. The team shares a link of
- * the form /contact?stage=rfq#enquiry, which unlocks the RFQ form (and the tab
- * that switches between the two) for that visit.
+ * Technical RFQ is the primary public form; visitors can switch to a shorter
+ * general enquiry when their request is not yet specification-ready.
  */
 export default function EnquiryTabs() {
   return (
-    <Suspense fallback={<EnquiryPanel rfqUnlocked={false} />}>
+    <Suspense fallback={<EnquiryPanel rfqUnlocked />}>
       <FromUrl />
     </Suspense>
   );
 }
 
 function FromUrl() {
-  const unlocked = useSearchParams().get("stage") === "rfq";
-  return <EnquiryPanel rfqUnlocked={unlocked} />;
+  const generalFirst = useSearchParams().get("stage") === "general";
+  return <EnquiryPanel rfqUnlocked initialMode={generalFirst ? "general" : "technical"} />;
 }
 
-function EnquiryPanel({ rfqUnlocked }: { rfqUnlocked: boolean }) {
+function EnquiryPanel({ rfqUnlocked, initialMode = "technical" }: { rfqUnlocked: boolean; initialMode?: EnquiryMode }) {
   const [picked, setPicked] = useState<EnquiryMode | null>(null);
   // An unlocked visit opens on the RFQ form; the visitor can still switch tabs.
-  const mode: EnquiryMode = rfqUnlocked ? (picked ?? "technical") : "general";
+  const mode: EnquiryMode = rfqUnlocked ? (picked ?? initialMode) : "technical";
   const technical = mode === "technical";
 
   return (
@@ -39,8 +36,8 @@ function EnquiryPanel({ rfqUnlocked }: { rfqUnlocked: boolean }) {
       </h2>
       <p className="pt-2 text-grey">
         {technical
-          ? "The more information you share, the more precise our response."
-          : "Tell us about your application, partnership or question and our team will get back to you."}
+          ? "Complete application details support a more precise technical review."
+          : "Tell us about your application, partnership or question for review by our team."}
       </p>
 
       {rfqUnlocked && (

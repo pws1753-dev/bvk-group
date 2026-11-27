@@ -16,8 +16,8 @@ import { NextResponse } from "next/server";
  * enquirer always gets a clean result.
  */
 
-const REQUIRED_TECHNICAL = ["name", "company", "phone", "application", "message", "consent"] as const;
-const REQUIRED_GENERAL = ["name", "phone", "message", "consent"] as const;
+const REQUIRED_TECHNICAL = ["name", "company", "email", "phone", "country", "application", "productInterest", "quantity", "message", "consent"] as const;
+const REQUIRED_GENERAL = ["name", "email", "phone", "message", "consent"] as const;
 
 /** Mirrors the client rules in components/forms/RfqForm.tsx. */
 const ALLOWED_EXTENSIONS = new Set(["pdf", "step", "stp", "dwg", "dxf", "xlsx", "jpg", "jpeg", "png"]);
@@ -88,6 +88,7 @@ export async function POST(request: Request) {
     enquiryType: general ? "general" : "technical",
     topic: str(form, "topic"),
     application: str(form, "application"),
+    productInterest: str(form, "productInterest"),
     material: str(form, "material"),
     wireDiameter: str(form, "wireDiameter"),
     meshDensity: str(form, "meshDensity"),
@@ -101,17 +102,72 @@ export async function POST(request: Request) {
     message,
     source: str(form, "source"),
     landingPage: str(form, "landingPage"),
+    utmSource: str(form, "utmSource"),
+    utmMedium: str(form, "utmMedium"),
+    utmCampaign: str(form, "utmCampaign"),
     referer: request.headers.get("referer") ?? "",
   };
 
-  const smtpConfigured = Boolean(
-    process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
-  );
-
-  if (!smtpConfigured) {
-    // Visible in the host's runtime logs so no lead is lost before SMTP lands.
-    console.warn("[rfq] SMTP not configured — enquiry logged only:", JSON.stringify(enquiry));
+  const wpUrl = process.env.NEXT_PUBLIC_WORDPRESS_URL;
+  const apiKey = process.env.BVK_LEADS_API_KEY;
+  if (!wpUrl || !apiKey) {
+    console.error("[rfq] Lead storage is not configured.");
+    return NextResponse.json({ ok: false, error: "Enquiry submission is temporarily unavailable." }, { status: 503 });
   }
 
-  return NextResponse.json({ ok: true, notified: smtpConfigured });
+  const technicalSummary = [
+    `Enquiry type: ${enquiry.enquiryType}`,
+    enquiry.topic && `Topic: ${enquiry.topic}`,
+    enquiry.application && `Application: ${enquiry.application}`,
+    enquiry.productInterest && `Product: ${enquiry.productInterest}`,
+    enquiry.country && `Country: ${enquiry.country}`,
+    enquiry.material && `Material: ${enquiry.material}`,
+    enquiry.wireDiameter && `Wire diameter: ${enquiry.wireDiameter}`,
+    enquiry.meshDensity && `Mesh density / porosity: ${enquiry.meshDensity}`,
+    enquiry.meshType && `Knit / weave type: ${enquiry.meshType}`,
+    enquiry.pieceSize && `Piece size / diameter: ${enquiry.pieceSize}`,
+    enquiry.surfaceTreatment && `Surface treatment: ${enquiry.surfaceTreatment}`,
+    enquiry.stage && `Stage: ${enquiry.stage}`,
+    enquiry.quantity && `Quantity: ${enquiry.quantity}`,
+    enquiry.timeline && `Target timeline: ${enquiry.timeline}`,
+    `Requirement: ${enquiry.message}`,
+  ].filter(Boolean).join("\n");
+
+  const leadPayload: Record<string, unknown> = {
+    type: "enquiry",
+    name: enquiry.name,
+    company: enquiry.company,
+    email: enquiry.email,
+    phone: enquiry.phone,
+    pageUrl: enquiry.landingPage,
+    message: technicalSummary,
+    consent: true,
+    utmSource: enquiry.utmSource,
+    utmMedium: enquiry.utmMedium,
+    utmCampaign: enquiry.utmCampaign,
+  };
+
+  if (attachment) {
+    leadPayload.attachmentName = attachment.name;
+    leadPayload.attachmentType = attachment.type;
+    leadPayload.attachmentBase64 = Buffer.from(await attachment.arrayBuffer()).toString("base64");
+  }
+
+  try {
+    const upstream = await fetch(`${wpUrl.replace(/\/$/, "")}/wp-json/bvk/v1/leads`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Bvk-Key": apiKey },
+      body: JSON.stringify(leadPayload),
+      cache: "no-store",
+    });
+    if (!upstream.ok) {
+      const detail = await upstream.json().catch(() => null);
+      throw new Error((detail as { message?: string } | null)?.message ?? `Backend responded ${upstream.status}`);
+    }
+  } catch (error) {
+    console.error("[rfq] Failed to store enquiry:", error);
+    return NextResponse.json({ ok: false, error: "We could not record your enquiry. Please try again." }, { status: 502 });
+  }
+
+  return NextResponse.json({ ok: true, stored: true });
 }

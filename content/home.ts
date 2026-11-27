@@ -34,9 +34,9 @@ export const solutionsDuo: DuoCard[] = [
     image: "/bvk-assets/02-electrolyser-solutions.webp",
   },
   {
-    eyebrow: "AFC · SOFC · PEM",
+    eyebrow: "Application Review",
     title: "Fuel Cell Solutions",
-    text: "Woven and knitted mesh for gas diffusion, current collection and electrode support in AFC, SOFC and PEM stacks.",
+    text: "Woven and knitted mesh reviewed for gas diffusion, current collection and electrode support.",
     points: [
       { text: "Gas diffusion layers (GDL)", icon: "layers" },
       { text: "Current collection and distribution", icon: "network" },
@@ -78,7 +78,7 @@ export const materials: MaterialCard[] = [
   {
     symbol: "+",
     title: "Custom Mesh Engineering",
-    text: "Wire 0.05–0.30 mm, single, double and multi-end knits, and corrugated, flattened or laser-cut parts to drawing.",
+    text: "Knitted and formed mesh components developed around application requirements and drawings.",
     href: "/precision-mesh-solutions",
   },
 ];
@@ -100,7 +100,7 @@ export const processSteps: ProcessStep[] = [
   },
   {
     title: "Material Selection",
-    text: "A material recommendation from fourteen catalogued alloys.",
+    text: "A material recommendation based on chemistry, duty and geometry.",
     image: "/media/bvk-process-02-material-selection.webp",
     imageAlt: "Woven mesh sheets and metal strips",
   },
@@ -168,7 +168,7 @@ export const applicationItems: ApplicationItem[] = [
   },
   {
     title: "Fuel Cells",
-    text: "Electrode components for AFC, SOFC and PEM stacks.",
+    text: "Electrode components reviewed against the fuel-cell architecture and duty.",
     href: "/fuel-cell-solutions",
   },
   {

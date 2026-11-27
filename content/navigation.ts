@@ -82,9 +82,9 @@ export const navigation: NavItem[] = [
           {
             label: "Fuel Cell Solutions",
             href: "/fuel-cell-solutions",
-            tagline: "AFC · SOFC · PEM components",
-            spec: "AFC · SOFC · PEM · gas diffusion and electrode support",
-            description: "Gas diffusion, current collection and electrode support for AFC, SOFC and PEM.",
+            tagline: "Application-reviewed components",
+            spec: "Gas diffusion · current collection · electrode support",
+            description: "Mesh components reviewed against the fuel-cell architecture and operating duty.",
             icon: Zap,
           },
           {
@@ -112,7 +112,7 @@ export const navigation: NavItem[] = [
             label: "Knitted Mesh Solutions",
             href: "/knitted-mesh-solutions",
             tagline: "Stacks, GDLs, elastic elements",
-            spec: "Wire 0.05–0.30 mm · large single-piece diameters",
+            spec: "Construction and geometry reviewed to drawing",
             description: "Single, double and multi-end knits for stacks, GDLs and elastic elements.",
             icon: Network,
           },
@@ -148,7 +148,7 @@ export const navigation: NavItem[] = [
             label: "Engineering & Manufacturing",
             href: "/engineering-manufacturing",
             tagline: "Integrated weaving plant",
-            spec: "Integrated weaving plant · IATF 16949 · 100% traceability",
+            spec: "Integrated weaving · treatment · inspection",
             description: "An integrated weaving plant with Industry 4.0 process control.",
             icon: Factory,
           },
@@ -156,7 +156,7 @@ export const navigation: NavItem[] = [
             label: "Process & Treatments",
             href: "/process-treatments",
             tagline: "Annealing, coating, cutting",
-            spec: "Annealing · coating · corrugation 4–10 mm · laser cutting",
+            spec: "Four treatments · nine manufacturing processes",
             description: "Annealing, coating, forming and cutting — a roll becomes a component.",
             icon: Flame,
           },
@@ -164,7 +164,7 @@ export const navigation: NavItem[] = [
             label: "R&D, CFD & Prototyping",
             href: "/rd-cfd-prototyping",
             tagline: "Evidence before tooling",
-            spec: "CFD · air permeability · grain structure · DSIR recognised",
+            spec: "CFD · prototyping · application testing",
             description: "Choose the mesh on evidence before you commit to tooling and volume.",
             icon: FlaskConical,
           },
@@ -208,7 +208,7 @@ export const navigation: NavItem[] = [
             label: "Sustainability",
             href: "/sustainability",
             tagline: "31% renewable energy",
-            spec: "31% in FY 2025–26 · ISO 14001 · ISO 50001",
+            spec: "31% renewable-energy consumption in FY 2025–26",
             description: "31% of energy consumption came from renewable sources in FY 2025–26.",
             icon: Leaf,
           },
@@ -299,4 +299,4 @@ export const navCredentials: { value: string; label: string }[] = [
   { value: "650+ MT", label: "metal a year" },
 ];
 
-export const navStandards = "IATF 16949 · ISO 9001 · AS9100 · DSIR";
+export const navStandards = "Current qualification documents available on request";

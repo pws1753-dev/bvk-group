@@ -67,16 +67,7 @@ export function organisationSchema(settings: {
       addressCountry: "IN",
     },
     sameAs: [settings.linkedin].filter(Boolean),
-    hasCredential: settings.credentials?.length
-      ? settings.credentials
-      : [
-          "IATF 16949:2016",
-          "ISO 9001:2015",
-          "ISO 14001:2015",
-          "ISO 45001:2018",
-          "EN 9100 / AS9100",
-          "DSIR Recognised R&D Centre",
-        ],
+    hasCredential: settings.credentials?.length ? settings.credentials : undefined,
   };
 }
 

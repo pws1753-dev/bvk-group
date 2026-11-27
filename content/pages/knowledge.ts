@@ -14,12 +14,12 @@ export const resources: SolutionPageContent = {
     {
       question: "Which certifications does BVK refer to?",
       answer:
-        "BVK literature refers to IATF 16949:2016, ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018, together with DSIR recognition for in-house R&D. The certification badges are shown on this site. For documents needed in your qualification process, contact the team.",
+        "Current certificates and declarations are supplied through the qualification process after their entity, validity and scope have been checked for the requested product or programme.",
     },
     {
       question: "Is there a datasheet for a specific mesh specification?",
       answer:
-        "The brochures set out the material range, parameter ranges and process capability. For a specific component, share the application and requirements through the enquiry form and the engineering team will respond.",
+        "The brochures describe general material and process capability. For a specific component, share the application and requirements through the technical enquiry form for review.",
     },
   ],
   hero: {
@@ -43,7 +43,7 @@ export const resources: SolutionPageContent = {
   },
   benefits: [
     { icon: "file", title: "Four Brochures", text: "Green energy, filter elements, knitted mesh and hydrogen." },
-    { icon: "badge", title: "Credentials", text: "IATF, ISO and DSIR recognition." },
+    { icon: "badge", title: "Qualification Documents", text: "Current documents supplied after scope review." },
     { icon: "flask", title: "Material Data", text: "Fourteen alloys with AISI/UNS designations." },
     { icon: "headset", title: "Direct Contact", text: "For anything specific to your component." },
   ],
@@ -159,7 +159,7 @@ export const resources: SolutionPageContent = {
   ],
   cta: standardCta({
     title: "Need a document\nthat is not here?",
-    body: "Tell us what your qualification process requires and the team will respond.",
+    body: "Tell us what your qualification process requires for review by the team.",
     brochure: docs.knittedMesh,
     eyebrow: "Resources",
   }),
@@ -187,7 +187,7 @@ export const insights: SolutionPageContent = {
     {
       question: "How does wire diameter affect mesh performance?",
       answer:
-        "Across the 0.05 mm to 0.30 mm range, wire diameter sets pore size, surface area, stiffness and conductivity simultaneously. It is rarely a free variable — changing it to fix one property will move the other three.",
+        "Wire diameter affects pore size, surface area, stiffness and conductivity simultaneously. It is not a free variable: changing it to adjust one property can move the others.",
     },
     {
       question: "Does treatment really change how mesh performs?",
@@ -266,7 +266,7 @@ export const insights: SolutionPageContent = {
       },
       {
         title: "Wire diameter drives more than pore size",
-        text: "Across 0.05–0.30 mm, wire diameter sets surface area, stiffness and conductivity at the same time. It is rarely a free variable.",
+        text: "Wire diameter sets surface area, stiffness and conductivity at the same time. It is rarely a free variable.",
       },
       {
         title: "Validate the batch, not the sample",
@@ -278,7 +278,7 @@ export const insights: SolutionPageContent = {
     eyebrow: "Before you RFQ",
     title: "What to have",
     titleAccent: "ready",
-    body: "An enquiry with these answers gets a technical response quickly. One without them starts with a round of questions.",
+    body: "These inputs give the technical team enough context to begin an application review.",
     points: [
       "Application and which position in the assembly the mesh occupies",
       "Medium, chemistry and concentration",
@@ -416,7 +416,7 @@ export const faqs: SolutionPageContent = {
     },
     {
       question: "How are BVK electrodes tested and validated?",
-      answer: "Products undergo quality checks through the manufacturing route, supported by BVK's ISO 9001, ISO 14001 and ISO 45001 management systems. Project-specific validation requirements are agreed with the customer.",
+      answer: "Products undergo quality checks through the manufacturing route. Project-specific validation and documentation requirements are agreed with the customer, and current qualification documents are supplied on request.",
     },
     {
       question: "What safety considerations are built into BVK electrodes?",
@@ -432,7 +432,11 @@ export const faqs: SolutionPageContent = {
     },
     {
       question: "Does BVK hold intellectual property for its weaving and coating processes?",
-      answer: "BVK has DSIR-recognised in-house R&D and continues to develop proprietary weaving patterns and coating processes. Project-specific intellectual-property details can be discussed under the appropriate confidentiality terms.",
+      answer: "BVK continues to develop proprietary weaving patterns and coating processes through its in-house R&D work. Project-specific intellectual-property details can be discussed under the appropriate confidentiality terms.",
+    },
+    {
+      question: "What innovations is BVK currently developing for electrolyser technology?",
+      answer: "BVK is developing advanced coating materials, weave patterns intended to support gas release, and additional material routes. Any performance benefit is validated against the specific application and operating conditions before it is claimed for a customer programme.",
     },
     {
       question: "How does BVK support scale-up?",
@@ -463,10 +467,10 @@ export const faqs: SolutionPageContent = {
     },
   },
   benefits: [
-    { icon: "ruler", title: "0.05–0.30 mm", text: "Knitted mesh wire diameter range." },
-    { icon: "spool", title: "Large Single Pieces", text: "Single-piece diameter capability." },
-    { icon: "flask", title: "14 Alloys", text: "Catalogued material range." },
-    { icon: "globe", title: "25+ Countries", text: "Current export reach." },
+    { icon: "ruler", title: "Made to Requirement", text: "Geometry reviewed against the application." },
+    { icon: "spool", title: "Woven & Knitted", text: "Construction selected for the required function." },
+    { icon: "flask", title: "Material Review", text: "Metal selected against chemistry and duty." },
+    { icon: "globe", title: "Project Support", text: "From enquiry through application review." },
   ],
   overview: {
     eyebrow: "Overview",
@@ -523,24 +527,21 @@ export const faqs: SolutionPageContent = {
     titleAccent: "get most often",
     body: "Short answers to the enquiries that arrive weekly. Page-specific questions are answered in the accordion further down, and anything else is best asked directly.",
     points: [
-      "Materials — nickel 201/202, titanium, stainless steel, copper, aluminium, Hastelloy and specialty alloys; fourteen catalogued grades",
-      "Knitted wire diameter — 0.05 mm to 0.30 mm",
-      "Knit types — single, double and multi-end",
-      "Single-piece sizes — large diameters, removing seams from circular components",
-      "Corrugation — 4 to 10 mm, in herringbone, W and V profiles",
-      "Treatments — degreased, annealed, coated or plated",
-      "Certifications — IATF 16949, ISO 9001, ISO 14001, ISO 45001, ISO 50001, DSIR, CE, RoHS, REACH",
-      "Standards referenced — ASTM B164, ISO 9044, DSIR-RDI and ISO 22734-ready QMS",
-      "Export — currently supplying 25+ countries",
+      "Materials are selected against chemistry, conductivity and corrosion duty",
+      "Woven or knitted construction is selected against the required function",
+      "Geometry, density and finished form are confirmed from the application",
+      "Treatments and coating routes are reviewed with the substrate design",
+      "Drawings, quantity and operating conditions support a faster capability review",
+      "Detailed values and validated performance data are shared through controlled technical documents",
     ],
     image: {
       src: img.stainlessMeshRoll,
       alt: "Illustration: Stainless steel mesh roll",
     },
-    badge: { title: "Still unanswered?", text: "An engineer will reply directly" },
+    badge: { title: "Still unanswered?", text: "Submit it for technical review" },
   },
   why: {
-    eyebrow: "How we respond",
+    eyebrow: "How enquiries are reviewed",
     title: "An engineer,",
     titleAccent: "not a form letter",
     intro:
@@ -548,8 +549,8 @@ export const faqs: SolutionPageContent = {
     cards: [
       {
         icon: "headset",
-        title: "Technical First Response",
-        text: "The first reply addresses the engineering question, not the commercial one.",
+        title: "Technical Review",
+        text: "The application and engineering question are reviewed before a route is proposed.",
       },
       {
         icon: "microscope",
