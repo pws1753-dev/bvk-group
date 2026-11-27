@@ -20,14 +20,14 @@ export interface DuoCard {
 
 export const solutionsDuo: DuoCard[] = [
   {
-    eyebrow: "Alkaline & PEM",
+    eyebrow: "Alkaline & AEM",
     title: "Electrolyser Solutions",
-    text: "Precision woven and knitted mesh for alkaline and PEM electrolyser stacks.",
+    text: "Precision woven and knitted mesh for alkaline and AEM electrolyser stacks.",
     points: [
-      { text: "Catalyst support and electrode substrates", icon: "layers" },
-      { text: "Gas diffusion and porous transport layers (GDL / PTL)", icon: "wind" },
+      { text: "Electrode substrates and catalyst support", icon: "layers" },
+      { text: "Membrane electrode assemblies (MEAs) and gas diffusion layers (GDLs)", icon: "wind" },
       { text: "Current collection and distribution", icon: "zap" },
-      { text: "Nickel elastic elements and separators", icon: "atom" },
+      { text: "Metal elastic elements and separators", icon: "atom" },
     ],
     href: "/electrolyser-solutions",
     cta: "Explore electrolysers",
@@ -162,8 +162,8 @@ export interface ApplicationItem {
 
 export const applicationItems: ApplicationItem[] = [
   {
-    title: "Green Hydrogen",
-    text: "Electrolyser stack cores, GDL / PTL layers and elastic elements.",
+    title: "Hydrogen Production",
+    text: "Electrolyser stack cores, MEAs, GDLs and elastic elements.",
     href: "/electrolyser-solutions",
   },
   {

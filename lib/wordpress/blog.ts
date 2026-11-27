@@ -356,7 +356,7 @@ const BLOG_SETTINGS_FALLBACK: BlogSettings = {
   bottom: {
     eyebrow: "Ask the engineers",
     title: "Have a question this article doesn't answer?",
-    text: "Send the application, the duty and the envelope. Our application engineers reply with a material recommendation and an indicative lead time.",
+    text: "Send the application, the duty and the envelope. Our application engineers will review the requirement and respond with the appropriate next steps.",
     label: "Contact our engineers",
     url: "/contact#enquiry-general",
     label2: "",

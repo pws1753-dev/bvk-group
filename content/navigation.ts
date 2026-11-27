@@ -6,10 +6,10 @@ import {
   Droplets,
   Factory,
   FileText,
+  Filter,
   Flame,
   FlaskConical,
   Globe2,
-  Grid3x3,
   Layers,
   Leaf,
   Lightbulb,
@@ -69,14 +69,14 @@ export const navigation: NavItem[] = [
     blurb: "Mesh and components for hydrogen and industry.",
     groups: [
       {
-        title: "Solutions",
+        title: "Applications",
         links: [
           {
             label: "Electrolyser Solutions",
             href: "/electrolyser-solutions",
             tagline: "Mesh for green hydrogen",
-            spec: "Ni 201/202 · titanium · stainless · alkaline + PEM",
-            description: "Mesh materials and precision components for green hydrogen production.",
+            spec: "Metal mesh · electrode substrates · alkaline + AEM",
+            description: "Mesh materials and precision components for hydrogen production.",
             icon: Droplets,
           },
           {
@@ -87,19 +87,19 @@ export const navigation: NavItem[] = [
             description: "Gas diffusion, current collection and electrode support for AFC, SOFC and PEM.",
             icon: Zap,
           },
+          {
+            label: "Filter Solutions",
+            href: "/industrial-filtration",
+            tagline: "Hydrogen purification filters",
+            spec: "Woven mesh · purification · custom filter components",
+            description: "Woven-mesh filters for hydrogen purification and approved industrial applications.",
+            icon: Filter,
+          },
         ],
       },
       {
         title: "Mesh products",
         links: [
-          {
-            label: "Precision Mesh Solutions",
-            href: "/precision-mesh-solutions",
-            tagline: "Woven and knitted, to drawing",
-            spec: "14 catalogued alloys · woven and knitted · cut to drawing",
-            description: "Woven and knitted mesh engineered around your application.",
-            icon: Grid3x3,
-          },
           {
             label: "Woven Mesh Solutions",
             href: "/woven-mesh-solutions",
@@ -115,6 +115,14 @@ export const navigation: NavItem[] = [
             spec: "Wire 0.05–0.30 mm · large single-piece diameters",
             description: "Single, double and multi-end knits for stacks, GDLs and elastic elements.",
             icon: Network,
+          },
+          {
+            label: "Catalyst-Coated Electrodes",
+            href: "/catalyst-coated-electrodes",
+            tagline: "Coated woven electrodes",
+            spec: "Woven substrates · catalytic coatings · application-specific design",
+            description: "High-performance woven wire mesh electrodes with advanced catalytic coatings.",
+            icon: FlaskConical,
           },
         ],
       },
@@ -184,7 +192,7 @@ export const navigation: NavItem[] = [
             label: "About BVK Hydrotech",
             href: "/about",
             tagline: "Jaipur, weaving since 1963",
-            spec: "Since 1963 · 300+ people · 650+ MT of metal a year",
+            spec: "Since 1963 · 2M+ sqm weaving capacity · 650+ MT a year",
             description: "A BVK Group company from Jaipur, weaving technical mesh since 1963.",
             icon: Building2,
           },
@@ -199,9 +207,9 @@ export const navigation: NavItem[] = [
           {
             label: "Sustainability",
             href: "/sustainability",
-            tagline: "50%+ renewable energy",
-            spec: "50%+ renewable energy · ISO 14001 · ISO 50001",
-            description: "More than half of our energy already comes from renewables.",
+            tagline: "31% renewable energy",
+            spec: "31% in FY 2025–26 · ISO 14001 · ISO 50001",
+            description: "31% of energy consumption came from renewable sources in FY 2025–26.",
             icon: Leaf,
           },
           {

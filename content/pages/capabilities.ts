@@ -23,7 +23,7 @@ export const engineeringManufacturing: SolutionPageContent = {
     },
     {
       question: "What is BVK's production scale?",
-      answer: "BVK converts 650+ MT of metal per annum, with 300+ employees and exports to 25+ countries.",
+      answer: "BVK has 2M+ sqm of weaving capacity, converts 650+ MT of metal per annum and exports to 25+ countries.",
     },
     {
       question: "Where is the plant located?",
@@ -50,7 +50,7 @@ export const engineeringManufacturing: SolutionPageContent = {
     },
   },
   benefits: [
-    { icon: "users", title: "300+ Employees", text: "An integrated weaving organisation." },
+    { icon: "ruler", title: "2M+ sqm Capacity", text: "Integrated annual weaving capacity." },
     { icon: "trending", title: "650+ MT p.a.", text: "Annual metal volume converted." },
     { icon: "globe", title: "German Equipment", text: "Equipment origin: Germany." },
     { icon: "badge", title: "IATF 16949", text: "Automotive-grade process discipline." },

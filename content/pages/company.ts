@@ -24,7 +24,7 @@ export const about: SolutionPageContent = {
     {
       question: "How large is the operation?",
       answer:
-        "The group employs 300+ people and converts 650+ MT of metal into mesh each year on an integrated weaving platform running German-origin equipment.",
+        "BVK has 2M+ sqm of weaving capacity and converts 650+ MT of metal into mesh each year on an integrated weaving platform.",
     },
     {
       question: "Which certifications does BVK Hydrotech hold?",
@@ -38,14 +38,14 @@ export const about: SolutionPageContent = {
     },
   ],
   hero: {
-    eyebrow: "Indian agility. German precision. Performance engineered.",
+    eyebrow: "BVK Hydrotech India Pvt. Ltd.",
     title: "About BVK",
     titleAccent: "Hydrotech",
     subtitle:
       "A BVK Group company from Jaipur, weaving technical mesh since 1963 — now applying six decades of filtration discipline to green hydrogen and fuel cells.",
     features: [
       { icon: "calendar", title: "Since 1963" },
-      { icon: "users", title: "300+ Employees" },
+      { icon: "ruler", title: "2M+ sqm Capacity" },
       { icon: "globe", title: "25+ Countries" },
       { icon: "trending", title: "650+ MT p.a." },
     ],
@@ -60,13 +60,13 @@ export const about: SolutionPageContent = {
     { icon: "calendar", title: "Founded 1963", text: "Four generations of family ownership." },
     { icon: "factory", title: "Integrated Plant", text: "Weaving to finishing in one facility." },
     { icon: "globe", title: "German Equipment", text: "Equipment origin: Germany." },
-    { icon: "turbine", title: "50%+ Renewable", text: "Of current energy consumption." },
+    { icon: "turbine", title: "31% Renewable", text: "Renewable-energy consumption in FY 2025–26." },
   ],
   overview: {
     eyebrow: "The group",
     title: "A portfolio to meet",
     titleAccent: "all your needs",
-    body: "BVK Group is a diversified enterprise with a presence in precision industrial filtration, IT & Infocom, education and real estate since 1963. BVK strives to embrace customer satisfaction through continuous improvement in its products and services. The group's long-standing experience across multiple industrial filtration segments allows it to offer customised and value-engineered solutions for challenging process environments.",
+    body: "BVK Hydrotech India Pvt. Ltd. is a BVK Group company based in Jaipur. It applies the group's industrial heritage since 1963 to precision woven and knitted metal mesh, finished components, hydrogen applications, fuel cells and filtration.",
     action: { label: "See Our Capability", href: "/engineering-manufacturing" },
     image: {
       src: img.teamGroup,
@@ -232,7 +232,7 @@ export const about: SolutionPageContent = {
       { parameter: "Legal entity", value: "BVK Hydrotech India Pvt. Ltd., a BVK Group company" },
       { parameter: "Group founded", value: "1963 — over 60 years in technical woven mesh" },
       { parameter: "Location", value: "Industrial Area, Jhotwara, Jaipur 302012, Rajasthan, India" },
-      { parameter: "Employees", value: "300+ across the group" },
+      { parameter: "Weaving capacity", value: "2M+ sqm" },
       { parameter: "Annual metal volume", value: "650+ MT per annum" },
       { parameter: "Equipment origin", value: "Germany" },
       { parameter: "Export reach", value: "25+ countries" },
@@ -242,7 +242,7 @@ export const about: SolutionPageContent = {
       },
       { parameter: "Recognition", value: "DSIR-recognised in-house R&D" },
       { parameter: "Material compliance", value: "CE marking, RoHS compliant, REACH compliant" },
-      { parameter: "Renewable energy", value: "50%+ of consumption, targeting 100% self-reliance" },
+      { parameter: "Renewable energy", value: "31% of consumption in FY 2025–26" },
     ],
   },
   sustainability: sustainabilityBand,
@@ -341,12 +341,12 @@ export const sustainability: SolutionPageContent = {
     title: "Sustainability",
     titleAccent: "at BVK",
     subtitle:
-      "More than half of BVK's energy already comes from renewables, packaging is fully reusable, and the ESG target is set at 2030 — because a clean-energy supply chain is only as clean as its suppliers.",
+      "In FY 2025–26, 31% of BVK's energy consumption came from renewable sources, supported by certified environmental, energy and safety management systems.",
     features: [
-      { icon: "turbine", title: "50%+ Renewable" },
-      { icon: "recycle", title: "Circular Packaging" },
-      { icon: "target", title: "ESG by 2030" },
-      { icon: "users", title: "20% Women" },
+      { icon: "turbine", title: "31% Renewable" },
+      { icon: "leaf", title: "ISO 14001" },
+      { icon: "bolt", title: "ISO 50001" },
+      { icon: "shield", title: "ISO 45001" },
     ],
     primary: { label: "Talk to Our Team", href: "/contact" },
     secondary: { label: "Download Brochure", href: docs.greenEnergy, external: true },
@@ -358,30 +358,30 @@ export const sustainability: SolutionPageContent = {
   benefits: [
     {
       icon: "leaf",
-      title: "50%+ Renewable Energy",
-      text: "Of current energy consumption.",
+      title: "31% Renewable Energy",
+      text: "Of energy consumption in FY 2025–26.",
     },
     {
-      icon: "recycle",
-      title: "100% Reusable Packaging",
-      text: "Fully recyclable, supporting circularity.",
+      icon: "leaf",
+      title: "Environmental Management",
+      text: "ISO 14001-certified systems.",
     },
     {
-      icon: "target",
-      title: "ESG Goals by 2030",
-      text: "A dated target, not an open commitment.",
+      icon: "bolt",
+      title: "Energy Management",
+      text: "ISO 50001-certified systems.",
     },
     {
-      icon: "users",
-      title: "20% Women",
-      text: "Of employees across the group.",
+      icon: "shield",
+      title: "Health & Safety",
+      text: "ISO 45001-certified systems.",
     },
   ],
   overview: {
     eyebrow: "Overview",
     title: "Responsibility",
     titleAccent: "in action",
-    body: "BVK prioritises Environmental, Social and Governance objectives as a move towards reducing carbon emissions and achieving ESG goals. A notable aspect of these initiatives is that 50% of our energy consumption currently comes from renewable sources, and our goal is to become 100% self-reliant with renewable sources. For customers building low-carbon equipment, that matters: an electrolyser component made with coal-fired electricity carries that footprint into your product.",
+    body: "BVK works to reduce the environmental impact of manufacturing through renewable-energy use and certified environmental and energy management systems. The renewable share was 31% in FY 2025–26 and is reviewed at the end of each financial year.",
     action: { label: "See Our Commitments", href: "#components" },
     image: {
       src: img.womenTechnician,
@@ -402,19 +402,11 @@ export const sustainability: SolutionPageContent = {
     callouts: [
       {
         title: "Renewable Energy",
-        text: "50%+ of energy needs already powered through renewables, with a goal of complete self-reliance.",
+        text: "31% of energy consumption came from renewable sources in FY 2025–26.",
       },
       {
         title: "Digital Energy Management",
         text: "A digital energy management system driving conservation across the plant.",
-      },
-      {
-        title: "Diversity",
-        text: "20% of employees in the group are women.",
-      },
-      {
-        title: "Sustainable Packaging",
-        text: "Packaging solutions that are completely reusable and recyclable, supporting a circular economy.",
       },
       {
         title: "Certified Systems",
@@ -432,13 +424,11 @@ export const sustainability: SolutionPageContent = {
     titleAccent: "becomes yours",
     body: "If you are building electrolysers or fuel cells, your product's environmental case depends partly on where its components came from. These are the things a customer's sustainability team usually asks us for.",
     points: [
-      "Renewable share of manufacturing energy — currently 50%+",
+      "Renewable share of manufacturing energy — 31% in FY 2025–26",
       "Energy management system certification — ISO 50001:2018",
       "Environmental management system certification — ISO 14001:2015",
       "Occupational health and safety certification — ISO 45001:2018",
-      "Packaging recyclability — 100% reusable and recyclable",
       "Material compliance declarations — RoHS and REACH",
-      "Dated improvement target — ESG goals set for 2030",
     ],
     image: {
       src: img.hydrogenValley,
@@ -452,8 +442,8 @@ export const sustainability: SolutionPageContent = {
     rows: [
       {
         parameter: "Renewable energy share",
-        value: "50%+ of energy consumption",
-        note: "Green Energy Brochure",
+        value: "31% of energy consumption",
+        note: "FY 2025–26 confirmed figure",
       },
       {
         parameter: "Renewable self-reliance",
@@ -476,29 +466,18 @@ export const sustainability: SolutionPageContent = {
         note: "ISO 45001:2018",
       },
       {
-        parameter: "Packaging",
-        value: "100% reusable and recyclable",
-        note: "Circular economy approach",
-      },
-      {
         parameter: "Material compliance",
         value: "Declared",
         note: "RoHS and REACH declarations",
-      },
-      {
-        parameter: "Diversity",
-        value: "20% of group employees are women",
-        note: "Green Energy Brochure",
       },
     ],
   },
   sustainability: {
     eyebrow: "The goal",
-    title: "100% self-reliant on renewables",
-    body: "Half of BVK's energy consumption already comes from renewable sources. The remaining half is the work in progress, and the target date for the wider ESG programme is 2030.",
+    title: "Measured renewable-energy progress",
+    body: "Renewable sources accounted for 31% of BVK's energy consumption in FY 2025–26. The figure is reviewed at the end of each financial year.",
     stats: [
-      { icon: "turbine", value: "50%+", text: "Energy needs powered by renewables today" },
-      { icon: "target", value: "2030", text: "Horizon for the full ESG programme" },
+      { icon: "turbine", value: "31%", text: "Renewable-energy consumption in FY 2025–26" },
     ],
     image: { src: img.forestValley, alt: "" },
   },
@@ -507,7 +486,7 @@ export const sustainability: SolutionPageContent = {
     title: "A circular",
     titleAccent: "approach",
     intro:
-      "We embrace packaging solutions that are completely reusable and can be recycled, supporting a circular economy. Adopting 100% reusable and recyclable packaging aligns with our sustainability efforts and fulfils corporate social responsibility objectives.",
+      "BVK combines measured renewable-energy use with certified environmental and energy management systems, while continuing to improve resource efficiency across manufacturing.",
     cards: [
       {
         icon: "recycle",

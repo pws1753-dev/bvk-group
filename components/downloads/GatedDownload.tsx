@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, ReactNode, useEffect, useId, useState } from "react";
+import { FormEvent, ReactNode, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Loader2, X } from "lucide-react";
 import { isDownloadable } from "@/lib/downloads/isDownloadable";
@@ -15,6 +15,7 @@ interface GatedDownloadProps {
 }
 
 type Phase = "idle" | "open" | "submitting" | "error";
+const subscribeToHydration = () => () => {};
 
 /**
  * Drop-in replacement for `<a href target="_blank">` on every document link
@@ -26,8 +27,7 @@ export default function GatedDownload({ href, children, className, documentTitle
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
   const titleId = useId();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(subscribeToHydration, () => true, () => false);
 
   if (!isDownloadable(href)) {
     return (

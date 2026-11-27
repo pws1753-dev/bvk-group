@@ -9,10 +9,9 @@ import { img } from "./assets";
 export const sustainabilityBand: NonNullable<SolutionPageContent["sustainability"]> = {
   eyebrow: "Sustainability",
   title: "Powering a cleaner planet",
-  body: "Woven and knitted mesh support electrolysers and fuel cells across the green hydrogen value chain. BVK also powers 50%+ of its energy needs through renewables, with a goal of becoming 100% self-reliant.",
+  body: "Woven and knitted mesh support electrolysers and fuel cells across the hydrogen value chain. In FY 2025–26, 31% of BVK's energy consumption came from renewable sources.",
   stats: [
-    { icon: "turbine", value: "50%+", text: "Energy needs powered by renewables" },
-    { icon: "recycle", value: "100%", text: "Renewable self-reliance goal" },
+    { icon: "turbine", value: "31%", text: "Renewable-energy consumption in FY 2025–26" },
   ],
   image: { src: img.forestValley, alt: "" },
 };

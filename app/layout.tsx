@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     "nickel knitted mesh",
     "precision woven wire mesh India",
     "alkaline electrolyser GDL",
-    "PEM electrolyser components",
+    "AEM electrolyser components",
     "BVK Hydrotech",
   ],
   authors: [{ name: "BVK Hydrotech India Pvt. Ltd." }],

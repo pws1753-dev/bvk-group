@@ -55,10 +55,9 @@ export function organisationSchema(settings: {
     description:
       "Manufacturer of precision woven and knitted metal mesh for green hydrogen electrolysers, fuel cells and industrial filtration.",
     parentOrganization: { "@type": "Organization", name: "BVK Group" },
-    slogan: settings.tagline ?? "Indian Agility. German Precision. Performance Engineered.",
+    slogan: "Precision mesh engineered around the application.",
     email: settings.email ?? undefined,
     telephone: settings.phone ?? undefined,
-    numberOfEmployees: { "@type": "QuantitativeValue", minValue: 300 },
     address: {
       "@type": "PostalAddress",
       streetAddress: "Industrial Area, Jhotwara",

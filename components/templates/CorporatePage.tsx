@@ -10,6 +10,9 @@ import InnerHeroImage from "@/components/sections/InnerHeroImage";
 import GatedDownload from "@/components/downloads/GatedDownload";
 import styles from "./CorporatePage.module.css";
 
+// Detailed specifications are shared only through gated, approved documents.
+const SHOW_PUBLIC_SPEC_TABLES = false;
+
 /**
  * The layout for company, capability and knowledge pages.
  *
@@ -245,7 +248,7 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
       {content.team && <LeadershipTeam team={content.team} />}
 
       {/* SPEC TABLE — square, ink header, zebra rows. */}
-      {content.specs && (
+      {SHOW_PUBLIC_SPEC_TABLES && content.specs && (
         <section id="specifications" className="section bg-surface">
           <div className="shell">
             <p className="eyebrow text-brand-deep">Specifications</p>

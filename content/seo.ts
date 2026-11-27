@@ -14,7 +14,7 @@ export const pageSeo: Record<string, PageSeo> = {
   about: {
     title: "About BVK Hydrotech | Precision Mesh Maker Since 1963",
     description:
-      "BVK Hydrotech is a Jaipur precision wire mesh manufacturer, part of BVK Group since 1963. 300+ people, 650+ MT a year, exporting to 25+ countries.",
+      "BVK Hydrotech is a Jaipur precision wire mesh manufacturer, part of BVK Group since 1963, with 2M+ sqm weaving capacity, 650+ MT annual metal volume and exports to 25+ countries.",
     keywords: [
       "BVK Hydrotech",
       "precision mesh manufacturer India",
@@ -120,15 +120,15 @@ export const pageSeo: Record<string, PageSeo> = {
   },
 
   "electrolyser-solutions": {
-    title: "Electrolyser Mesh for Green Hydrogen | Alkaline & PEM",
+    title: "Electrolyser Mesh for Hydrogen Production | Alkaline & AEM",
     description:
-      "Electrolyser mesh for alkaline and PEM stacks: GDL and PTL layers, catalyst support, current collection and nickel elastic elements. Single-piece large sizes.",
+      "Electrolyser mesh for alkaline and AEM stacks: electrode substrates, catalyst support, MEAs, GDLs, current collection and metal elastic elements.",
     keywords: [
       "electrolyser mesh",
       "alkaline electrolyser components",
-      "PEM electrolyser mesh",
-      "porous transport layer",
-      "PTL mesh",
+      "AEM electrolyser mesh",
+      "membrane electrode assembly components",
+      "MEA components",
       "catalyst support mesh",
       "current collector mesh",
       "green hydrogen mesh manufacturer",
@@ -137,7 +137,7 @@ export const pageSeo: Record<string, PageSeo> = {
       type: "Product",
       name: "Electrolyser Mesh Components",
       description:
-        "Woven and knitted metal mesh for alkaline and PEM electrolyser stacks: gas diffusion and porous transport layers, catalyst support, current collection and elastic elements.",
+        "Woven and knitted metal mesh for alkaline and AEM electrolyser stacks: electrode substrates, catalyst support, MEAs, GDLs, current collection and elastic elements.",
       material: ["Nickel 201", "Nickel 202", "Titanium", "Stainless steel", "Specialty alloys"],
     },
   },
@@ -195,7 +195,7 @@ export const pageSeo: Record<string, PageSeo> = {
   "energy-clean-tech": {
     title: "Green Hydrogen Mesh Components | Energy & Clean Tech",
     description:
-      "Green hydrogen mesh components for electrolysis, fuel cells, purification and balance of plant — from a manufacturer running 50%+ on renewable energy.",
+      "Hydrogen mesh components for electrolysis, fuel cells, purification and balance of plant — from a manufacturer with 31% renewable-energy consumption in FY 2025–26.",
     keywords: [
       "green hydrogen mesh components",
       "hydrogen electrolysis components",
@@ -299,9 +299,9 @@ export const pageSeo: Record<string, PageSeo> = {
   },
 
   sustainability: {
-    title: "Sustainable Mesh Manufacturing | 50%+ Renewable Energy",
+    title: "Sustainable Mesh Manufacturing | 31% Renewable Energy",
     description:
-      "Sustainable mesh manufacturing: 50%+ of energy from renewables, a 100% self-reliance goal, fully reusable packaging and ISO 14001, 45001 and 50001 systems.",
+      "Sustainable mesh manufacturing with 31% renewable-energy consumption in FY 2025–26 and ISO 14001, ISO 45001 and ISO 50001 systems.",
     keywords: [
       "sustainable mesh manufacturing",
       "ESG mesh supplier",
@@ -314,7 +314,7 @@ export const pageSeo: Record<string, PageSeo> = {
       type: "WebPage",
       name: "Sustainability at BVK Hydrotech",
       description:
-        "BVK Hydrotech's renewable energy share, circular packaging, certified environmental and energy management systems, and 2030 ESG goals.",
+        "BVK Hydrotech's renewable-energy share and certified environmental, safety and energy management systems.",
     },
   },
 

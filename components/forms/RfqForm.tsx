@@ -13,7 +13,7 @@ const MAX_FILE_BYTES = 20 * 1024 * 1024;
 
 const APPLICATIONS = [
   "Alkaline Electrolyser",
-  "PEM Electrolyser",
+  "AEM Electrolyser",
   "Fuel Cell",
   "H₂ Storage",
   "Industrial Filtration",

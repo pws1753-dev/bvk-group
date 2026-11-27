@@ -55,7 +55,7 @@ export const electrolyserSolutions: SolutionPageContent = {
     eyebrow: "Overview",
     title: "Engineered for a",
     titleAccent: "Hydrogen-Powered Future",
-    body: "BVK Hydrotech supports alkaline and PEM electrolyser builders with precision woven and knitted mesh. Our mesh helps control porosity, improve conductivity, support catalyst layers and keep stack-fit components consistent from prototype to series supply.",
+    body: "BVK Hydrotech supports alkaline and AEM electrolyser builders with precision woven and knitted mesh. Our mesh helps control porosity, improve conductivity, support catalyst layers and keep stack-fit components consistent from prototype to series supply.",
     action: { label: "Explore Our Solutions", href: "#components" },
     image: {
       src: img.hydrogenInspection,
@@ -68,34 +68,34 @@ export const electrolyserSolutions: SolutionPageContent = {
     title: "Material & Component Solutions",
     titleAccent: "for Electrolysers",
     intro:
-      "From porous transport layers to custom metal mesh components, engineered for reliable hydrogen generation.",
+      "From electrode substrates and GDL components to custom metal mesh parts, engineered for reliable hydrogen generation.",
     image: {
       src: img.explodedStainless,
-      alt: "Exploded electrolyser assembly: knitted mesh gas diffusion layers, woven mesh cathode and anode electrodes and the membrane between end plates",
+      alt: "Exploded electrolyser assembly with knitted mesh gas diffusion layers, woven cathode and anode electrodes, and a separator between end plates",
       labels: [
         { title: "Knitted Mesh GDL", x: 18, y: 8, w: 15, dot: [385, 330] },
         { title: "Woven Mesh Electrode (Cathode)", x: 30, y: 3, w: 20, dot: [560, 285] },
         { title: "Woven Mesh Electrode (Anode)", x: 54, y: 3, w: 20, dot: [880, 285] },
         { title: "Knitted Mesh GDL", x: 73, y: 8, w: 15, dot: [1060, 330] },
-        { title: "Membrane / Separator", x: 44, y: 82, w: 20, dot: [735, 520] },
+        { title: "Separator", x: 44, y: 82, w: 20, dot: [735, 520] },
       ],
     },
     callouts: [
       {
-        title: "GDL / PTL Mesh",
-        text: "Gas diffusion and porous transport layers for alkaline and PEM stacks.",
+        title: "MEA & GDL Components",
+        text: "Membrane electrode assemblies and gas diffusion layers for alkaline and AEM stacks.",
       },
       {
-        title: "Catalyst Support",
-        text: "Coating-ready surface area that carries the catalyst layer.",
+        title: "Electrode Substrates & Catalyst Support",
+        text: "Coating-ready woven substrates designed to carry the catalyst layer.",
       },
       {
         title: "Flow Control",
         text: "Porosity and wire profile tuned to manage gas and liquid movement.",
       },
       {
-        title: "Nickel Elastic Elements",
-        text: "Stack-conformable separators and elastic mesh parts.",
+        title: "Metal Elastic Elements",
+        text: "Stack-conformable separators and elastic mesh parts in application-suitable metals.",
       },
       {
         title: "Current Collection",
@@ -179,7 +179,7 @@ export const electrolyserSolutions: SolutionPageContent = {
       {
         parameter: "Materials",
         value: "Nickel 201 / 202, titanium, stainless steel, Hastelloy, specialty alloys",
-        note: "Selected per alkaline or PEM cell chemistry",
+        note: "Selected per alkaline or AEM cell chemistry",
       },
       {
         parameter: "Corrugation",
@@ -267,7 +267,7 @@ export const electrolyserSolutions: SolutionPageContent = {
       {
         icon: "recycle",
         title: "Sustainability Focus",
-        text: "50%+ energy needs powered through renewables, with a 100% self-reliance goal.",
+        text: "31% renewable-energy consumption in FY 2025–26.",
       },
     ],
   },
@@ -535,6 +535,63 @@ export const fuelCellSolutions: SolutionPageContent = {
   }),
 };
 
+export const catalystCoatedElectrodes: SolutionPageContent = {
+  slug: "catalyst-coated-electrodes",
+  breadcrumb: "Catalyst-Coated Electrodes",
+  hero: {
+    eyebrow: "Electrode substrates and catalyst support",
+    title: "Catalyst-Coated",
+    titleAccent: "Electrodes",
+    subtitle:
+      "High-performance woven wire mesh electrodes coated with advanced catalytic materials for electrochemical applications.",
+    features: [
+      { icon: "layers", title: "Woven Substrates" },
+      { icon: "spark", title: "Catalytic Coatings" },
+      { icon: "shield", title: "Application-Specific" },
+      { icon: "wrench", title: "Custom Engineered" },
+    ],
+    primary: { label: "Discuss Your Application", href: "/contact#enquiry" },
+    image: {
+      src: img.wovenMeshSurface,
+      alt: "Close-up of a precision woven metal mesh electrode substrate",
+    },
+  },
+  benefits: [
+    { icon: "layers", title: "Controlled Structure", text: "Woven geometry engineered around the required duty." },
+    { icon: "spark", title: "Catalyst Support", text: "Coating-ready metal mesh electrode substrates." },
+    { icon: "shield", title: "Material Selection", text: "Metal and coating reviewed against the operating environment." },
+    { icon: "wrench", title: "Custom Development", text: "Geometry and finishing developed around the customer design." },
+  ],
+  overview: {
+    eyebrow: "Overview",
+    title: "A woven substrate for",
+    titleAccent: "catalytic performance",
+    body: "BVK combines precision woven wire mesh with application-specific catalytic coatings. The substrate geometry, metal, coating route and finished dimensions are reviewed together to support electrochemical efficiency, durability and reaction performance.",
+    action: { label: "Start a Technical RFQ", href: "/contact#enquiry" },
+    image: { src: img.surfaceCoating, alt: "Surface coating line at the BVK manufacturing plant" },
+    badge: { title: "Coated after weaving", text: "One integrated development route" },
+  },
+  components: {
+    eyebrow: "Development route",
+    title: "Built around the",
+    titleAccent: "application",
+    intro: "Every coated electrode begins with the cell duty and an agreed validation plan.",
+    image: { src: img.wovenMeshSurface, alt: "Precision woven wire mesh structure" },
+    callouts: [
+      { title: "Application Review", text: "Chemistry, geometry, operating conditions and target function are reviewed first." },
+      { title: "Substrate Engineering", text: "Material and woven structure are selected around the required mechanical and flow behaviour." },
+      { title: "Post-Weave Coating", text: "The catalyst coating is applied after the weaving stage." },
+      { title: "Validation", text: "Testing requirements and acceptance criteria are agreed for the specific project." },
+    ],
+  },
+  cta: standardCta({
+    title: "Develop a catalyst-coated\nelectrode for your application",
+    body: "Share the cell design, operating conditions, preferred material and validation requirements with our engineering team.",
+    eyebrow: "Technical enquiry",
+    primaryLabel: "Start a Technical RFQ",
+  }),
+};
+
 export const precisionMeshSolutions: SolutionPageContent = {
   slug: "precision-mesh-solutions",
   breadcrumb: "Precision Mesh Solutions",
@@ -725,9 +782,9 @@ export const precisionMeshSolutions: SolutionPageContent = {
         text: "In-house R&D centre recognised by the Government of India.",
       },
       {
-        icon: "users",
-        title: "300+ People",
-        text: "650+ MT of metal converted into mesh each year.",
+        icon: "ruler",
+        title: "2M+ sqm Capacity",
+        text: "Annual weaving capacity supporting repeatable production.",
       },
     ],
   },

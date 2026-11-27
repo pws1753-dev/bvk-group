@@ -353,6 +353,96 @@ export const insights: SolutionPageContent = {
 export const faqs: SolutionPageContent = {
   slug: "faqs",
   breadcrumb: "FAQs",
+  faqs: [
+    {
+      question: "Which industries and applications can benefit from NEOWeave technology?",
+      answer: "NEOWeave is designed for hydrogen production and fuel-cell manufacturing. BVK also develops woven-mesh solutions for filtration, automotive, paper-production, distillation and architectural applications.",
+    },
+    {
+      question: "Has BVK supplied electrodes to electrolyser OEMs?",
+      answer: "Yes. BVK has supplied electrodes to electrolyser OEMs and organisations conducting R&D with advanced electrode designs. Customer identities are confidential under non-disclosure agreements.",
+    },
+    {
+      question: "Which electrolyser technologies does BVK currently support?",
+      answer: "BVK currently focuses on alkaline and anion-exchange-membrane (AEM) electrolyser applications. Share the stack design and operating duty so the engineering team can confirm fit for a specific project.",
+    },
+    {
+      question: "What are the key features of NEOWeave electrode designs?",
+      answer: "Advanced weaving patterns and structural designs are developed to support gas flow, mechanical strength and current distribution. The pattern can be customised around the electrolyser technology and application.",
+    },
+    {
+      question: "What electrode sizes can BVK manufacture?",
+      answer: "Electrode dimensions are reviewed against system capacity, geometry and manufacturing requirements. Submit the required diameter or drawing through the technical RFQ for a project-specific capability review.",
+    },
+    {
+      question: "Which materials are used in NEOWeave products?",
+      answer: "NEOWeave products use high-grade metal wires selected for conductivity, durability and corrosion resistance. Material selection is confirmed against the chemistry, operating conditions and required function.",
+    },
+    {
+      question: "Is catalyst coating applied before or after weaving?",
+      answer: "The catalyst-coating process is applied after the weaving stage.",
+    },
+    {
+      question: "What operating temperatures and pressures can BVK electrodes support?",
+      answer: "Operating limits depend on electrode material, coating, system design, electrolyte concentration and duty. Once the system design is shared, BVK can review the application and, where appropriate, perform project-specific CFD assessment.",
+    },
+    {
+      question: "What performance data is available for woven-mesh electrodes?",
+      answer: "Performance data depends on the selected material, catalyst and test conditions. Relevant validated data can be reviewed with the technical team against a defined application rather than treated as a universal public specification.",
+    },
+    {
+      question: "What are the benefits of mesh electrodes over coated plates?",
+      answer: "For suitable applications, mesh electrodes can support gas release, electrolyte flow, resistance to mechanical stress and lower clogging potential. The actual benefit depends on the complete cell design.",
+    },
+    {
+      question: "How are mechanical strength and stiffness controlled?",
+      answer: "BVK combines design optimisation, material selection and quality-control testing to set the required mechanical behaviour for the application.",
+    },
+    {
+      question: "Can electrode porosity be customised?",
+      answer: "Yes. Porosity can be engineered around gas flow, electrolyte circulation, mechanical performance and the customer's system requirements.",
+    },
+    {
+      question: "What is the expected lifespan of a BVK electrode?",
+      answer: "Service life depends on system design and operating conditions. Electrodes are manufactured to the customer's approved design specification; system-level performance and lifetime must be validated by the system integrator.",
+    },
+    {
+      question: "How can catalyst coatings improve electrode performance?",
+      answer: "Application-specific catalytic coatings can improve catalytic activity, durability and resistance to degradation. Results depend on the selected catalyst and operating conditions.",
+    },
+    {
+      question: "Can BVK customise electrodes for a specific electrolyser design?",
+      answer: "Yes. Subject to project review and minimum-order requirements, size, porosity, material and catalyst coating can be adapted to the customer's configuration.",
+    },
+    {
+      question: "How are BVK electrodes tested and validated?",
+      answer: "Products undergo quality checks through the manufacturing route, supported by BVK's ISO 9001, ISO 14001 and ISO 45001 management systems. Project-specific validation requirements are agreed with the customer.",
+    },
+    {
+      question: "What safety considerations are built into BVK electrodes?",
+      answer: "Materials, geometry and coatings are selected around chemical-corrosion and thermal-stress requirements. Final safe operating limits remain specific to the customer's complete system.",
+    },
+    {
+      question: "How are quotations prepared?",
+      answer: "BVK prepares a project-specific quotation after reviewing the requirement, scale, material, geometry and level of customisation.",
+    },
+    {
+      question: "What is the manufacturing and delivery lead time?",
+      answer: "Lead time depends on order size, complexity, material availability, validation and the agreed quality requirements. The confirmed schedule is provided with the project quotation.",
+    },
+    {
+      question: "Does BVK hold intellectual property for its weaving and coating processes?",
+      answer: "BVK has DSIR-recognised in-house R&D and continues to develop proprietary weaving patterns and coating processes. Project-specific intellectual-property details can be discussed under the appropriate confidentiality terms.",
+    },
+    {
+      question: "How does BVK support scale-up?",
+      answer: "BVK combines installed manufacturing capacity with technical and quality processes designed to move a validated configuration toward repeatable volume production.",
+    },
+    {
+      question: "What environmental benefits can mesh electrodes provide?",
+      answer: "Where validated in the complete system, engineered mesh electrodes can support energy efficiency and resource efficiency in hydrogen-production equipment.",
+    },
+  ],
   hero: {
     eyebrow: "Before you enquire",
     title: "Frequently Asked",

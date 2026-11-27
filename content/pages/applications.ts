@@ -4,7 +4,7 @@ import { sustainabilityBand, standardCta } from "../shared";
 
 export const industrialFiltration: SolutionPageContent = {
   slug: "industrial-filtration",
-  breadcrumb: "Industrial Filtration",
+  breadcrumb: "Filter Solutions",
   hero: {
     eyebrow: "Six decades of separation",
     title: "Industrial",
@@ -256,7 +256,7 @@ export const energyCleanTech: SolutionPageContent = {
     title: "Energy &",
     titleAccent: "Clean Tech",
     subtitle:
-      "Metal mesh components for electrolysis, fuel cells, hydrogen purification and balance-of-plant systems — from a manufacturer that already powers 50%+ of its energy needs through renewables.",
+      "Metal mesh components for electrolysis, fuel cells, hydrogen purification and balance-of-plant systems — from a manufacturer with 31% renewable-energy consumption in FY 2025–26.",
     features: [
       { icon: "bolt", title: "Electrolysis" },
       { icon: "zap", title: "Fuel Cells" },
@@ -274,7 +274,7 @@ export const energyCleanTech: SolutionPageContent = {
     {
       icon: "bolt",
       title: "Electrolysis",
-      text: "Stack cores, GDL/PTL layers and separators.",
+      text: "Stack cores, MEAs, GDLs and separators.",
     },
     {
       icon: "zap",
@@ -289,7 +289,7 @@ export const energyCleanTech: SolutionPageContent = {
     {
       icon: "recycle",
       title: "Low-Carbon Supply",
-      text: "50%+ of our own energy from renewables.",
+      text: "31% renewable-energy consumption in FY 2025–26.",
     },
   ],
   overview: {
@@ -312,9 +312,9 @@ export const energyCleanTech: SolutionPageContent = {
       "Mesh is not one component in a hydrogen plant. It appears at six separate points, each with its own specification.",
     image: {
       src: img.explodedElectrolyser,
-      alt: "Exploded electrolyser stack: end plate, membrane, perforated plates, bipolar plates, gaskets and tie rods",
+      alt: "Exploded electrolyser stack with end plates, woven electrodes, separators, gaskets and tie rods",
       labels: [
-        { title: "Membranes", text: "High-performance membrane materials for efficient electrolysis", x: 4, y: 3, w: 23, dot: [345, 300] },
+        { title: "Separators", text: "Stack separators positioned between the electrode assemblies", x: 4, y: 3, w: 23, dot: [345, 300] },
         { title: "Bipolar Plates", text: "Corrosion-resistant, precision-engineered plates", x: 33, y: 3, w: 24, dot: [590, 290] },
         { title: "Flow Distribution Solutions", text: "Uniform flow for higher efficiency and durability", x: 77, y: 3, w: 21, dot: [1500, 296] },
         { title: "Gaskets & Seals", text: "Reliable sealing for long operational life", x: 30, y: 84, w: 22, dot: [712, 560] },
@@ -328,7 +328,7 @@ export const energyCleanTech: SolutionPageContent = {
         text: "Electrode substrates, catalyst support and current collection layers.",
       },
       {
-        title: "Nickel Elastic Elements",
+        title: "Metal Elastic Elements",
         text: "Compressible knitted components maintaining stack contact pressure.",
       },
       {
@@ -336,8 +336,8 @@ export const energyCleanTech: SolutionPageContent = {
         text: "Balance-of-plant filtration protecting downstream equipment.",
       },
       {
-        title: "Gas Diffusion / PTL",
-        text: "Porous transport layers distributing reactant across the active area.",
+        title: "MEAs / GDLs",
+        text: "Gas diffusion layers supporting reactant distribution across the active area.",
       },
       {
         title: "Fuel Cell Electrodes",
@@ -389,10 +389,7 @@ export const energyCleanTech: SolutionPageContent = {
     titleAccent: "in action",
     body: "A clean-energy supply chain is only as clean as the suppliers in it. These are BVK's own figures.",
     points: [
-      "50%+ of energy consumption already from renewable sources",
-      "Goal of becoming 100% self-reliant on renewables",
-      "ESG objectives targeted at 2030",
-      "100% reusable and recyclable packaging supporting a circular economy",
+      "31% renewable-energy consumption in FY 2025–26",
       "Digital energy management system driving conservation",
       "ISO 14001 environmental and ISO 50001 energy management systems",
     ],
@@ -407,12 +404,12 @@ export const energyCleanTech: SolutionPageContent = {
     columns: ["Position", "Mesh form", "Materials referenced"],
     rows: [
       {
-        parameter: "Electrolyser GDL / PTL",
+        parameter: "Electrolyser MEAs / GDLs",
         value: "Knitted mesh",
         note: "Ni 201/202, titanium, stainless steel for alkaline",
       },
       {
-        parameter: "Nickel elastic elements and separators",
+        parameter: "Metal elastic elements and separators",
         value: "Knitted mesh",
         note: "Nickel",
       },
@@ -591,7 +588,7 @@ export const industriesApplications: SolutionPageContent = {
   },
   benefits: [
     { icon: "globe", title: "25+ Export Countries", text: "Presence wherever customers build." },
-    { icon: "users", title: "300+ Employees", text: "An integrated weaving organisation." },
+    { icon: "ruler", title: "2M+ sqm Capacity", text: "Integrated annual weaving capacity." },
     { icon: "trending", title: "650+ MT p.a.", text: "Annual metal volume converted." },
     { icon: "badge", title: "Multi-Sector Certified", text: "IATF, ISO and DSIR recognition." },
   ],

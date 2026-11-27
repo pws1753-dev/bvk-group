@@ -96,9 +96,18 @@ export default async function SitePage({ params }: PageProps) {
   // The Fuel Cell landing page carries its own reviewed FAQs and credentials-free layout.
   const isFuelCell = slug === "fuel-cell-solutions";
   const isFiltration = slug === "industrial-filtration";
+  const isFaqPage = slug === "faqs";
 
   // CMS FAQs win; the content layer only fills pages an editor has not covered.
-  const faqs = isFuelCell ? fuelCell.faqs : isFiltration ? filtration.faqs : cmsFaqs.length > 0 ? cmsFaqs : content?.faqs ?? [];
+  const faqs = isFuelCell
+    ? fuelCell.faqs
+    : isFiltration
+      ? filtration.faqs
+      : isFaqPage
+        ? content?.faqs ?? []
+        : cmsFaqs.length > 0
+          ? cmsFaqs
+          : content?.faqs ?? [];
 
   // A page needs either designed content or a CMS record to exist.
   if (!content && !page) notFound();

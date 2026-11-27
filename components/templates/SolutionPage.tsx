@@ -9,6 +9,9 @@ import LabelledImage from "@/components/ui/LabelledImage";
 import GatedDownload from "@/components/downloads/GatedDownload";
 import styles from "./SolutionPage.module.css";
 
+// Detailed specifications are shared only through gated, approved documents.
+const SHOW_PUBLIC_SPEC_TABLES = false;
+
 /**
  * The single layout behind every solution, capability and company page.
  *
@@ -350,7 +353,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
         </section>
       )}
 
-      {content.specs && (
+      {SHOW_PUBLIC_SPEC_TABLES && content.specs && (
         <section id="specifications" className="section bg-white">
           <div className="shell">
             <div className="mx-auto max-w-3xl text-center">

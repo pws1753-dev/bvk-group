@@ -14,10 +14,10 @@ const IMG = "/bvk-assets/filtration";
 
 export const filtration = {
   hero: {
-    eyebrow: "Industrial Filtration",
+    eyebrow: "Filter Solutions",
     title: "Engineered Mesh Solutions for",
-    titleAccent: "Industrial Filtration",
-    lead: "Precision woven and knitted metal mesh for reliable filtration performance in demanding environments. Built for efficiency, durability and consistent quality.",
+    titleAccent: "Hydrogen Purification",
+    lead: "Precision woven metal mesh and engineered filter components for hydrogen purification and approved industrial filtration applications.",
     points: [
       { icon: "layers", title: "Wide Material Range" },
       { icon: "gauge", title: "High Filtration Efficiency" },
@@ -57,7 +57,7 @@ export const filtration = {
     eyebrow: "Overview",
     title: "Filtration is rarely plug-and-play.",
     paragraphs: [
-      "Every application is different: fluid type, particle size, pressure, temperature and operating environment. BVK Hydrotech develops woven and knitted metal mesh solutions designed to meet specific industrial filtration requirements with consistent quality and performance.",
+      "Every application is different: gas or fluid type, particle size, pressure, temperature and operating environment. BVK Hydrotech develops woven-mesh filters for hydrogen purification and other approved filtration duties, with the final design confirmed against the application.",
     ],
     cta: { label: "View Product Range", href: "/precision-mesh-solutions" },
     image: `${IMG}/metal-mesh-filter-element-flanged-housing.webp`,
@@ -96,6 +96,7 @@ export const filtration = {
     intro:
       "Our mesh solutions are used across a wide range of industries where reliable filtration, separation and process efficiency are critical.",
     points: [
+      "Hydrogen purification and drying systems",
       "Liquid and gas filtration in process industries",
       "Screening, strainers and protective filtration for pumps and equipment",
       "High-temperature and corrosive environment applications",

@@ -1,5 +1,6 @@
 import type { SolutionPageContent } from "@/lib/content/types";
 import {
+  catalystCoatedElectrodes,
   electrolyserSolutions,
   fuelCellSolutions,
   knittedMeshSolutions,
@@ -29,6 +30,7 @@ import { faqs, insights, resources } from "./pages/knowledge";
 const pages: SolutionPageContent[] = [
   electrolyserSolutions,
   fuelCellSolutions,
+  catalystCoatedElectrodes,
   precisionMeshSolutions,
   wovenMeshSolutions,
   knittedMeshSolutions,
@@ -65,6 +67,7 @@ export function getPageContent(slug: string): SolutionPageContent | null {
 export const solutionSlugs = [
   "electrolyser-solutions",
   "fuel-cell-solutions",
+  "catalyst-coated-electrodes",
   "precision-mesh-solutions",
   "woven-mesh-solutions",
   "knitted-mesh-solutions",

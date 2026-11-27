@@ -10,12 +10,12 @@ const LOGO = "/media/BVK-Hydrotech-White-Logo.png";
 const fallbackSolutions: MenuLink[] = [
   { label: "Electrolyser Solutions", url: "/electrolyser-solutions" },
   { label: "Fuel Cell Solutions", url: "/fuel-cell-solutions" },
-  { label: "Precision Mesh Solutions", url: "/precision-mesh-solutions" },
+  { label: "Filter Solutions", url: "/industrial-filtration" },
   { label: "Woven Mesh Solutions", url: "/woven-mesh-solutions" },
   { label: "Knitted Mesh Solutions", url: "/knitted-mesh-solutions" },
-  { label: "Industrial Filtration", url: "/industrial-filtration" },
-  { label: "Energy & Clean Tech", url: "/energy-clean-tech" },
+  { label: "Catalyst-Coated Electrodes", url: "/catalyst-coated-electrodes" },
 ];
+const approvedSolutionUrls = new Set(fallbackSolutions.map((link) => link.url));
 
 const fallbackCompany: MenuLink[] = [
   { label: "About BVK Hydrotech", url: "/about" },
@@ -88,7 +88,9 @@ function Column({ title, links }: { title: string; links: MenuLink[] }) {
 
 export default function Footer({ menus, settings }: FooterProps) {
   const year = new Date().getFullYear();
-  const solutions = uniqueLinks(menus.footer1, fallbackSolutions);
+  const solutions = uniqueLinks(menus.footer1, fallbackSolutions).filter((link) =>
+    approvedSolutionUrls.has(link.url),
+  );
   const company = uniqueLinks(menus.footer2, fallbackCompany);
   const resources = uniqueLinks(menus.footer3, fallbackResources);
   const legal = menus.legal.length > 0 ? menus.legal : fallbackLegal;
@@ -104,7 +106,7 @@ export default function Footer({ menus, settings }: FooterProps) {
         eyebrow="B2B technical enquiry"
         title="Need precision mesh matched to your stack, filter or industrial component?"
         body="Tell us about your application and our engineers will get back to you."
-        primary={{ label: "Contact our team", href: "/contact#enquiry-general" }}
+        primary={{ label: "Start Technical RFQ", href: "/contact#enquiry" }}
       />
 
       <footer className="on-ink bg-ink text-on-dark">
@@ -113,7 +115,7 @@ export default function Footer({ menus, settings }: FooterProps) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGO} alt="BVK Hydrotech" width={170} height={85} className="h-8 w-auto" />
             <p className="max-w-xs pt-3 text-[0.8125rem] leading-snug text-on-dark-muted">
-              {settings.tagline ?? "Indian Agility. German Precision. Performance Engineered."}
+              BVK Hydrotech India Pvt. Ltd., a BVK Group company.
             </p>
             {settings.linkedin && (
               <a

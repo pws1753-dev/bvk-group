@@ -18,6 +18,16 @@ import FaqAccordion from "@/components/sections/FaqAccordion";
 import CtaSection from "@/components/sections/CtaSection";
 import { OG_DEFAULT } from "@/lib/seo/defaults";
 import { JsonLd, faqSchema } from "@/lib/seo/jsonLd";
+import { faqs as faqPageContent } from "@/content/pages/knowledge";
+
+const APPROVED_HOME_STATS = [
+  { number: "60+", label: "Years of industrial heritage" },
+  { number: "25+", label: "Countries served" },
+  { number: "650+ MT", label: "Metal per annum" },
+  { number: "2M+ sqm", label: "Weaving capacity" },
+];
+
+const APPROVED_HOME_FAQS = faqPageContent.faqs?.slice(0, 12) ?? [];
 
 export const revalidate = 60;
 
@@ -38,6 +48,12 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const [data, bannerData] = await Promise.all([getHomeData(), getHomeBanners()]);
+  const approvedSlides = data.slides.map((slide) => ({
+    ...slide,
+    title: slide.title.replace(/hydrogen economy/gi, "Hydrogen Industry"),
+    titleMuted: slide.titleMuted?.replace(/hydrogen economy/gi, "Hydrogen Industry"),
+    subtitle: slide.subtitle?.replace(/alkaline and PEM/gi, "alkaline and AEM"),
+  }));
 
   // Editor-managed banner carousel when there are live banners; otherwise the
   // previous text-and-button hero, so the homepage always has a hero.
@@ -46,7 +62,7 @@ export default async function HomePage() {
   // Organization and WebSite are declared once in the root layout. The home
   // page adds the question-led markup answer engines read, built from the same
   // FAQ records the accordion renders.
-  const schema = faqSchema(data.faqs);
+  const schema = faqSchema(APPROVED_HOME_FAQS);
 
   return (
     <>
@@ -55,9 +71,9 @@ export default async function HomePage() {
       {useBanners ? (
         <HeroBannerCarousel banners={bannerData.banners} settings={bannerData.settings} />
       ) : (
-        <HeroCarousel slides={data.slides} />
+        <HeroCarousel slides={approvedSlides} />
       )}
-      <StatsBand stats={data.stats} />
+      <StatsBand stats={APPROVED_HOME_STATS} />
       <HomeSolutionsDuo />
       <AboutSection about={data.about} />
       <KnitTypes />
@@ -66,13 +82,13 @@ export default async function HomePage() {
       <HomeRnd />
       <HomeApplications />
       <SustainabilitySection
-        title={data.sustainability.title}
-        description={data.sustainability.description}
-        stats={data.sustainability.stats}
+        title="Measured progress in renewable energy"
+        description="In FY 2025–26, 31% of BVK's energy consumption came from renewable sources. This figure is reviewed at the end of each financial year."
+        stats={[{ number: "31%", label: "Renewable-energy consumption in FY 2025–26" }]}
         image={data.sustainability.image}
       />
       <ResourcesSection downloads={data.downloads} />
-      <FaqAccordion faqs={data.faqs} />
+      <FaqAccordion faqs={APPROVED_HOME_FAQS} />
       <CertificationsStrip items={data.certifications} />
       <CtaSection cta={data.cta} settings={data.settings} />
     </>
