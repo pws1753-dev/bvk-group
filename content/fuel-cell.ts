@@ -245,8 +245,8 @@ export const fuelCell = {
         image: `${IMG}/qa-process.webp`,
       },
       {
-        title: "Traceability",
-        text: "100% traceability together with process and quality-control planning.",
+        title: "Production Records",
+        text: "Documented process and quality-control planning supports repeatable output.",
         image: `${IMG}/qa-traceability.webp`,
       },
       {

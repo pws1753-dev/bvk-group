@@ -25,7 +25,7 @@ export const solutionsDuo: DuoCard[] = [
     text: "Precision woven and knitted mesh for alkaline and AEM electrolyser stacks.",
     points: [
       { text: "Electrode substrates and catalyst support", icon: "layers" },
-      { text: "Membrane electrode assemblies (MEAs) and gas diffusion layers (GDLs)", icon: "wind" },
+      { text: "MEAs and gas diffusion layers (GDLs)", icon: "wind" },
       { text: "Current collection and distribution", icon: "zap" },
       { text: "Metal elastic elements and separators", icon: "atom" },
     ],
@@ -145,12 +145,12 @@ export const rndItems: RndItem[] = [
     text: "Light-box and video inspection with custom-made testing equipment.",
   },
   {
-    title: "Traceability",
-    text: "100% traceability, product standard harmonisation and documented control plans.",
+    title: "Production records",
+    text: "Documented process and quality-control plans support repeatable production.",
   },
   {
-    title: "R&D collaboration",
-    text: "DSIR-recognised in-house R&D and joint programmes with the Government of India.",
+    title: "R&D support",
+    text: "Application-led development, prototyping and project-specific technical review.",
   },
 ];
 

@@ -237,11 +237,9 @@ export const about: SolutionPageContent = {
       { parameter: "Equipment origin", value: "Germany" },
       { parameter: "Export reach", value: "25+ countries" },
       {
-        parameter: "Management systems",
-        value: "IATF 16949:2016, ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, ISO 50001:2018",
+        parameter: "Qualification documents",
+        value: "Current entity, validity and scope supplied on request",
       },
-      { parameter: "Recognition", value: "DSIR-recognised in-house R&D" },
-      { parameter: "Material compliance", value: "CE marking, RoHS compliant, REACH compliant" },
       { parameter: "Renewable energy", value: "31% of consumption in FY 2025–26" },
     ],
   },

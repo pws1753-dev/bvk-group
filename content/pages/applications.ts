@@ -107,7 +107,7 @@ export const industrialFiltration: SolutionPageContent = {
       "Mining — coal washing, mineral separation, FGD, fertilizers, gypsum",
       "Continuous rolls, custom die-cut geometries and laser-cut precision parts",
       "Material recommendations, prototyping and process development for the application",
-      "Process and quality control plans with 100% traceability",
+      "Documented process and quality-control plans",
     ],
     image: {
       src: img.materialRacks,
@@ -215,7 +215,7 @@ export const industrialFiltration: SolutionPageContent = {
       {
         icon: "scan",
         title: "Traceable Batches",
-        text: "100% traceability with documented process and quality control plans.",
+        text: "Documented batch, process and quality-control records.",
       },
       {
         icon: "globe",

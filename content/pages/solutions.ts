@@ -83,7 +83,7 @@ export const electrolyserSolutions: SolutionPageContent = {
     callouts: [
       {
         title: "MEA & GDL Components",
-        text: "Membrane electrode assemblies and gas diffusion layers for alkaline and AEM stacks.",
+        text: "MEAs and gas diffusion layers for alkaline and AEM stacks.",
       },
       {
         title: "Electrode Substrates & Catalyst Support",
@@ -203,8 +203,8 @@ export const electrolyserSolutions: SolutionPageContent = {
       },
       {
         parameter: "Standards referenced",
-        value: "ASTM B164, ISO 9044, DSIR-RDI, ISO 22734-ready QMS",
-        note: "Supports stack qualification and audit packs",
+        value: "Confirmed against the project requirement",
+        note: "Applicable qualification documents are supplied on request",
       },
     ],
   },
@@ -496,8 +496,8 @@ export const fuelCellSolutions: SolutionPageContent = {
       },
       {
         icon: "scan",
-        title: "100% Traceability",
-        text: "Batch-level records, light-box and video inspection, custom-made testing equipment.",
+        title: "Production Records",
+        text: "Batch-level records support light-box, video and project-specific inspection.",
       },
       {
         icon: "badge",
@@ -632,8 +632,8 @@ export const precisionMeshSolutions: SolutionPageContent = {
     },
     {
       icon: "scan",
-      title: "100% Traceability",
-      text: "Batch records from material to dispatch.",
+      title: "Batch Records",
+      text: "Production records are maintained through the agreed manufacturing route.",
     },
   ],
   overview: {
@@ -1030,7 +1030,7 @@ export const wovenMeshSolutions: SolutionPageContent = {
       {
         icon: "fileCheck",
         title: "Documentation",
-        text: "100% traceability and product standard harmonisation across orders.",
+        text: "Documented production and inspection records support repeatable orders.",
       },
     ],
   },
@@ -1213,8 +1213,8 @@ export const knittedMeshSolutions: SolutionPageContent = {
       },
       {
         parameter: "Standards",
-        value: "ASTM B164, ISO 9044, DSIR-RDI, ISO 22734-ready QMS",
-        note: "Qualification and audit evidence",
+        value: "Confirmed against the project requirement",
+        note: "Applicable qualification documents are supplied on request",
       },
     ],
   },

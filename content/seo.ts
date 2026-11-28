@@ -127,7 +127,7 @@ export const pageSeo: Record<string, PageSeo> = {
       "electrolyser mesh",
       "alkaline electrolyser components",
       "AEM electrolyser mesh",
-      "membrane electrode assembly components",
+      "electrolyser electrode components",
       "MEA components",
       "catalyst support mesh",
       "current collector mesh",
@@ -216,7 +216,7 @@ export const pageSeo: Record<string, PageSeo> = {
   "engineering-manufacturing": {
     title: "Wire Mesh Manufacturing | Integrated Plant & Quality",
     description:
-      "Wire mesh manufacturing on German-origin equipment with Industry 4.0 control, Total Quality Management, Production Part Approval and 100% traceability.",
+      "Integrated wire-mesh manufacturing with documented process control, inspection and finished-component capability.",
     keywords: [
       "wire mesh manufacturing process",
       "mesh manufacturing India",

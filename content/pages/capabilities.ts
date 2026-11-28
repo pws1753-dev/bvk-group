@@ -14,7 +14,7 @@ export const engineeringManufacturing: SolutionPageContent = {
     {
       question: "Which quality practices does BVK describe?",
       answer:
-        "100% traceability, product standard harmonisation, process and quality control plans, custom-made testing equipment, and light-box and video inspection. Total Quality Management is guided by standardised control plans and a Production Part Approval (PPA) procedure.",
+        "Documented process and quality-control plans, project-specific testing equipment, and light-box and video inspection support repeatable production. Applicable qualification records are agreed for each programme.",
     },
     {
       question: "What does Industry 4.0 cover at BVK?",
@@ -40,7 +40,7 @@ export const engineeringManufacturing: SolutionPageContent = {
       { icon: "factory", title: "Integrated Plant" },
       { icon: "cpu", title: "Industry 4.0" },
       { icon: "clipboard", title: "TQM & PPA" },
-      { icon: "scan", title: "100% Traceability" },
+      { icon: "scan", title: "Production Records" },
     ],
     primary: { label: "Discuss Your Programme", href: "/contact" },
     secondary: { label: "Download Brochure", href: docs.greenEnergy, external: true },
@@ -142,7 +142,7 @@ export const engineeringManufacturing: SolutionPageContent = {
       },
       {
         title: "Quality Control",
-        text: "100% traceability, product standard harmonisation, process and quality control plans, custom-made testing equipment.",
+        text: "Documented production, inspection and quality-control records support repeatable output.",
       },
       {
         title: "Material & Simulation",
@@ -164,7 +164,7 @@ export const engineeringManufacturing: SolutionPageContent = {
     titleAccent: "checked, and how",
     body: "Inspection at BVK is not a final gate — it is distributed through the route and recorded at each point. This is what a buyer's qualification audit will find.",
     points: [
-      "100% traceability from incoming material to dispatch",
+      "Documented production records through the agreed process route",
       "Product standard harmonisation across customers and orders",
       "Documented process and quality control plans per part",
       "Custom-made testing equipment built for specific mesh geometries",
@@ -436,8 +436,8 @@ export const processTreatments: SolutionPageContent = {
       },
       {
         icon: "scan",
-        title: "Continuous Traceability",
-        text: "100% traceability across the process route.",
+        title: "Process Records",
+        text: "Documented records follow the agreed process route.",
       },
       {
         icon: "clipboard",

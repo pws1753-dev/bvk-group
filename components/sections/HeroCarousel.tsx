@@ -137,8 +137,8 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 
       {/* Copy — desktop/tablet only. Mobile artwork already has the
           headline and CTAs designed into the image itself. */}
-      <div className="shell relative hidden w-full py-16 md:block lg:py-20">
-        <div className="w-full pl-6 md:w-[38%] md:min-w-[26rem] lg:pl-10">
+      <div className="shell relative hidden py-16 md:block lg:py-20">
+        <div className="w-full md:w-[38%] md:min-w-[26rem]">
           {slides.map((slide, i) => {
             if (i !== index) return null;
             return (
