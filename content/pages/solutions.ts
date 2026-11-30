@@ -560,13 +560,13 @@ export const fuelCellSolutions: SolutionPageContent = {
 
 export const catalystCoatedElectrodes: SolutionPageContent = {
   slug: "catalyst-coated-electrodes",
-  breadcrumb: "Catalyst-Coated Electrodes",
+  breadcrumb: "Catalytic Mesh",
   hero: {
     eyebrow: "Electrode substrates and catalyst support",
-    title: "Catalyst-Coated",
-    titleAccent: "Electrodes",
+    title: "Catalytic",
+    titleAccent: "Mesh",
     subtitle:
-      "High-performance woven wire mesh electrodes coated with advanced catalytic materials for electrochemical applications.",
+      "Woven wire mesh substrates for project-specific catalytic coating and electrode development.",
     features: [
       { icon: "layers", title: "Woven Substrates" },
       { icon: "spark", title: "Catalytic Coatings" },
@@ -589,7 +589,7 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
     eyebrow: "Overview",
     title: "A woven substrate for",
     titleAccent: "catalytic performance",
-    body: "BVK combines precision woven wire mesh with application-specific catalytic coatings. The substrate geometry, metal, coating route and finished dimensions are reviewed together to support electrochemical efficiency, durability and reaction performance.",
+    body: "BVK reviews the woven substrate, coating route and finished geometry together. Suitability and performance depend on the cell design and agreed validation.",
     action: { label: "Start a Technical RFQ", href: "/contact#enquiry" },
     image: { src: img.surfaceCoating, alt: "Surface coating line at the BVK manufacturing plant" },
     badge: { title: "Coated after weaving", text: "One integrated development route" },
@@ -1096,7 +1096,7 @@ export const wovenMeshSolutions: SolutionPageContent = {
     {
       image: { src: "/bvk-assets/woven-mesh/woven-filter-discs.webp", alt: "Woven mesh filter discs with stainless steel rims" },
       title: "Industrial Filtration",
-      href: "/industrial-filtration",
+      href: "/filter-solutions",
     },
     {
       image: { src: img.annealing, alt: "Annealing furnace" },

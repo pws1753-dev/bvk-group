@@ -90,7 +90,7 @@ export const navigation: NavItem[] = [
           },
           {
             label: "Filter Solutions",
-            href: "/industrial-filtration",
+            href: "/filter-solutions",
             tagline: "Hydrogen purification filters",
             spec: "Woven mesh · purification · custom filter components",
             description: "Woven-mesh filters for hydrogen purification and approved industrial applications.",
@@ -105,7 +105,7 @@ export const navigation: NavItem[] = [
             label: "Woven Mesh",
             href: "/woven-mesh-solutions",
             tagline: "Controlled-aperture mesh",
-            spec: "Controlled aperture · 304 to 904L · Hastelloy C-22",
+            spec: "Controlled aperture · filtration · electrode support",
             description: "A stable, repeatable opening for rated filtration and electrode support.",
             icon: Layers,
           },

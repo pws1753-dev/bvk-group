@@ -22,11 +22,11 @@ const INDUSTRY_ROUTES: Record<string, string> = {
   aerospace: "/industries-applications",
   electronics: "/industries-applications",
   architecture: "/industries-applications",
-  chemical: "/industrial-filtration",
-  mining: "/industrial-filtration",
-  "pulp-paper": "/industrial-filtration",
-  "food-beverage": "/industrial-filtration",
-  "plastic-polymer": "/industrial-filtration",
+  chemical: "/filter-solutions",
+  mining: "/filter-solutions",
+  "pulp-paper": "/filter-solutions",
+  "food-beverage": "/filter-solutions",
+  "plastic-polymer": "/filter-solutions",
 };
 
 function industryHref(slug: string) {

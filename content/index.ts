@@ -71,7 +71,7 @@ export const solutionSlugs = [
   "precision-mesh-solutions",
   "woven-mesh-solutions",
   "knitted-mesh-solutions",
-  "industrial-filtration",
+  "filter-solutions",
   "energy-clean-tech",
 ] as const;
 

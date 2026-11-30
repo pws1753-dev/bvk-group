@@ -174,7 +174,7 @@ export const applicationItems: ApplicationItem[] = [
   {
     title: "Industrial Filtration",
     text: "Filtration and separation mesh across process industries.",
-    href: "/industrial-filtration",
+    href: "/filter-solutions",
   },
   {
     title: "Electrochemical Systems",

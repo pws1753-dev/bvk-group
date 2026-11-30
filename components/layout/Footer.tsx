@@ -9,7 +9,7 @@ const LOGO = "/media/BVK-Hydrotech-White-Logo.png";
 const fallbackSolutions: MenuLink[] = [
   { label: "Electrolyser Solutions", url: "/electrolyser-solutions" },
   { label: "Fuel Cell Solutions", url: "/fuel-cell-solutions" },
-  { label: "Filter Solutions", url: "/industrial-filtration" },
+  { label: "Filter Solutions", url: "/filter-solutions" },
   { label: "Woven Mesh Solutions", url: "/woven-mesh-solutions" },
   { label: "Knitted Mesh Solutions", url: "/knitted-mesh-solutions" },
   { label: "Catalytic Mesh", url: "/catalyst-coated-electrodes" },

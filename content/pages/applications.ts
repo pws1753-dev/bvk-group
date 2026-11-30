@@ -4,7 +4,7 @@ import { sustainabilityBand, standardCta } from "../shared";
 import { renewableEnergyShare, renewableEnergyStatement } from "../site-facts";
 
 export const industrialFiltration: SolutionPageContent = {
-  slug: "industrial-filtration",
+  slug: "filter-solutions",
   breadcrumb: "Filter Solutions",
   hero: {
     eyebrow: "Six decades of separation",
@@ -748,7 +748,7 @@ export const industriesApplications: SolutionPageContent = {
     {
       image: { src: img.filterElementCutaway, alt: "Filter element cutaway" },
       title: "Industrial Filtration",
-      href: "/industrial-filtration",
+      href: "/filter-solutions",
     },
     {
       image: { src: img.electrolyzerPlant, alt: "Illustration: Electrolyser plant" },

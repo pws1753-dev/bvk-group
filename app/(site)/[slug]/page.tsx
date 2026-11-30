@@ -44,6 +44,7 @@ export async function generateStaticParams() {
   // build time, every designed page still pre-renders.
   const cmsSlugs = await getPageSlugs();
   const slugs = new Set([...contentSlugs, ...cmsSlugs.map((p) => p.slug)]);
+  slugs.delete("industrial-filtration");
   return [...slugs].map((slug) => ({ slug }));
 }
 
@@ -98,7 +99,7 @@ export default async function SitePage({ params }: PageProps) {
 
   // The Fuel Cell landing page carries its own reviewed FAQs and credentials-free layout.
   const isFuelCell = slug === "fuel-cell-solutions";
-  const isFiltration = slug === "industrial-filtration";
+  const isFiltration = slug === "filter-solutions";
   const isFaqPage = slug === "faqs";
 
   // CMS FAQs win; the content layer only fills pages an editor has not covered.

@@ -461,7 +461,7 @@ export const fuelCell = {
         title: "Industrial Filtration Solutions",
         text: "Engineered metal mesh for industrial liquid and gas filtration requirements.",
         cta: "Explore Filtration Solutions",
-        href: "/industrial-filtration",
+        href: "/filter-solutions",
         image: `${IMG}/material-stainless.webp`,
       },
       {

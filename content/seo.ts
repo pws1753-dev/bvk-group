@@ -144,7 +144,7 @@ export const pageSeo: Record<string, PageSeo> = {
   },
 
   "catalyst-coated-electrodes": {
-    title: "Catalyst-Coated Electrodes | BVK Hydrotech",
+    title: "Catalytic Mesh | BVK Hydrotech",
     description:
       "Woven metal mesh electrodes with application-specific catalytic coatings for electrochemical systems.",
     keywords: ["catalyst-coated electrodes", "woven mesh electrodes", "catalyst support mesh"],
@@ -178,8 +178,8 @@ export const pageSeo: Record<string, PageSeo> = {
     },
   },
 
-  "industrial-filtration": {
-    title: "Industrial Filtration Mesh & Filter Elements",
+  "filter-solutions": {
+    title: "Filter Solutions | BVK Hydrotech",
     description:
       "Industrial filtration mesh and elements for separation, de-watering and process protection: filter candles, pleated filters, discs and screen cylinders.",
     keywords: [

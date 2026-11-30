@@ -9,6 +9,9 @@ const mediaHost = (() => {
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [{ source: "/industrial-filtration", destination: "/filter-solutions", permanent: true }];
+  },
   // Media is served from this site's own /media path; see lib/media.ts.
   async rewrites() {
     return [{ source: "/media/:path*", destination: `${mediaHost}/wp-content/uploads/:path*` }];

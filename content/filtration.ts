@@ -15,8 +15,8 @@ const IMG = "/bvk-assets/filtration";
 export const filtration = {
   hero: {
     eyebrow: "Filter Solutions",
-    title: "Engineered Mesh Solutions for",
-    titleAccent: "Hydrogen Purification",
+    title: "Filter",
+    titleAccent: "Solutions",
     lead: "Precision woven metal mesh and engineered filter components for hydrogen purification and approved industrial filtration applications.",
     points: [
       { icon: "layers", title: "Wide Material Range" },

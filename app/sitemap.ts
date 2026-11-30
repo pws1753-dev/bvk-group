@@ -14,7 +14,7 @@ const PRIORITY: Record<string, number> = {
   "precision-mesh-solutions": 0.9,
   "knitted-mesh-solutions": 0.85,
   "woven-mesh-solutions": 0.85,
-  "industrial-filtration": 0.85,
+  "filter-solutions": 0.85,
   "energy-clean-tech": 0.8,
   about: 0.8,
   "engineering-manufacturing": 0.75,
@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // The designed pages always appear, whether or not the CMS responded.
   const slugs = [...new Set([...contentSlugs, ...cmsPages.map((p) => p.slug)])].filter(
-    (slug) => !noindexSlugs.has(slug),
+    (slug) => slug !== "industrial-filtration" && !noindexSlugs.has(slug),
   );
 
   return [
