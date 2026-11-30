@@ -416,17 +416,17 @@ export const energyCleanTech: SolutionPageContent = {
       },
       {
         parameter: "Open GDL and elastic elements",
-        value: "Voltra Lite — low density, single wire",
+        value: "Low density, single wire",
         note: "—",
       },
       {
         parameter: "Separator",
-        value: "Voltra + — medium density, double wire",
+        value: "Medium density, double wire",
         note: "—",
       },
       {
         parameter: "Dense GDL and electrode support",
-        value: "Voltra Max — high density",
+        value: "High density",
         note: "—",
       },
       {

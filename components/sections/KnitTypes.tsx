@@ -41,7 +41,7 @@ export default function KnitTypes() {
           tone="light"
           eyebrow="Technology"
           title="Mesh products made for easy specification"
-          description="Choose from woven mesh, knitted mesh and custom formed parts for filtration, hydrogen stacks, fuel cells and industrial equipment. BVK helps match material, density and finish to your application."
+          description="Explore woven mesh, knitted mesh and catalytic mesh for filtration, hydrogen stacks, fuel cells and industrial equipment. BVK helps match material, density and finish to your application."
         />
 
         <div className="mt-14">

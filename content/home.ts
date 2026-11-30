@@ -83,52 +83,6 @@ export const materials: MaterialCard[] = [
   },
 ];
 
-export interface ProcessStep {
-  title: string;
-  text: string;
-  /** Photo kept in the WordPress media library, served from /media. */
-  image: string;
-  imageAlt: string;
-}
-
-export const processSteps: ProcessStep[] = [
-  {
-    title: "Requirement Analysis",
-    text: "Drawings, cell chemistry, operating conditions and expected volume.",
-    image: "/media/bvk-process-01-requirement-analysis.webp",
-    imageAlt: "Mesh filter element on engineering drawings",
-  },
-  {
-    title: "Material Selection",
-    text: "A material recommendation based on chemistry, duty and geometry.",
-    image: "/media/bvk-process-02-material-selection.webp",
-    imageAlt: "Woven mesh sheets and metal strips",
-  },
-  {
-    title: "Mesh Engineering",
-    text: "CFD, simulation, prototyping and mesh design optimisation.",
-    image: "/media/bvk-process-03-mesh-engineering.webp",
-    imageAlt: "Mesh cylinder with flow simulation streamlines",
-  },
-  {
-    title: "Manufacturing",
-    text: "Weaving or knitting is followed by the processes the part needs: annealing, brazing or seaming, calendering, coating, laser cutting or marking, welding, and cutting or slitting.",
-    image: "/media/bvk-process-04-manufacturing.webp",
-    imageAlt: "Close-up of woven stainless steel mesh",
-  },
-  {
-    title: "Cleaning & Inspection",
-    text: "Mesh cleaning and optical inspection check the finished part against the agreed quality plan. Cleaning and inspection also take place earlier when the process requires them.",
-    image: "/media/bvk-process-05-inspection.webp",
-    imageAlt: "Vision inspection of a mesh filter element",
-  },
-  {
-    title: "Delivery",
-    text: "Finished mesh components are packed for delivery to customers in 25+ countries.",
-    image: "/media/bvk-process-06-delivery.webp",
-    imageAlt: "Packaged mesh rolls and filter elements for export",
-  },
-];
 
 export interface RndItem {
   title: string;

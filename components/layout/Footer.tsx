@@ -5,6 +5,7 @@ import LinkedInIcon from "@/components/ui/LinkedInIcon";
 import type { MenuLink, SiteSettings } from "@/lib/wordpress/home";
 
 const LOGO = "/media/BVK-Hydrotech-White-Logo.png";
+const FOOTER_ADDRESS = "BVK Hydrotech India Pvt. Ltd., 52–53 Industrial Area, Jhotwara, Jaipur 302012, India";
 
 const fallbackSolutions: MenuLink[] = [
   { label: "Electrolyser Solutions", url: "/electrolyser-solutions" },
@@ -54,14 +55,6 @@ function uniqueLinks(primary: MenuLink[], fallback: MenuLink[]) {
     return true;
   });
 }
-
-/** Collapses a multi-line address to one line. */
-const oneLine = (value: string) =>
-  value
-    .split("\n")
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .join(", ");
 
 const telHref = (value: string) => `tel:${value.split(" ").join("")}`;
 
@@ -136,12 +129,10 @@ export default function Footer({ menus, settings }: FooterProps) {
           <div>
             <h3 className="font-display text-sm text-white">Contact</h3>
             <ul className="mt-3 space-y-2 text-[0.8125rem] leading-snug text-on-dark-muted">
-              {settings.address && (
-                <li className="flex gap-2">
-                  <MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                  <span>{oneLine(settings.address)}</span>
-                </li>
-              )}
+              <li className="flex gap-2">
+                <MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                <span>{FOOTER_ADDRESS}</span>
+              </li>
               {settings.phone && (
                 <li className="flex gap-2">
                   <Phone aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-brand" />

@@ -573,7 +573,7 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
       { icon: "shield", title: "Application-Specific" },
       { icon: "wrench", title: "Custom Engineered" },
     ],
-    primary: { label: "Discuss Your Application", href: "/contact#enquiry" },
+    primary: { label: "Short Enquiry", href: "/contact?solution=catalyst-coated-electrodes#enquiry" },
     image: {
       src: img.wovenMeshSurface,
       alt: "Close-up of a precision woven metal mesh electrode substrate",
@@ -792,7 +792,7 @@ export const precisionMeshSolutions: SolutionPageContent = {
       {
         icon: "building",
         title: "Integrated Plant",
-        text: "German-origin equipment on an integrated weaving platform.",
+        text: "Integrated equipment for technical weaving.",
       },
       {
         icon: "globe",
@@ -1116,12 +1116,12 @@ export const knittedMeshSolutions: SolutionPageContent = {
   breadcrumb: "Knitted Mesh Solutions",
   productGallery: {
     title: "Knitted mesh samples",
-    intro: "A closer look at the Voltra range and the form and finish of a large circular sample.",
+    intro: "A closer look at knitted mesh constructions and the form and finish of a large circular sample.",
     photos: [
       {
         src: productPhotos.voltraLite,
-        alt: "Circular Voltra Lite knitted mesh sample on a white background",
-        title: "Voltra Lite",
+        alt: "Circular low-density knitted mesh sample on a white background",
+        title: "Low-Density Knit",
         caption: "Open, low-density knit for applications where flow is a priority.",
         width: 1254,
         height: 1254,
@@ -1130,8 +1130,8 @@ export const knittedMeshSolutions: SolutionPageContent = {
       },
       {
         src: productPhotos.voltraPlus,
-        alt: "Close-up of the interlocking wire loops in a Voltra Plus sample",
-        title: "Voltra Plus",
+        alt: "Close-up of interlocking wire loops in a medium-density knit",
+        title: "Medium-Density Knit",
         caption: "Medium-density construction that balances porosity and support.",
         width: 200,
         height: 200,
@@ -1222,11 +1222,11 @@ export const knittedMeshSolutions: SolutionPageContent = {
     compactImage: true,
     callouts: [
       {
-        title: "Voltra Lite — Low Density",
+        title: "Low-Density Knit",
         text: "Single wire. Open gas diffusion layers and elastic elements where flow matters most.",
       },
       {
-        title: "Voltra Max — High Density",
+        title: "High-Density Knit",
         text: "Dense GDL and electrode support where contact area and conductivity dominate.",
       },
       {
@@ -1234,7 +1234,7 @@ export const knittedMeshSolutions: SolutionPageContent = {
         text: "Supports optimal mass transport in electrochemical stacks.",
       },
       {
-        title: "Voltra Plus — Medium Density",
+        title: "Medium-Density Knit",
         text: "Double wire. Separator duty, balancing porosity, strength and conductivity.",
       },
       {

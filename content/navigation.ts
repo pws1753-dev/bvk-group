@@ -175,7 +175,7 @@ export const navigation: NavItem[] = [
     feature: {
       eyebrow: "In the plant",
       title: "The fiftieth delivery matches the first",
-      text: "German-origin equipment and Total Quality Management, under one roof.",
+      text: "Integrated weaving, finishing and quality control under one roof.",
       href: "/engineering-manufacturing",
       cta: "See our manufacturing",
       image: "/bvk-assets/annealing.jpg",

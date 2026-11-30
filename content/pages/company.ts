@@ -60,7 +60,7 @@ export const about: SolutionPageContent = {
   benefits: [
     { icon: "calendar", title: "Founded 1963", text: "Four generations of family ownership." },
     { icon: "factory", title: "Integrated Plant", text: "Weaving to finishing in one facility." },
-    { icon: "globe", title: "German Equipment", text: "Equipment origin: Germany." },
+    { icon: "globe", title: "Integrated Weaving", text: "Equipment for technical mesh production." },
     { icon: "turbine", title: `${renewableEnergyShare} Renewable`, text: "Share of energy consumption from renewable sources." },
   ],
   overview: {
@@ -235,7 +235,6 @@ export const about: SolutionPageContent = {
       { parameter: "Location", value: "Industrial Area, Jhotwara, Jaipur 302012, Rajasthan, India" },
       { parameter: "Weaving capacity", value: "2M+ sqm" },
       { parameter: "Annual metal volume", value: "650+ MT per annum" },
-      { parameter: "Equipment origin", value: "Germany" },
       { parameter: "Export reach", value: "25+ countries" },
       {
         parameter: "Qualification documents",
@@ -262,7 +261,7 @@ export const about: SolutionPageContent = {
         image: { src: img.weavingFloor, alt: "Weaving floor at BVK" },
         icon: "factory",
         title: "Weaving",
-        text: "German-origin looms producing technical mesh.",
+        text: "Looms producing technical mesh.",
       },
       {
         image: { src: img.annealing, alt: "Annealing at BVK" },

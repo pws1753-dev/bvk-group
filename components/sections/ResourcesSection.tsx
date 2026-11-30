@@ -14,6 +14,8 @@ const TYPE_LABEL: Record<string, string> = {
   other: "Document",
 };
 
+const pendingProductName = /\bvoltra\b/i;
+
 /**
  * Downloadable technical documentation. Files live in the WordPress media
  * library and are attached to Download posts, so marketing can publish a new
@@ -40,13 +42,16 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
         <ul className="mt-14 grid gap-6 lg:grid-cols-3">
           {downloads.map((item) => {
             const label = TYPE_LABEL[item.type ?? "other"] ?? "Document";
+            const pendingName = pendingProductName.test([item.title, item.description, item.slug, item.fileUrl].join(" "));
+            const title = pendingName ? "Green Hydrogen Knitted Mesh Solutions" : item.title;
+            const description = pendingName ? "Knitted mesh constructions and stack applications." : item.description;
             const href = item.fileUrl ?? `/resources`;
             const external = Boolean(item.fileUrl);
             const cardClassName = "card-light group flex h-full flex-col overflow-hidden";
 
             const card = (
               <>
-                  {item.image?.sourceUrl && (
+                  {!pendingName && item.image?.sourceUrl && (
                     <div className="relative aspect-16/9 w-full overflow-hidden bg-surface-raised">
                       <Image
                         src={item.image.sourceUrl}
@@ -65,11 +70,11 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
                     </span>
 
                     <h3 className="mt-4 font-display text-base leading-snug tracking-tight text-ink">
-                      {item.title}
+                      {title}
                     </h3>
 
-                    {item.description && (
-                      <p className="mt-2.5 text-sm leading-relaxed text-grey">{item.description}</p>
+                    {description && (
+                      <p className="mt-2.5 text-sm leading-relaxed text-grey">{description}</p>
                     )}
 
                     <span className="mt-auto flex items-center gap-2 pt-7 text-[0.8125rem] font-semibold text-brand-deep">
@@ -83,7 +88,7 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
             return (
               <li key={item.slug}>
                 {external ? (
-                  <GatedDownload href={href} documentTitle={item.title} className={cardClassName}>
+                  <GatedDownload href={href} documentTitle={title} className={cardClassName}>
                     {card}
                   </GatedDownload>
                 ) : (

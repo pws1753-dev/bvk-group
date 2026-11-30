@@ -73,7 +73,7 @@ export const resources: SolutionPageContent = {
       },
       {
         title: "Green Hydrogen Knitted Mesh Solutions",
-        text: "Knit types (Voltra Lite, Voltra +, Voltra Max), machine and wire parameters, stack applications and the standards referenced.",
+        text: "Knitted mesh constructions, stack applications, and engineering considerations.",
         href: docs.hydrogenLeaflet,
         format: "PDF · Leaflet",
       },

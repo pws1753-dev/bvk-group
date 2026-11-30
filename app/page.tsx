@@ -55,12 +55,13 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const [data, bannerData] = await Promise.all([getHomeData(), getHomeBanners()]);
+  const heroHeadline = "Precision Mesh for the Hydrogen Economy";
   const approvedText = (value: string) =>
-    value.replace(/hydrogen economy/gi, "Hydrogen Industry");
-  const approvedSlides = data.slides.map((slide) => ({
+    value.replace(/hydrogen industry/gi, "Hydrogen Economy");
+  const approvedSlides = data.slides.map((slide, index) => ({
     ...slide,
-    title: approvedText(slide.title),
-    titleMuted: slide.titleMuted ? approvedText(slide.titleMuted) : slide.titleMuted,
+    title: index === 0 ? heroHeadline : approvedText(slide.title),
+    titleMuted: index === 0 ? undefined : slide.titleMuted ? approvedText(slide.titleMuted) : slide.titleMuted,
     subtitle: slide.subtitle ? approvedText(slide.subtitle) : slide.subtitle,
   }));
 
@@ -78,7 +79,10 @@ export default async function HomePage() {
       {schema && <JsonLd data={schema} />}
 
       {useBanners ? (
-        <HeroBannerCarousel banners={bannerData.banners} settings={bannerData.settings} />
+        <>
+          <h1 className="sr-only">{heroHeadline}</h1>
+          <HeroBannerCarousel banners={bannerData.banners} settings={bannerData.settings} />
+        </>
       ) : (
         <HeroCarousel slides={approvedSlides} />
       )}

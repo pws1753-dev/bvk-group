@@ -1,6 +1,7 @@
 import type { SolutionPageContent } from "@/lib/content/types";
 import { docs, img } from "../assets";
 import { sustainabilityBand, standardCta } from "../shared";
+import { manufacturingProcesses } from "../manufacturing-processes";
 
 export const engineeringManufacturing: SolutionPageContent = {
   slug: "engineering-manufacturing",
@@ -9,7 +10,7 @@ export const engineeringManufacturing: SolutionPageContent = {
     {
       question: "What manufacturing capabilities does BVK Hydrotech have?",
       answer:
-        "An integrated weaving platform with equipment of German origin, covering weaving, treatments such as annealing and coating, laser cutting and quality control, supported by Industry 4.0 systems including a manufacturing execution system.",
+        "An integrated weaving platform, covering weaving, treatments such as annealing and coating, laser cutting and quality control, supported by Industry 4.0 systems including a manufacturing execution system.",
     },
     {
       question: "Which quality practices does BVK describe?",
@@ -35,7 +36,7 @@ export const engineeringManufacturing: SolutionPageContent = {
     title: "Engineering &",
     titleAccent: "Manufacturing",
     subtitle:
-      "An integrated weaving plant with German-origin equipment, Industry 4.0 process control and Total Quality Management — built so the fiftieth delivery matches the first.",
+      "An integrated weaving plant with digital production controls and documented quality checks.",
     features: [
       { icon: "factory", title: "Integrated Plant" },
       { icon: "cpu", title: "Industry 4.0" },
@@ -52,7 +53,7 @@ export const engineeringManufacturing: SolutionPageContent = {
   benefits: [
     { icon: "ruler", title: "2M+ sqm Capacity", text: "Integrated annual weaving capacity." },
     { icon: "trending", title: "650+ MT p.a.", text: "Annual metal volume converted." },
-    { icon: "globe", title: "German Equipment", text: "Equipment origin: Germany." },
+    { icon: "globe", title: "Integrated Weaving", text: "Equipment for technical mesh production." },
     { icon: "badge", title: "Documented Quality", text: "Qualification documents supplied on request." },
   ],
   overview: {
@@ -73,53 +74,7 @@ export const engineeringManufacturing: SolutionPageContent = {
     titleAccent: "manufacturing processes",
     intro:
       "The approved manufacturing scope, selected and sequenced for each component.",
-    steps: [
-      {
-        icon: "flame",
-        title: "Annealing",
-        text: "Heat treatment selected for the required material condition.",
-      },
-      {
-        icon: "combine",
-        title: "Brazing & Seaming",
-        text: "Joining routes for finished mesh assemblies.",
-      },
-      {
-        icon: "layers",
-        title: "Calendaring",
-        text: "Controlled forming to the required finished profile.",
-      },
-      {
-        icon: "layers3",
-        title: "Coating",
-        text: "Application-specific coating after substrate manufacture.",
-      },
-      {
-        icon: "scan",
-        title: "Laser Cutting & Marking",
-        text: "Finished geometry and identification to approved drawings.",
-      },
-      {
-        icon: "spark",
-        title: "Mesh Cleaning",
-        text: "Cleaning selected for the required surface condition.",
-      },
-      {
-        icon: "scan",
-        title: "Optical Inspection",
-        text: "Visual and optical checks against the agreed control plan.",
-      },
-      {
-        icon: "zap",
-        title: "Welding",
-        text: "Joining for finished components and assemblies.",
-      },
-      {
-        icon: "scissors",
-        title: "Cutting & Slitting",
-        text: "Conversion to the required outline and finished width.",
-      },
-    ],
+    steps: manufacturingProcesses,
   },
   components: {
     eyebrow: "Technology 4.0",
