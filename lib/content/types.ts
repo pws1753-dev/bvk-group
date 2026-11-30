@@ -38,6 +38,7 @@ export interface IconCard {
 }
 
 export interface Callout {
+  icon?: IconName;
   title: string;
   text: string;
 }

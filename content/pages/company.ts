@@ -391,26 +391,29 @@ export const sustainability: SolutionPageContent = {
     eyebrow: "Commitments",
     title: "Where sustainability",
     titleAccent: "actually shows up",
-    intro:
-      "Six areas from BVK's sustainability programme.",
+    intro: "Four areas of focus across BVK’s operations and community work.",
     image: {
       src: img.dishaChildren,
       alt: "Children celebrating at the Disha Foundation, the BVK Group school for children with special needs",
     },
     callouts: [
       {
+        icon: "sun",
         title: "Renewable Energy",
         text: "31% of energy consumption came from renewable sources in FY 2025–26.",
       },
       {
+        icon: "lineChart",
         title: "Digital Energy Management",
         text: "A digital energy management system driving conservation across the plant.",
       },
       {
+        icon: "shield",
         title: "Certified Systems",
         text: "Environmental and energy controls reviewed through the qualification process.",
       },
       {
+        icon: "handshake",
         title: "Social Responsibility",
         text: "The group's corporate social responsibility work, including the Disha Foundation and The Jeypore School.",
       },
@@ -432,7 +435,7 @@ export const sustainability: SolutionPageContent = {
       src: img.hydrogenValley,
       alt: "Illustration: Hydrogen plant set in a forested valley",
     },
-    badge: { title: "Qualification documents", text: "current scope supplied on request" },
+    badge: { title: "Qualification documents", text: "Current scope available on request." },
   },
   specs: {
     caption: "Sustainability commitments and evidence",

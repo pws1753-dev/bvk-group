@@ -62,6 +62,7 @@ function Headline({ title, accent }: { title: string; accent?: string }) {
 
 export default function CorporatePage({ content }: { content: SolutionPageContent }) {
   const { hero } = content;
+  const isSustainability = content.slug === "sustainability";
 
   return (
     <div className={styles.page}>
@@ -145,7 +146,7 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
 
       {/* NUMBERED BLOCKS — replaces the solutions diagram entirely. */}
       {content.components && (
-        <section id="components" className="section bg-surface-raised">
+        <section id="components" className={`section bg-surface-raised ${isSustainability ? styles.commitments : ""}`}>
           <div className="shell">
             <div className={styles.blockHead}>
               <div>
@@ -160,14 +161,23 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
               <p className={styles.blockIntro}>{content.components.intro}</p>
             </div>
 
-            <ol className={styles.numbered}>
-              {content.components.callouts.map((point, index) => (
-                <li key={point.title}>
-                  <span className={styles.numeral}>{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className={styles.numberedTitle}>{point.title}</h3>
-                  <p className={styles.numberedText}>{point.text}</p>
-                </li>
-              ))}
+            <ol className={styles.numbered} role={isSustainability ? "list" : undefined}>
+              {content.components.callouts.map((point, index) => {
+                const Icon = isSustainability && point.icon ? getIcon(point.icon) : null;
+                return (
+                  <li key={point.title}>
+                    {Icon ? (
+                      <span className={styles.commitmentIcon}>
+                        <Icon aria-hidden className="h-5 w-5" />
+                      </span>
+                    ) : (
+                      <span className={styles.numeral}>{String(index + 1).padStart(2, "0")}</span>
+                    )}
+                    <h3 className={styles.numberedTitle}>{point.title}</h3>
+                    <p className={styles.numberedText}>{point.text}</p>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </section>
@@ -207,7 +217,10 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
 
       {/* CHECKLIST — dark panel beside a photograph. */}
       {content.features && (
-        <section className={styles.checklistBand}>
+        <section
+          id={isSustainability ? "supply-chain-impact" : undefined}
+          className={`${styles.checklistBand} ${isSustainability ? styles.supplyChain : ""}`}
+        >
           <div className={`shell ${styles.checklist}`}>
             <div className={styles.checklistCopy}>
               <p className="eyebrow text-brand">{content.features.eyebrow}</p>
@@ -224,21 +237,24 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
                 ))}
               </ul>
             </div>
-            <div className={styles.checklistMedia}>
-              <Image
-                src={content.features.image.src}
-                alt={content.features.image.alt}
-                fill
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="object-cover"
-              />
+            <figure className={styles.checklistMedia}>
+              <div className={styles.checklistImage}>
+                <Image
+                  src={content.features.image.src}
+                  alt={content.features.image.alt}
+                  fill
+                  sizes={isSustainability ? "(min-width: 1400px) 590px, (min-width: 1024px) 44vw, 90vw" : "(min-width: 1024px) 42vw, 100vw"}
+                  quality={isSustainability ? 90 : undefined}
+                  className="object-cover"
+                />
+              </div>
               {content.features.badge && (
                 <figcaption className={styles.mediaCaption}>
                   <strong>{content.features.badge.title}</strong>
                   <span>{content.features.badge.text}</span>
                 </figcaption>
               )}
-            </div>
+            </figure>
           </div>
         </section>
       )}

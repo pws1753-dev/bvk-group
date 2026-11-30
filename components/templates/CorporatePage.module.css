@@ -251,6 +251,10 @@
   border: 1px solid var(--color-ink-line);
 }
 
+.checklistImage {
+  display: contents;
+}
+
 .mediaCaption {
   position: absolute;
   inset-inline: 0;
@@ -270,6 +274,132 @@
 .mediaCaption span {
   font-size: 0.75rem;
   color: var(--color-on-dark-faint);
+}
+
+/* Sustainability commitments and supplier documentation */
+
+.commitments,
+.supplyChain {
+  scroll-margin-top: 6rem;
+}
+
+.commitments > div,
+.supplyChain .checklist {
+  width: min(90%, 82rem);
+  padding-inline: 0;
+}
+
+.commitments {
+  background: #f5f7f5;
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+}
+
+.commitments .blockHead {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.commitments h2 span {
+  color: var(--color-brand-deep);
+}
+
+.commitments .numbered {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.25rem;
+  border: 0;
+  background: transparent;
+}
+
+.commitments .numbered > li {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.1vw, 2rem);
+  border: 1px solid #dce5dd;
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 18px rgb(23 55 35 / 0.04);
+}
+
+.commitmentIcon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.625rem;
+  background: var(--color-brand-wash);
+  color: var(--color-brand-deep);
+}
+
+.commitments .numberedText {
+  margin-top: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.supplyChain {
+  background: linear-gradient(125deg, #0b0d0c 35%, #15281e);
+}
+
+.supplyChain .checklist {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+}
+
+.supplyChain .checklistBody {
+  color: #c1ccc5;
+}
+
+.supplyChain .checklistItems {
+  border-color: rgb(255 255 255 / 0.15);
+  margin-top: 1.5rem;
+}
+
+.supplyChain .checklistItems > li {
+  align-items: center;
+  padding-block: 0.75rem;
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.supplyChain .checklistMedia {
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0.875rem;
+  background: #18241d;
+}
+
+.supplyChain .checklistImage {
+  display: block;
+  position: relative;
+  aspect-ratio: 21 / 9;
+}
+
+.supplyChain .mediaCaption {
+  position: static;
+  padding: 1rem 1.25rem;
+  border-color: rgb(255 255 255 / 0.12);
+  background: transparent;
+}
+
+.supplyChain .mediaCaption span {
+  font-size: 0.875rem;
+  color: #c1ccc5;
+}
+
+@media (max-width: 1023px) {
+  .commitments .numbered {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .supplyChain .checklist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 539px) {
+  .commitments .numbered {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- TABLE ---------- */
