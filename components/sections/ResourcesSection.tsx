@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Download, FileText } from "lucide-react";
 import type { DownloadItem } from "@/lib/wordpress/home";
 import GatedDownload from "@/components/downloads/GatedDownload";
+import { productPhotos } from "@/content/assets";
 import SectionHeading from "./SectionHeading";
 
 const TYPE_LABEL: Record<string, string> = {
@@ -47,46 +48,47 @@ export default function ResourcesSection({ downloads }: { downloads: DownloadIte
             const description = pendingName ? "Knitted mesh constructions and stack applications." : item.description;
             const href = item.fileUrl ?? `/resources`;
             const external = Boolean(item.fileUrl);
-            const cardClassName = "card-light group flex h-full flex-col overflow-hidden";
+            const image = pendingName
+              ? productPhotos.roundMesh
+              : item.image?.sourceUrl ?? productPhotos.knittedDetail;
+            const cardClassName = "card-light group flex h-full w-full flex-col overflow-hidden text-left";
 
             const card = (
               <>
-                  {!pendingName && item.image?.sourceUrl && (
-                    <div className="relative aspect-16/9 w-full overflow-hidden bg-surface-raised">
-                      <Image
-                        src={item.image.sourceUrl}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 30vw, 100vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
+                  <div className="relative aspect-16/9 w-full overflow-hidden bg-surface-raised">
+                    <Image
+                      src={image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 30vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+
+                <div className="flex flex-1 flex-col p-7">
+                  <span className="inline-flex w-fit items-center gap-2 bg-brand-wash px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-brand-deep">
+                    <FileText className="h-3 w-3" />
+                    {label}
+                  </span>
+
+                  <h3 className="mt-4 font-display text-base leading-snug tracking-tight text-ink">
+                    {title}
+                  </h3>
+
+                  {description && (
+                    <p className="mt-2.5 text-sm leading-relaxed text-grey">{description}</p>
                   )}
 
-                  <div className="flex flex-1 flex-col p-7">
-                    <span className="inline-flex w-fit items-center gap-2 bg-brand-wash px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-brand-deep">
-                      <FileText className="h-3 w-3" />
-                      {label}
-                    </span>
-
-                    <h3 className="mt-4 font-display text-base leading-snug tracking-tight text-ink">
-                      {title}
-                    </h3>
-
-                    {description && (
-                      <p className="mt-2.5 text-sm leading-relaxed text-grey">{description}</p>
-                    )}
-
-                    <span className="mt-auto flex items-center gap-2 pt-7 text-[0.8125rem] font-semibold text-brand-deep">
-                      <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                      Download PDF
-                    </span>
-                  </div>
+                  <span className="mt-auto flex items-center gap-2 pt-7 text-[0.8125rem] font-semibold text-brand-deep">
+                    <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                    Download PDF
+                  </span>
+                </div>
               </>
             );
 
             return (
-              <li key={item.slug}>
+              <li key={item.slug} className="min-w-0">
                 {external ? (
                   <GatedDownload href={href} documentTitle={title} className={cardClassName}>
                     {card}

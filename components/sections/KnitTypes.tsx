@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ScrollCarousel from "@/components/ui/ScrollCarousel";
 import SectionHeading from "./SectionHeading";
-import { productPhotos } from "@/content/assets";
+import { img, productPhotos } from "@/content/assets";
 
 /**
  * The same three mesh product families listed in the Solutions menu.
@@ -26,7 +26,7 @@ const FAMILIES = [
   {
     title: "Catalytic Mesh",
     href: "/catalyst-coated-electrodes",
-    image: "/bvk-assets/bvk-surface-coating-line-plant.webp",
+    image: img.surfaceCoating,
     description:
       "Woven metal-mesh electrode substrates with application-specific catalytic coatings.",
     specs: [["Scope", "Substrate and coating route reviewed together"]],
