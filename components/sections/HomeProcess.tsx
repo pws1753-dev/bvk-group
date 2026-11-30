@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Boxes, Cog, FileText, Layers, ScanSearch, Package } from "lucide-react";
 import { processSteps } from "@/content/home";
 
@@ -25,9 +26,18 @@ export default function HomeProcess() {
               From concept <span className="block text-brand-deep">to component.</span>
             </h2>
             <p className="max-w-md pt-6 text-base leading-relaxed text-grey lg:text-lg">
-              Process reliability ensures product accuracy — the result of collaboration between BVK
-              and its customers.
+              Six stages from application review to delivery. The manufacturing route is selected
+              for each part and can include ultrasonic cleaning, micro-structure annealing, edge
+              treatments and specialised coatings.
             </p>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+              <Link href="/process-treatments#components" className="font-semibold text-brand-deep underline underline-offset-4">
+                See treatments
+              </Link>
+              <Link href="/engineering-manufacturing#manufacturing-services" className="font-semibold text-brand-deep underline underline-offset-4">
+                See all nine manufacturing processes
+              </Link>
+            </div>
           </div>
 
           <figure className="relative aspect-[16/9] overflow-hidden rounded-2xl shadow-[0_30px_60px_-35px_rgb(0_0_0/0.45)] lg:[clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)] lg:rounded-none lg:rounded-br-2xl lg:rounded-tr-2xl">

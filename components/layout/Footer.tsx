@@ -12,7 +12,7 @@ const fallbackSolutions: MenuLink[] = [
   { label: "Filter Solutions", url: "/industrial-filtration" },
   { label: "Woven Mesh Solutions", url: "/woven-mesh-solutions" },
   { label: "Knitted Mesh Solutions", url: "/knitted-mesh-solutions" },
-  { label: "Catalyst-Coated Electrodes", url: "/catalyst-coated-electrodes" },
+  { label: "Catalytic Mesh", url: "/catalyst-coated-electrodes" },
 ];
 const approvedSolutionUrls = new Set(fallbackSolutions.map((link) => link.url));
 
@@ -87,7 +87,7 @@ function Column({ title, links }: { title: string; links: MenuLink[] }) {
 
 export default function Footer({ menus, settings }: FooterProps) {
   const year = new Date().getFullYear();
-  const solutions = uniqueLinks(menus.footer1, fallbackSolutions).filter((link) =>
+  const solutions = uniqueLinks(fallbackSolutions, menus.footer1).filter((link) =>
     approvedSolutionUrls.has(link.url),
   );
   const company = uniqueLinks(menus.footer2, fallbackCompany);

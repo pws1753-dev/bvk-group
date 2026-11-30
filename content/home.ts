@@ -112,13 +112,13 @@ export const processSteps: ProcessStep[] = [
   },
   {
     title: "Manufacturing",
-    text: "Weaving or knitting on German-origin equipment, then annealing, coating, forming and cutting.",
+    text: "Weaving or knitting is followed by the processes the part needs: annealing, brazing or seaming, calendering, coating, laser cutting or marking, welding, and cutting or slitting.",
     image: "/media/bvk-process-04-manufacturing.webp",
     imageAlt: "Close-up of woven stainless steel mesh",
   },
   {
-    title: "Inspection",
-    text: "Light-box and video inspection against process and quality control plans.",
+    title: "Cleaning & Inspection",
+    text: "Mesh cleaning and optical inspection check the finished part against the agreed quality plan. Cleaning and inspection also take place earlier when the process requires them.",
     image: "/media/bvk-process-05-inspection.webp",
     imageAlt: "Vision inspection of a mesh filter element",
   },
