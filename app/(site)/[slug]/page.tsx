@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
+import RfqForm from "@/components/forms/RfqForm";
 import SolutionPage from "@/components/templates/SolutionPage";
 import CorporatePage from "@/components/templates/CorporatePage";
 import FuelCellPage, { FuelCellClosing } from "@/components/templates/FuelCellPage";
@@ -35,6 +36,15 @@ const LEGAL_SLUGS = new Set([
   "terms-and-conditions",
   "cookie-policy",
   "disclaimer",
+]);
+
+const SOLUTION_ENQUIRY_SLUGS = new Set([
+  "electrolyser-solutions",
+  "fuel-cell-solutions",
+  "industrial-filtration",
+  "woven-mesh-solutions",
+  "knitted-mesh-solutions",
+  "catalyst-coated-electrodes",
 ]);
 
 export async function generateStaticParams() {
@@ -185,6 +195,19 @@ export default async function SitePage({ params }: PageProps) {
 
       {isFuelCell && <FuelCellClosing />}
       {isFiltration && <FiltrationClosing />}
+
+      {content && SOLUTION_ENQUIRY_SLUGS.has(slug) && (
+        <section id="solution-enquiry" aria-labelledby="solution-enquiry-title" className="section scroll-mt-32 bg-surface">
+          <div className="shell">
+            <div className="mx-auto max-w-2xl">
+              <h2 id="solution-enquiry-title" className="mb-6 font-display text-3xl text-ink">
+                Enquire about {isFiltration ? "Filter Solutions" : content.breadcrumb}
+              </h2>
+              <RfqForm mode="short" solution={isFiltration ? "Filter Solutions" : content.breadcrumb} />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

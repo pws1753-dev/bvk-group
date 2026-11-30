@@ -90,10 +90,17 @@ function Select({ id, name, options, placeholder, required }: {
   );
 }
 
-export type EnquiryMode = "technical" | "general";
+export type EnquiryMode = "technical" | "general" | "short";
 
-export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) {
+export default function RfqForm({
+  mode = "technical",
+  solution,
+}: {
+  mode?: EnquiryMode;
+  solution?: string;
+}) {
   const technical = mode === "technical";
+  const short = mode === "short";
   const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<FormState>("idle");
@@ -163,7 +170,7 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
       analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? [];
       analyticsWindow.dataLayer.push({
         event: "bvk_rfq_submit",
-        enquiry_type: technical ? "technical" : "general",
+        enquiry_type: mode,
         application: String(body.get("application") ?? ""),
         product_interest: String(body.get("productInterest") ?? ""),
       });
@@ -183,9 +190,10 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
   const busy = state === "submitting";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="grid gap-5">
+    <form onSubmit={handleSubmit} noValidate={!short} className="grid gap-5">
       {/* Spam trap: a real person never fills this in. */}
       <input type="hidden" name="enquiryType" value={mode} />
+      {short && <input type="hidden" name="productInterest" value={solution} />}
 
       <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
         <label>
@@ -198,27 +206,27 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
         <Field id="rfq-name" label="Name" required>
           <input id="rfq-name" name="name" required autoComplete="name" className="field" placeholder="Your name" />
         </Field>
-        <Field id="rfq-company" label="Company Name" required={technical}>
-          <input id="rfq-company" name="company" required={technical} autoComplete="organization" className="field" placeholder="Company name" />
+        <Field id="rfq-company" label="Company Name" required={technical || short}>
+          <input id="rfq-company" name="company" required={technical || short} autoComplete="organization" className="field" placeholder="Company name" />
         </Field>
-        <Field id="rfq-email" label={technical ? "Work Email" : "Email"} required>
+        <Field id="rfq-email" label={technical || short ? "Work Email" : "Email"} required>
           <input id="rfq-email" name="email" type="email" required autoComplete="email" className="field" placeholder="you@company.com" />
         </Field>
         <Field id="rfq-phone" label="Phone / WhatsApp" required>
           <input id="rfq-phone" name="phone" type="tel" required autoComplete="tel" className="field" placeholder="+91 …" />
         </Field>
-        <Field id="rfq-country" label="Country" required={technical}>
+        {!short && <Field id="rfq-country" label="Country" required={technical}>
           <input id="rfq-country" name="country" required={technical} autoComplete="country-name" className="field" placeholder="India" />
-        </Field>
+        </Field>}
         {technical ? (
           <Field id="rfq-application" label="Application / End Use" required>
             <Select id="rfq-application" name="application" options={APPLICATIONS} placeholder="Select application" required />
           </Field>
-        ) : (
+        ) : !short ? (
           <Field id="rfq-topic" label="Enquiry About">
             <Select id="rfq-topic" name="topic" options={GENERAL_TOPICS} placeholder="Select topic" />
           </Field>
-        )}
+        ) : null}
       </div>
 
       {technical && (
@@ -256,7 +264,7 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
       </div>
       )}
 
-      <Field id="rfq-message" label={technical ? "Technical Requirements" : "Your Message"} required>
+      {!short && <Field id="rfq-message" label={technical ? "Technical Requirements" : "Your Message"} required>
         <textarea
           id="rfq-message"
           name="message"
@@ -269,7 +277,7 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
               : "How can we help?"
           }
         />
-      </Field>
+      </Field>}
 
       {technical && (
       <div>
@@ -355,7 +363,7 @@ export default function RfqForm({ mode = "technical" }: { mode?: EnquiryMode }) 
           ) : (
             <>
               <Send className="h-4 w-4" />
-              {technical ? "Submit Technical Enquiry" : "Send Message"}
+              {technical ? "Submit Technical Enquiry" : short ? "Send Enquiry" : "Send Message"}
             </>
           )}
         </button>

@@ -446,6 +446,18 @@ export const faqs: SolutionPageContent = {
       question: "What environmental benefits can mesh electrodes provide?",
       answer: "Where validated in the complete system, engineered mesh electrodes can support energy efficiency and resource efficiency in hydrogen-production equipment.",
     },
+    {
+      question: "What does BVK Hydrotech make?",
+      answer: "BVK Hydrotech India Pvt. Ltd., a BVK Group company, makes precision woven and knitted metal mesh and finished mesh components for electrolysers, fuel cells and industrial filtration.",
+    },
+    {
+      question: "What are the common types of woven mesh?",
+      answer: "Common woven wire mesh constructions include plain, twill and Dutch weaves. BVK reviews the required opening, flow and mechanical duty before recommending a construction.",
+    },
+    {
+      question: "What processes and treatments does BVK offer?",
+      answer: "Treatments include ultrasonic cleaning, micro-structure annealing, edge treatments and specialised coatings. Manufacturing processes include annealing, brazing and seaming, calendering, coating, laser cutting and marking, mesh cleaning, optical inspection, welding, and cutting and slitting.",
+    },
   ],
   hero: {
     eyebrow: "Before you enquire",

@@ -142,6 +142,13 @@ export const pageSeo: Record<string, PageSeo> = {
     },
   },
 
+  "catalyst-coated-electrodes": {
+    title: "Catalyst-Coated Electrodes | BVK Hydrotech",
+    description:
+      "Woven metal mesh electrodes with application-specific catalytic coatings for electrochemical systems.",
+    keywords: ["catalyst-coated electrodes", "woven mesh electrodes", "catalyst support mesh"],
+  },
+
   "fuel-cell-solutions": {
     title: "Fuel Cell Mesh | Gas Diffusion & Electrode Support",
     description:

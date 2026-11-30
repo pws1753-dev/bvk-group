@@ -18,6 +18,7 @@ import { NextResponse } from "next/server";
 
 const REQUIRED_TECHNICAL = ["name", "company", "email", "phone", "country", "application", "productInterest", "quantity", "message", "consent"] as const;
 const REQUIRED_GENERAL = ["name", "email", "phone", "message", "consent"] as const;
+const REQUIRED_SHORT = ["name", "company", "email", "phone", "productInterest", "consent"] as const;
 
 /** Mirrors the client rules in components/forms/RfqForm.tsx. */
 const ALLOWED_EXTENSIONS = new Set(["pdf", "step", "stp", "dwg", "dxf", "xlsx", "jpg", "jpeg", "png"]);
@@ -41,8 +42,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const general = str(form, "enquiryType") === "general";
-  const missing = (general ? REQUIRED_GENERAL : REQUIRED_TECHNICAL).filter((field) => !str(form, field));
+  const mode = str(form, "enquiryType");
+  const enquiryType = mode === "short" || mode === "general" ? mode : "technical";
+  const required = enquiryType === "short"
+    ? REQUIRED_SHORT
+    : enquiryType === "general" ? REQUIRED_GENERAL : REQUIRED_TECHNICAL;
+  const missing = required.filter((field) => !str(form, field));
   if (missing.length > 0) {
     return NextResponse.json(
       { ok: false, error: "Please complete every required field.", missing },
@@ -85,7 +90,7 @@ export async function POST(request: Request) {
     email,
     phone: str(form, "phone"),
     country: str(form, "country"),
-    enquiryType: general ? "general" : "technical",
+    enquiryType,
     topic: str(form, "topic"),
     application: str(form, "application"),
     productInterest: str(form, "productInterest"),
@@ -130,7 +135,7 @@ export async function POST(request: Request) {
     enquiry.stage && `Stage: ${enquiry.stage}`,
     enquiry.quantity && `Quantity: ${enquiry.quantity}`,
     enquiry.timeline && `Target timeline: ${enquiry.timeline}`,
-    `Requirement: ${enquiry.message}`,
+    enquiry.message && `Requirement: ${enquiry.message}`,
   ].filter(Boolean).join("\n");
 
   const leadPayload: Record<string, unknown> = {
