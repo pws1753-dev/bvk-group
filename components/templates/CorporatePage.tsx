@@ -299,7 +299,7 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
 
       {/* PROCESS — vertical spine, not horizontal circles. */}
       {content.process && (
-        <section className="section bg-surface-raised">
+        <section id="manufacturing-services" className="section scroll-mt-28 bg-surface-raised">
           <div className={`shell ${styles.timelineLayout}`}>
             <div>
               <p className="eyebrow text-brand-deep">{content.process.eyebrow}</p>

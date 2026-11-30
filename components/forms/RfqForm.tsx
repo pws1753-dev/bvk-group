@@ -95,9 +95,11 @@ export type EnquiryMode = "technical" | "general" | "short";
 export default function RfqForm({
   mode = "technical",
   solution,
+  sourcePath,
 }: {
   mode?: EnquiryMode;
   solution?: string;
+  sourcePath?: string;
 }) {
   const technical = mode === "technical";
   const short = mode === "short";
@@ -149,7 +151,7 @@ export default function RfqForm({
       // Campaign attribution, read at submit time so no render depends on it.
       const campaign = new URLSearchParams(window.location.search);
       body.set("source", window.location.search);
-      body.set("landingPage", window.location.pathname);
+      body.set("landingPage", sourcePath ?? window.location.pathname);
       body.set("utmSource", campaign.get("utm_source") ?? "");
       body.set("utmMedium", campaign.get("utm_medium") ?? "");
       body.set("utmCampaign", campaign.get("utm_campaign") ?? "");

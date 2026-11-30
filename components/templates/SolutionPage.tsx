@@ -69,6 +69,8 @@ function Headline({ title, accent }: { title: string; accent?: string }) {
 
 export default function SolutionPage({ content }: { content: SolutionPageContent }) {
   const { hero } = content;
+  const componentImage = content.components?.image;
+  const hasProductGallery = Boolean(content.productGallery);
 
   return (
     <div className={styles.page}>
@@ -208,13 +210,15 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               <p className="mt-5 text-grey">{content.components.intro}</p>
             </div>
 
-            {content.components.image.labels ? (
+            {componentImage?.labels || hasProductGallery ? (
               <div className="mt-12">
-                <LabelledImage
-                  src={content.components.image.src}
-                  alt={content.components.image.alt}
-                  labels={content.components.image.labels}
-                />
+                {componentImage?.labels && (
+                  <LabelledImage
+                    src={componentImage.src}
+                    alt={componentImage.alt}
+                    labels={componentImage.labels}
+                  />
+                )}
                 <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {content.components.callouts.map((point) => (
                     <li key={point.title} className="rounded-xl border border-hairline bg-surface p-5">
@@ -257,6 +261,39 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
                 </div>
               </div>
             )}
+          </div>
+        </section>
+      )}
+
+      {content.productGallery && (
+        <section id="product-photos" className={`section ${styles.productGallery}`}>
+          <div className="shell">
+            <div className={styles.galleryHeading}>
+              <h2>{content.productGallery.title}</h2>
+              <p>{content.productGallery.intro}</p>
+            </div>
+            <ul className={styles.productGrid} role="list">
+              {content.productGallery.photos.map((photo) => (
+                <li key={photo.src}>
+                  <figure>
+                    <div className={`${styles.productPhoto} ${photo.compact ? styles.compactPhoto : ""} ${photo.whiteBackdrop ? styles.whitePhoto : ""}`}>
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        unoptimized={photo.compact && photo.width <= 320}
+                        sizes={photo.whiteBackdrop ? "200px" : "(min-width: 640px) 320px, 90vw"}
+                      />
+                    </div>
+                    <figcaption>
+                      <h3>{photo.title}</h3>
+                      <p>{photo.caption}</p>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

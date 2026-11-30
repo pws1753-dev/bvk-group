@@ -1,5 +1,5 @@
 import type { SolutionPageContent } from "@/lib/content/types";
-import { docs, img } from "../assets";
+import { docs, img, productPhotos } from "../assets";
 import { sustainabilityBand, standardCta } from "../shared";
 
 /**
@@ -10,6 +10,28 @@ import { sustainabilityBand, standardCta } from "../shared";
 export const electrolyserSolutions: SolutionPageContent = {
   slug: "electrolyser-solutions",
   breadcrumb: "Electrolyser Solutions",
+  productGallery: {
+    title: "Mesh component samples",
+    intro: "Examples of circular and custom-cut mesh geometries. The component material and profile are confirmed against the application drawing.",
+    photos: [
+      {
+        src: productPhotos.circularSamples,
+        alt: "Overlapping circular mesh components in several sizes and mesh textures",
+        title: "Circular mesh samples",
+        caption: "A selection of round mesh components in different sizes and constructions.",
+        width: 1291,
+        height: 1218,
+      },
+      {
+        src: productPhotos.tabbedDisc,
+        alt: "Round mesh disc with tabs spaced around its outer edge",
+        title: "Tabbed mesh disc",
+        caption: "A circular part with perimeter tabs, showing how a mesh profile can be shaped to suit an assembly.",
+        width: 1254,
+        height: 1254,
+      },
+    ],
+  },
   hero: {
     eyebrow: "Clean energy. Real impact.",
     title: "Electrolyser",
@@ -815,6 +837,36 @@ export const precisionMeshSolutions: SolutionPageContent = {
 export const wovenMeshSolutions: SolutionPageContent = {
   slug: "woven-mesh-solutions",
   breadcrumb: "Woven Mesh Solutions",
+  productGallery: {
+    title: "Woven mesh range",
+    intro: "Compare BVK’s plain, twilled and multi-weave constructions. Aperture and material are selected for the application.",
+    photos: [
+      {
+        src: productPhotos.primeWeave,
+        alt: "Prime plain weave sample showing a regular square opening pattern",
+        title: "Prime",
+        caption: "Plain weave",
+        width: 2048,
+        height: 1536,
+      },
+      {
+        src: productPhotos.duraWeave,
+        alt: "Dura twilled weave sample showing close rows of interlaced wire",
+        title: "Dura",
+        caption: "Twilled weave",
+        width: 2048,
+        height: 1536,
+      },
+      {
+        src: productPhotos.neoWeave,
+        alt: "NEO multi-weave sample showing a crossed wire pattern",
+        title: "NEO",
+        caption: "Multi weave",
+        width: 800,
+        height: 600,
+      },
+    ],
+  },
   hero: {
     eyebrow: "Controlled apertures",
     title: "Woven Mesh",
@@ -861,7 +913,7 @@ export const wovenMeshSolutions: SolutionPageContent = {
     title: "When the opening size",
     titleAccent: "has to be right",
     body: "Woven mesh is the answer whenever performance depends on a defined aperture: a filter with a retention rating, a screen with a flow specification, an electrode substrate whose porosity is part of the cell design. BVK controls that aperture through weaving parameters — wire diameter, weave pattern and mesh count — and then holds it through documented control plans so the hundredth roll behaves like the first.",
-    action: { label: "See Mesh Functions", href: "#components" },
+    action: { label: "View Weave Range", href: "#product-photos" },
     image: {
       src: img.weavingMachine,
       alt: "Illustration: Precision mesh weaving machine in operation",
@@ -873,7 +925,7 @@ export const wovenMeshSolutions: SolutionPageContent = {
     title: "What woven mesh",
     titleAccent: "actually does",
     intro:
-      "Three functions carry most woven mesh applications. Each one is set by a different weaving parameter, which is why they can be tuned independently.",
+      "Aperture, flow and mechanical behaviour guide which weave construction is right for your application.",
     image: {
       src: "/bvk-assets/woven-mesh/woven-curved-sheet.webp",
       alt: "Curved sheet of woven metal mesh showing the interlaced wire structure",
@@ -1061,6 +1113,48 @@ export const wovenMeshSolutions: SolutionPageContent = {
 export const knittedMeshSolutions: SolutionPageContent = {
   slug: "knitted-mesh-solutions",
   breadcrumb: "Knitted Mesh Solutions",
+  productGallery: {
+    title: "Knitted mesh samples",
+    intro: "A closer look at the Voltra range and the form and finish of a large circular sample.",
+    photos: [
+      {
+        src: productPhotos.voltraLite,
+        alt: "Circular Voltra Lite knitted mesh sample on a white background",
+        title: "Voltra Lite",
+        caption: "Open, low-density knit for applications where flow is a priority.",
+        width: 1254,
+        height: 1254,
+        compact: true,
+        whiteBackdrop: true,
+      },
+      {
+        src: productPhotos.voltraPlus,
+        alt: "Close-up of the interlocking wire loops in a Voltra Plus sample",
+        title: "Voltra Plus",
+        caption: "Medium-density construction that balances porosity and support.",
+        width: 200,
+        height: 200,
+        compact: true,
+        whiteBackdrop: true,
+      },
+      {
+        src: productPhotos.roundMesh,
+        alt: "Overhead view of a round wire mesh sample with a herringbone pattern",
+        title: "Circular mesh sample",
+        caption: "Full view of the circular profile and directional surface pattern.",
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: productPhotos.roundMeshEdge,
+        alt: "Side view of the finished perimeter and surface texture of the circular mesh sample",
+        title: "Surface and edge detail",
+        caption: "A closer view of the surface texture and finished perimeter.",
+        width: 1600,
+        height: 1200,
+      },
+    ],
+  },
   hero: {
     eyebrow: "Flexible. High-performance. Application-driven.",
     title: "Knitted Mesh",
@@ -1107,10 +1201,10 @@ export const knittedMeshSolutions: SolutionPageContent = {
     title: "Knitted for the",
     titleAccent: "hydrogen value chain",
     body: "BVK Hydrotech knits single, double and multi-end mesh on single-needle and double-needle machines built for green hydrogen work. The knitted loop structure gives you something a woven sheet cannot: porosity that stays open under compression, and a material that will deform into the shape of the component instead of fighting it. That is why it ends up in gas diffusion layers, separators and nickel elastic elements.",
-    action: { label: "See the Knit Types", href: "#components" },
+    action: { label: "View Product Photos", href: "#product-photos" },
     image: {
-      src: "/bvk-assets/knitted-mesh/03_Knitted_Mesh_Manufacturing_Line.webp",
-      alt: "Illustration: mesh roll running through a manufacturing line",
+      src: productPhotos.knittedDetail,
+      alt: "Macro view of interlocking knitted metal wire loops",
     },
     badge: { title: "Single-piece", text: "large-diameter capability" },
   },
@@ -1139,7 +1233,7 @@ export const knittedMeshSolutions: SolutionPageContent = {
         text: "Supports optimal mass transport in electrochemical stacks.",
       },
       {
-        title: "Voltra + — Medium Density",
+        title: "Voltra Plus — Medium Density",
         text: "Double wire. Separator duty, balancing porosity, strength and conductivity.",
       },
       {

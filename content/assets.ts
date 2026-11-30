@@ -11,6 +11,21 @@ const MEDIA = "/media";
 
 const u = (file: string) => `${MEDIA}/${file}`;
 
+const reviewPhoto = (file: string) => `/bvk-assets/product-review/${file}`;
+
+export const productPhotos = {
+  knittedDetail: reviewPhoto("knitted-wire-detail.png"),
+  circularSamples: reviewPhoto("circular-mesh-samples-white.png"),
+  voltraLite: reviewPhoto("voltra-lite-white.png"),
+  voltraPlus: reviewPhoto("voltra-plus.jpg"),
+  roundMeshEdge: reviewPhoto("round-mesh-edge-detail.jpg"),
+  roundMesh: reviewPhoto("round-mesh-sample.jpg"),
+  tabbedDisc: reviewPhoto("tabbed-mesh-disc.jpg"),
+  primeWeave: reviewPhoto("prime-plain-weave.png"),
+  duraWeave: reviewPhoto("dura-twilled-weave.png"),
+  neoWeave: reviewPhoto("neo-multi-weave.jpg"),
+};
+
 export const docs = {
   greenEnergy: u("Green-Energy-Brochure_Digital.pdf"),
   filterElements: u("Filter-Elements_Digital.pdf"),

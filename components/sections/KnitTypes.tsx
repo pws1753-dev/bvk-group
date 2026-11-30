@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ScrollCarousel from "@/components/ui/ScrollCarousel";
 import SectionHeading from "./SectionHeading";
+import { productPhotos } from "@/content/assets";
 
 /**
  * The three mesh product families, the same three the Solutions menu lists:
@@ -27,7 +28,7 @@ const FAMILIES = [
   {
     title: "Knitted Mesh Solutions",
     href: "/knitted-mesh-solutions",
-    image: "/bvk-assets/precision-mesh/11_knitted_mesh_solutions_card_1200x800.webp",
+    image: productPhotos.knittedDetail,
     description: "Single, double and multi-end knits for stacks, GDLs and elastic elements.",
     specs: [["Scope", "Conformable knitted components made to drawing"]],
   },
@@ -63,7 +64,7 @@ export default function KnitTypes() {
                 <div className="relative aspect-16/10 w-full overflow-hidden bg-white">
                   <Image
                     src={family.image}
-                    alt={family.title}
+                    alt=""
                     fill
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 80vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"

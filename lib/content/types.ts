@@ -31,6 +31,15 @@ export interface Media {
   labels?: ImageLabel[];
 }
 
+export interface ProductPhoto extends Media {
+  title: string;
+  caption: string;
+  width: number;
+  height: number;
+  compact?: boolean;
+  whiteBackdrop?: boolean;
+}
+
 export interface IconCard {
   icon: IconName;
   title: string;
@@ -86,6 +95,11 @@ export interface Faq {
 }
 
 export interface SolutionPageContent {
+  productGallery?: {
+    title: string;
+    intro: string;
+    photos: ProductPhoto[];
+  };
   slug: string;
   /** Last crumb in the breadcrumb trail and the BreadcrumbList schema. */
   breadcrumb: string;

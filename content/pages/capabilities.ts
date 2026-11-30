@@ -273,7 +273,7 @@ export const processTreatments: SolutionPageContent = {
     title: "Process &",
     titleAccent: "Treatments",
     subtitle:
-      "Four approved treatment families prepare, condition and finish mesh for the customer’s application.",
+      "Cleaning, annealing, edge treatments and coatings prepare mesh for its finished application.",
     features: [
       { icon: "spark", title: "Ultrasonic Cleaning" },
       { icon: "flame", title: "Micro-structure Annealing" },
@@ -323,7 +323,7 @@ export const processTreatments: SolutionPageContent = {
   },
   components: {
     eyebrow: "Capability",
-    title: "Four approved",
+    title: "Four mesh",
     titleAccent: "treatment families",
     intro:
       "The applicable treatment route is confirmed against the material, geometry and operating duty.",
@@ -347,6 +347,34 @@ export const processTreatments: SolutionPageContent = {
       {
         title: "Specialised Coatings",
         text: "Applies an application-specific surface route after the substrate has been manufactured.",
+      },
+    ],
+  },
+  process: {
+    eyebrow: "Engineering services",
+    title: "From woven mesh",
+    titleAccent: "to finished parts",
+    intro: "Services are selected around the material, part drawing and inspection requirements.",
+    steps: [
+      {
+        icon: "spool",
+        title: "Weaving & forming",
+        text: "Cable mesh weaving, calendering and mesh flattening.",
+      },
+      {
+        icon: "scissors",
+        title: "Cutting & identification",
+        text: "Laser cutting and marking, fine and plasma slitting, and cutting and punching.",
+      },
+      {
+        icon: "combine",
+        title: "Joining & assembly",
+        text: "Fabric seaming, micro-plasma brazing and resistance welding.",
+      },
+      {
+        icon: "clipboard",
+        title: "Treatment & inspection",
+        text: "Annealing, coating, mesh cleaning, refurbishing and optical inspection.",
       },
     ],
   },
