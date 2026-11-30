@@ -337,15 +337,14 @@ export const processTreatments: SolutionPageContent = {
     eyebrow: "Coating science",
     title: "Advanced material",
     titleAccent: "science applied",
-    body: "Coating is where mesh for electrochemical duty is won or lost. BVK's coating capability goes beyond applying a layer evenly.",
+    body: "NEOWeave electrodes are coated after weaving. For other products, the engineering team confirms the applicable coating sequence against the material, geometry and operating conditions.",
     points: [
       "Alternative coating possibilities evaluated per application",
-      "Pre-coating and post-coating process routes",
       "Ability to modulate coating thickness across the surface",
       "Ability to modulate coating pattern, not only thickness",
       "Advanced material science applied to coating granule application",
       "Ability to define a specification pattern for the customer's process",
-      "Surface-area enhancement that improves hydrogen production and stack efficiency",
+      "Surface characteristics and performance reviewed against the application requirements",
     ],
     image: {
       src: img.surfaceCoating,
@@ -448,7 +447,7 @@ export const processTreatments: SolutionPageContent = {
   ],
   cta: standardCta({
     title: "Need the mesh\nfinished, not raw?",
-    body: "Tell us the final form: the profile, the coating, the outline and the surface condition. Treatment is specified alongside the weave, not after it.",
+    body: "Share the required profile, coating, outline and surface condition so we can confirm the treatment route.",
     brochure: docs.greenEnergy,
   }),
 };

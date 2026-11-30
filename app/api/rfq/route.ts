@@ -47,7 +47,9 @@ export async function POST(request: Request) {
   const required = enquiryType === "short"
     ? REQUIRED_SHORT
     : enquiryType === "general" ? REQUIRED_GENERAL : REQUIRED_TECHNICAL;
-  const missing = required.filter((field) => !str(form, field));
+  const missing = required.filter((field) =>
+    field === "consent" ? !["on", "true"].includes(str(form, field)) : !str(form, field),
+  );
   if (missing.length > 0) {
     return NextResponse.json(
       { ok: false, error: "Please complete every required field.", missing },
