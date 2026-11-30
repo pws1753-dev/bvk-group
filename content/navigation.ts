@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { renewableEnergyShare, renewableEnergyStatement } from "./site-facts";
 import {
   Building2,
   CalendarDays,
@@ -75,7 +76,7 @@ export const navigation: NavItem[] = [
             label: "Electrolyser Solutions",
             href: "/electrolyser-solutions",
             tagline: "Mesh for green hydrogen",
-            spec: "Metal mesh · electrode substrates · alkaline + AEM",
+            spec: "Metal mesh · electrode substrates · alkaline + PEM",
             description: "Mesh materials and precision components for hydrogen production.",
             icon: Droplets,
           },
@@ -101,7 +102,7 @@ export const navigation: NavItem[] = [
         title: "Mesh products",
         links: [
           {
-            label: "Woven Mesh Solutions",
+            label: "Woven Mesh",
             href: "/woven-mesh-solutions",
             tagline: "Controlled-aperture mesh",
             spec: "Controlled aperture · 304 to 904L · Hastelloy C-22",
@@ -109,7 +110,7 @@ export const navigation: NavItem[] = [
             icon: Layers,
           },
           {
-            label: "Knitted Mesh Solutions",
+            label: "Knitted Mesh",
             href: "/knitted-mesh-solutions",
             tagline: "Stacks, GDLs, elastic elements",
             spec: "Construction and geometry reviewed to drawing",
@@ -117,7 +118,7 @@ export const navigation: NavItem[] = [
             icon: Network,
           },
           {
-            label: "Catalyst-Coated Electrodes",
+            label: "Catalytic Mesh",
             href: "/catalyst-coated-electrodes",
             tagline: "Coated woven electrodes",
             spec: "Woven substrates · catalytic coatings · application-specific design",
@@ -207,9 +208,9 @@ export const navigation: NavItem[] = [
           {
             label: "Sustainability",
             href: "/sustainability",
-            tagline: "31% renewable energy",
-            spec: "31% renewable-energy consumption in FY 2025–26",
-            description: "31% of energy consumption came from renewable sources in FY 2025–26.",
+            tagline: `${renewableEnergyShare} renewable energy`,
+            spec: `${renewableEnergyShare} renewable-energy consumption`,
+            description: renewableEnergyStatement,
             icon: Leaf,
           },
           {

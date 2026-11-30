@@ -6,34 +6,25 @@ import SectionHeading from "./SectionHeading";
 import { productPhotos } from "@/content/assets";
 
 /**
- * The three mesh product families, the same three the Solutions menu lists:
- * precision, woven and knitted. Each card carries the one-line specification an
- * engineer screens on.
+ * The same three mesh product families listed in the Solutions menu.
  */
 const FAMILIES = [
   {
-    title: "Precision Mesh Solutions",
-    href: "/precision-mesh-solutions",
-    image: "/bvk-assets/precision-mesh/01_precision_mesh_hero_transparent_1920x1080.webp",
-    description: "Woven and knitted mesh engineered around your application.",
-    specs: [["Scope", "Woven and knitted components made to application requirements"]],
-  },
-  {
-    title: "Woven Mesh Solutions",
+    title: "Woven Mesh",
     href: "/woven-mesh-solutions",
     image: "/bvk-assets/woven-mesh/woven-roll.webp",
     description: "A stable, repeatable opening for rated filtration and electrode support.",
     specs: [["Scope", "Controlled-aperture mesh made to drawing"]],
   },
   {
-    title: "Knitted Mesh Solutions",
+    title: "Knitted Mesh",
     href: "/knitted-mesh-solutions",
     image: productPhotos.knittedDetail,
     description: "Single, double and multi-end knits for stacks, GDLs and elastic elements.",
     specs: [["Scope", "Conformable knitted components made to drawing"]],
   },
   {
-    title: "Catalyst-Coated Electrodes",
+    title: "Catalytic Mesh",
     href: "/catalyst-coated-electrodes",
     image: "/bvk-assets/bvk-surface-coating-line-plant.webp",
     description:

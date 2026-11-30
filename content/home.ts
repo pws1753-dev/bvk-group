@@ -20,9 +20,9 @@ export interface DuoCard {
 
 export const solutionsDuo: DuoCard[] = [
   {
-    eyebrow: "Alkaline & AEM",
+    eyebrow: "Alkaline & PEM",
     title: "Electrolyser Solutions",
-    text: "Precision woven and knitted mesh for alkaline and AEM electrolyser stacks.",
+    text: "Precision woven and knitted mesh for alkaline and PEM electrolyser stacks.",
     points: [
       { text: "Electrode substrates and catalyst support", icon: "layers" },
       { text: "MEAs and gas diffusion layers (GDLs)", icon: "wind" },
@@ -124,7 +124,7 @@ export const processSteps: ProcessStep[] = [
   },
   {
     title: "Delivery",
-    text: "Reusable, recyclable packaging with full traceability, exported to 25+ countries.",
+    text: "Finished mesh components are packed for delivery to customers in 25+ countries.",
     image: "/media/bvk-process-06-delivery.webp",
     imageAlt: "Packaged mesh rolls and filter elements for export",
   },

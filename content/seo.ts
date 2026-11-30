@@ -1,4 +1,5 @@
 import type { PageSeo } from "@/lib/content/types";
+import { renewableEnergyShare } from "./site-facts";
 
 /**
  * Per-page search metadata.
@@ -120,13 +121,13 @@ export const pageSeo: Record<string, PageSeo> = {
   },
 
   "electrolyser-solutions": {
-    title: "Electrolyser Mesh for Hydrogen Production | Alkaline & AEM",
+    title: "Alkaline & PEM Electrolyser Mesh | BVK Hydrotech",
     description:
-      "Electrolyser mesh for alkaline and AEM stacks: electrode substrates, catalyst support, MEAs, GDLs, current collection and metal elastic elements.",
+      "Woven and knitted mesh for alkaline and PEM electrolysers, including electrodes, catalyst substrates and elastic layers.",
     keywords: [
       "electrolyser mesh",
       "alkaline electrolyser components",
-      "AEM electrolyser mesh",
+      "PEM electrolyser mesh",
       "electrolyser electrode components",
       "MEA components",
       "catalyst support mesh",
@@ -137,7 +138,7 @@ export const pageSeo: Record<string, PageSeo> = {
       type: "Product",
       name: "Electrolyser Mesh Components",
       description:
-        "Woven and knitted metal mesh for alkaline and AEM electrolyser stacks: electrode substrates, catalyst support, MEAs, GDLs, current collection and elastic elements.",
+        "Woven and knitted metal mesh for alkaline and PEM electrolyser stacks, including electrode substrates and elastic layers.",
       material: ["Nickel 201", "Nickel 202", "Titanium", "Stainless steel", "Specialty alloys"],
     },
   },
@@ -202,7 +203,7 @@ export const pageSeo: Record<string, PageSeo> = {
   "energy-clean-tech": {
     title: "Green Hydrogen Mesh Components | Energy & Clean Tech",
     description:
-      "Hydrogen mesh components for electrolysis, fuel cells, purification and balance of plant — from a manufacturer with 31% renewable-energy consumption in FY 2025–26.",
+      "Metal mesh components for electrolysis, fuel cells, hydrogen purification and balance-of-plant equipment.",
     keywords: [
       "green hydrogen mesh components",
       "hydrogen electrolysis components",
@@ -306,9 +307,9 @@ export const pageSeo: Record<string, PageSeo> = {
   },
 
   sustainability: {
-    title: "Sustainable Mesh Manufacturing | 31% Renewable Energy",
+    title: "Sustainability | BVK Hydrotech",
     description:
-      "Sustainable mesh manufacturing with 31% renewable-energy consumption in FY 2025–26 and measured operational improvement.",
+      `Learn about BVK Hydrotech’s ${renewableEnergyShare} renewable-energy share and its approach to energy management.`,
     keywords: [
       "sustainable mesh manufacturing",
       "ESG mesh supplier",

@@ -1,6 +1,7 @@
 import type { SolutionPageContent } from "@/lib/content/types";
 import { docs, img, productPhotos } from "../assets";
 import { sustainabilityBand, standardCta } from "../shared";
+import { renewableEnergyStatement } from "../site-facts";
 
 /**
  * Product pages. Every specification here is traceable to BVK's own
@@ -77,7 +78,7 @@ export const electrolyserSolutions: SolutionPageContent = {
     eyebrow: "Overview",
     title: "Engineered for a",
     titleAccent: "Hydrogen-Powered Future",
-    body: "BVK Hydrotech supports alkaline and AEM electrolyser builders with precision woven and knitted mesh. Our mesh helps control porosity, improve conductivity, support catalyst layers and keep stack-fit components consistent from prototype to series supply.",
+    body: "BVK Hydrotech develops woven and knitted electrodes and mesh components for alkaline and proton exchange membrane (PEM) electrolysers. Woven cathodes and anodes, knitted elastic layers, and mesh parts are selected around the cell design.",
     action: { label: "Explore Our Solutions", href: "#components" },
     image: {
       src: img.hydrogenInspection,
@@ -105,7 +106,7 @@ export const electrolyserSolutions: SolutionPageContent = {
     callouts: [
       {
         title: "MEA & GDL Components",
-        text: "MEAs and gas diffusion layers for alkaline and AEM stacks.",
+        text: "Mesh components for membrane electrode assemblies and gas diffusion layers, reviewed against the stack design.",
       },
       {
         title: "Electrode Substrates & Catalyst Support",
@@ -201,7 +202,7 @@ export const electrolyserSolutions: SolutionPageContent = {
       {
         parameter: "Materials",
         value: "Nickel 201 / 202, titanium, stainless steel, Hastelloy, specialty alloys",
-        note: "Selected per alkaline or AEM cell chemistry",
+        note: "Selected for alkaline or PEM cell designs",
       },
       {
         parameter: "Corrugation",
@@ -289,7 +290,7 @@ export const electrolyserSolutions: SolutionPageContent = {
       {
         icon: "recycle",
         title: "Sustainability Focus",
-        text: "31% renewable-energy consumption in FY 2025–26.",
+        text: renewableEnergyStatement,
       },
     ],
   },

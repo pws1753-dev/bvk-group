@@ -1,6 +1,7 @@
 import type { SolutionPageContent } from "@/lib/content/types";
 import { docs, img } from "../assets";
 import { sustainabilityBand, standardCta } from "../shared";
+import { renewableEnergyShare, renewableEnergyStatement } from "../site-facts";
 
 export const industrialFiltration: SolutionPageContent = {
   slug: "industrial-filtration",
@@ -256,7 +257,7 @@ export const energyCleanTech: SolutionPageContent = {
     title: "Energy &",
     titleAccent: "Clean Tech",
     subtitle:
-      "Metal mesh components for electrolysis, fuel cells, hydrogen purification and balance-of-plant systems — from a manufacturer with 31% renewable-energy consumption in FY 2025–26.",
+      "Metal mesh components for electrolysis, fuel cells, hydrogen purification and balance-of-plant systems.",
     features: [
       { icon: "bolt", title: "Electrolysis" },
       { icon: "zap", title: "Fuel Cells" },
@@ -289,7 +290,7 @@ export const energyCleanTech: SolutionPageContent = {
     {
       icon: "recycle",
       title: "Low-Carbon Supply",
-      text: "31% renewable-energy consumption in FY 2025–26.",
+      text: renewableEnergyStatement,
     },
   ],
   overview: {
@@ -389,7 +390,7 @@ export const energyCleanTech: SolutionPageContent = {
     titleAccent: "in action",
     body: "A clean-energy supply chain is only as clean as the suppliers in it. These are BVK's own figures.",
     points: [
-      "31% renewable-energy consumption in FY 2025–26",
+      `${renewableEnergyShare} renewable-energy consumption`,
       "Digital energy management system driving conservation",
       "Environmental and energy controls reviewed during qualification",
     ],

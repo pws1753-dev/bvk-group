@@ -142,19 +142,19 @@ export const resources: SolutionPageContent = {
   },
   tiles: [
     {
-      image: { src: img.electrolyserSplash, alt: "Illustration: Electrolyser stack" },
-      title: "Electrolyser Solutions",
-      href: "/electrolyser-solutions",
+      image: { src: img.electrolyserSplash, alt: "" },
+      title: "Downloads",
+      href: "#downloads",
     },
     {
-      image: { src: img.knittedMacro, alt: "Illustration: Knitted mesh detail" },
-      title: "Knitted Mesh Solutions",
-      href: "/knitted-mesh-solutions",
+      image: { src: img.flowLab, alt: "" },
+      title: "Insights",
+      href: "/insights",
     },
     {
-      image: { src: img.flowLab, alt: "Engineers reviewing a flow simulation of a mesh component at BVK" },
-      title: "R&D, CFD & Prototyping",
-      href: "/rd-cfd-prototyping",
+      image: { src: img.knittedMacro, alt: "" },
+      title: "FAQs",
+      href: "/faqs",
     },
   ],
   cta: standardCta({
@@ -364,7 +364,7 @@ export const faqs: SolutionPageContent = {
     },
     {
       question: "Which electrolyser technologies does BVK currently support?",
-      answer: "BVK currently focuses on alkaline and anion-exchange-membrane (AEM) electrolyser applications. Share the stack design and operating duty so the engineering team can confirm fit for a specific project.",
+      answer: "BVK provides woven and knitted mesh components for alkaline and proton exchange membrane (PEM) electrolysers. For other technologies, share the stack design and operating conditions so the engineering team can confirm compatibility.",
     },
     {
       question: "What are the key features of NEOWeave electrode designs?",

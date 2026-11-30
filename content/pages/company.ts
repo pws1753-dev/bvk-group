@@ -1,5 +1,6 @@
 import type { SolutionPageContent } from "@/lib/content/types";
 import { docs, img } from "../assets";
+import { renewableEnergyShare, renewableEnergyStatement } from "../site-facts";
 import { sustainabilityBand, standardCta } from "../shared";
 
 export const about: SolutionPageContent = {
@@ -60,7 +61,7 @@ export const about: SolutionPageContent = {
     { icon: "calendar", title: "Founded 1963", text: "Four generations of family ownership." },
     { icon: "factory", title: "Integrated Plant", text: "Weaving to finishing in one facility." },
     { icon: "globe", title: "German Equipment", text: "Equipment origin: Germany." },
-    { icon: "turbine", title: "31% Renewable", text: "Renewable-energy consumption in FY 2025–26." },
+    { icon: "turbine", title: `${renewableEnergyShare} Renewable`, text: "Share of energy consumption from renewable sources." },
   ],
   overview: {
     eyebrow: "The group",
@@ -240,7 +241,7 @@ export const about: SolutionPageContent = {
         parameter: "Qualification documents",
         value: "Current entity, validity and scope supplied on request",
       },
-      { parameter: "Renewable energy", value: "31% of consumption in FY 2025–26" },
+      { parameter: "Renewable energy", value: `${renewableEnergyShare} of energy consumption` },
     ],
   },
   sustainability: sustainabilityBand,
@@ -338,10 +339,9 @@ export const sustainability: SolutionPageContent = {
     eyebrow: "Sustainably grow",
     title: "Sustainability",
     titleAccent: "at BVK",
-    subtitle:
-      "In FY 2025–26, 31% of BVK's energy consumption came from renewable sources. The figure is reviewed at the end of each financial year.",
+    subtitle: renewableEnergyStatement,
     features: [
-      { icon: "turbine", title: "31% Renewable" },
+      { icon: "turbine", title: `${renewableEnergyShare} Renewable` },
       { icon: "leaf", title: "Measured Energy Use" },
       { icon: "bolt", title: "Annual Review" },
       { icon: "shield", title: "Controlled Operations" },
@@ -356,8 +356,8 @@ export const sustainability: SolutionPageContent = {
   benefits: [
     {
       icon: "leaf",
-      title: "31% Renewable Energy",
-      text: "Of energy consumption in FY 2025–26.",
+      title: `${renewableEnergyShare} Renewable Energy`,
+      text: "Share of energy consumption from renewable sources.",
     },
     {
       icon: "leaf",
@@ -379,7 +379,7 @@ export const sustainability: SolutionPageContent = {
     eyebrow: "Overview",
     title: "Responsibility",
     titleAccent: "in action",
-    body: "BVK works to reduce the environmental impact of manufacturing through measured renewable-energy use and operational improvement. The renewable share was 31% in FY 2025–26 and is reviewed at the end of each financial year.",
+    body: "BVK tracks energy use and works to reduce the environmental impact of manufacturing. Sustainability reporting may reference the Global Reporting Initiative (GRI), the UN Sustainable Development Goals (SDGs) and the GHG Protocol. Information on applicable ISO management systems is available through qualification.",
     action: { label: "See Our Commitments", href: "#components" },
     image: {
       src: img.womenTechnician,
@@ -400,7 +400,7 @@ export const sustainability: SolutionPageContent = {
       {
         icon: "sun",
         title: "Renewable Energy",
-        text: "31% of energy consumption came from renewable sources in FY 2025–26.",
+        text: renewableEnergyStatement,
       },
       {
         icon: "lineChart",
@@ -425,7 +425,7 @@ export const sustainability: SolutionPageContent = {
     titleAccent: "becomes yours",
     body: "If you are building electrolysers or fuel cells, your product's environmental case depends partly on where its components came from. These are the things a customer's sustainability team usually asks us for.",
     points: [
-      "Renewable share of manufacturing energy — 31% in FY 2025–26",
+      `Renewable share of energy consumption — ${renewableEnergyShare}`,
       "Current energy-management documentation",
       "Current environmental-management documentation",
       "Current occupational health and safety documentation",
@@ -443,8 +443,8 @@ export const sustainability: SolutionPageContent = {
     rows: [
       {
         parameter: "Renewable energy share",
-        value: "31% of energy consumption",
-        note: "FY 2025–26 confirmed figure",
+        value: `${renewableEnergyShare} of energy consumption`,
+        note: "Renewable energy share",
       },
       {
         parameter: "Renewable self-reliance",
@@ -476,9 +476,9 @@ export const sustainability: SolutionPageContent = {
   sustainability: {
     eyebrow: "The goal",
     title: "Measured renewable-energy progress",
-    body: "Renewable sources accounted for 31% of BVK's energy consumption in FY 2025–26. The figure is reviewed at the end of each financial year.",
+    body: renewableEnergyStatement,
     stats: [
-      { icon: "turbine", value: "31%", text: "Renewable-energy consumption in FY 2025–26" },
+      { icon: "turbine", value: renewableEnergyShare, text: "Renewable-energy consumption" },
     ],
     image: { src: img.forestValley, alt: "" },
   },

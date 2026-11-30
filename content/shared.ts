@@ -1,5 +1,6 @@
 import type { SolutionPageContent } from "@/lib/content/types";
 import { img } from "./assets";
+import { renewableEnergyShare, renewableEnergyStatement } from "./site-facts";
 
 /**
  * Bands that are genuinely the same claim on every page. Keeping them in one
@@ -9,9 +10,9 @@ import { img } from "./assets";
 export const sustainabilityBand: NonNullable<SolutionPageContent["sustainability"]> = {
   eyebrow: "Sustainability",
   title: "Powering a cleaner planet",
-  body: "Woven and knitted mesh support electrolysers and fuel cells across the hydrogen value chain. In FY 2025–26, 31% of BVK's energy consumption came from renewable sources.",
+  body: renewableEnergyStatement,
   stats: [
-    { icon: "turbine", value: "31%", text: "Renewable-energy consumption in FY 2025–26" },
+    { icon: "turbine", value: renewableEnergyShare, text: "Renewable-energy consumption" },
   ],
   image: { src: img.forestValley, alt: "" },
 };

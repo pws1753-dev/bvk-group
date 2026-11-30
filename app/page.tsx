@@ -18,6 +18,7 @@ import CtaSection from "@/components/sections/CtaSection";
 import { OG_DEFAULT } from "@/lib/seo/defaults";
 import { JsonLd, faqSchema } from "@/lib/seo/jsonLd";
 import { faqs as faqPageContent } from "@/content/pages/knowledge";
+import { renewableEnergyShare, renewableEnergyStatement } from "@/content/site-facts";
 
 const HYDROTECH_ABOUT = {
   title: "Precision mesh engineered for hydrogen and industrial applications",
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const [data, bannerData] = await Promise.all([getHomeData(), getHomeBanners()]);
   const approvedText = (value: string) =>
-    value.replace(/hydrogen economy/gi, "Hydrogen Industry").replace(/\bPEM\b/gi, "AEM");
+    value.replace(/hydrogen economy/gi, "Hydrogen Industry");
   const approvedSlides = data.slides.map((slide) => ({
     ...slide,
     title: approvedText(slide.title),
@@ -91,8 +92,8 @@ export default async function HomePage() {
       <HomeApplications />
       <SustainabilitySection
         title="Measured progress in renewable energy"
-        description="In FY 2025–26, 31% of BVK's energy consumption came from renewable sources. This figure is reviewed at the end of each financial year."
-        stats={[{ number: "31%", label: "Renewable-energy consumption in FY 2025–26" }]}
+        description={renewableEnergyStatement}
+        stats={[{ number: renewableEnergyShare, label: "Renewable-energy consumption" }]}
         image={data.sustainability.image}
       />
       <ResourcesSection downloads={data.downloads} />
