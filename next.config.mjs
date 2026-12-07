@@ -12,7 +12,7 @@ const nextConfig = {
   async headers() {
     return [{
       source: "/:path*",
-      has: [{ type: "host", value: "tan-buffalo-769153\\.hostingersite\\.com" }],
+      has: [{ type: "host", value: "(?:tan-buffalo-769153\\.hostingersite\\.com|dev\\.bvkhydrotech\\.com|lightsteelblue-horse-719566\\.hostingersite\\.com)" }],
       headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
     }];
   },
