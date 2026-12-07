@@ -369,14 +369,14 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               </ul>
             </div>
 
-            <div className="relative min-h-[25rem] overflow-hidden rounded-lg bg-surface-raised shadow-2xl shadow-black/10">
+            <div className={`relative overflow-hidden rounded-lg bg-surface-raised shadow-2xl shadow-black/10 ${styles.featureMedia}`}>
               <Image
                 src={content.features.image.src}
                 alt={content.features.image.alt}
                 fill
                 loading="eager"
                 quality={90}
-                sizes="(min-width: 1024px) 80vw, 100vw"
+                sizes="(min-width: 768px) 45vw, 100vw"
                 className="object-cover"
               />
               {content.features.badge && (

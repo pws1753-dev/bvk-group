@@ -247,12 +247,23 @@
 
 .checklistMedia {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   border: 1px solid var(--color-ink-line);
 }
 
 .checklistImage {
   display: contents;
+}
+
+@media (width > 1100px) {
+  .checklistBand:not(.supplyChain) .checklistMedia {
+    /* Let the copy set the grid row height, with a cap for long checklists. */
+    contain: size;
+    aspect-ratio: auto;
+    height: 100%;
+    max-height: 32rem;
+  }
 }
 
 .mediaCaption {
@@ -702,8 +713,8 @@
     gap: 3rem;
     padding-block: 4.5rem;
   }
-  .checklistMedia {
-    aspect-ratio: 16 / 10;
+  .checklistBand:not(.supplyChain) .checklistMedia {
+    max-height: 28rem;
   }
   .photoRow,
   .reasonGrid {

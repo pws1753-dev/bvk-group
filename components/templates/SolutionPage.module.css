@@ -13,7 +13,18 @@
 .page :global(.shadow-2xl), .page :global(.shadow-xl), .page :global(.shadow-lg) { box-shadow: none; }
 .page :global(.font-black) { font-weight: var(--weight-heading); }
 .page :global(.min-h-\[24rem\]) { min-height: 360px; }
-.page :global(.min-h-\[25rem\]) { min-height: 400px; }
+.featureMedia {
+  aspect-ratio: 16 / 10;
+  max-height: 28rem;
+}
+@media (min-width: 768px) {
+  .featureMedia {
+    contain: size;
+    aspect-ratio: auto;
+    height: 100%;
+    max-height: 32rem;
+  }
+}
 .page :global(.lg\:grid-cols-\[0\.9fr_1\.1fr\]) { grid-template-columns: 1fr 1fr; gap: 64px; }
 .page :global(.text-base) { font-size: 15px; }
 .page :global(.text-grey) { color: var(--color-grey); }
