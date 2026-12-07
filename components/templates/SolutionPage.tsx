@@ -5,6 +5,8 @@ import { ArrowRight, CheckCircle2, Download } from "lucide-react";
 import { getIcon } from "@/lib/content/icons";
 import type { LinkAction, SolutionPageContent } from "@/lib/content/types";
 import CtaBand from "@/components/sections/CtaBand";
+import ProcessSteps from "@/components/sections/ProcessSteps";
+import SustainabilitySection from "@/components/sections/SustainabilitySection";
 import LabelledImage from "@/components/ui/LabelledImage";
 import GatedDownload from "@/components/downloads/GatedDownload";
 import styles from "./SolutionPage.module.css";
@@ -298,55 +300,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
         </section>
       )}
 
-      {content.process && (
-        <section className="section bg-white">
-          <div className="shell">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase text-brand-deep">
-                {content.process.eyebrow}
-              </p>
-              <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.8rem)] leading-none">
-                <Headline title={content.process.title} accent={content.process.titleAccent} />
-              </h2>
-              <p className="mt-5 text-grey">{content.process.intro}</p>
-            </div>
-
-            <div
-              className={`mt-12 grid gap-5 ${
-                content.process.steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-5"
-              }`}
-            >
-              {content.process.steps.map((step, index) => {
-                const Icon = getIcon(step.icon);
-                return (
-                  <div key={step.title} className={styles.step}>
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-hairline bg-white text-brand-deep shadow-lg shadow-black/5">
-                      {step.symbol ? (
-                        <span className="text-3xl font-bold">
-                          {step.symbol.replace(/\d/g, "")}
-                          <sub>{step.symbol.replace(/\D/g, "")}</sub>
-                        </span>
-                      ) : (
-                        <Icon className="h-8 w-8" />
-                      )}
-                    </div>
-                    {index < content.process!.steps.length - 1 && (
-                      <ArrowRight
-                        aria-hidden
-                        className="absolute right-[-1.25rem] top-[30px] hidden h-5 w-5 text-brand md:block"
-                      />
-                    )}
-                    <h3 className={styles.stepTitle}>
-                      {index + 1}. {step.title}
-                    </h3>
-                    <p className={styles.stepText}>{step.text}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
+      {content.process && <ProcessSteps process={content.process} />}
 
       {content.features && (
         <section className="section bg-surface-raised">
@@ -425,48 +379,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
         </section>
       )}
 
-      {content.sustainability && (
-        <section className="relative overflow-hidden bg-[#0a2d15] py-20 text-white">
-          <Image
-            src={content.sustainability.image.src}
-            alt={content.sustainability.image.alt}
-            fill
-            sizes="100vw"
-            className="object-cover opacity-70"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-r from-[#061a0c]/90 via-[#061a0c]/55 to-transparent"
-          />
-          <div className="shell relative grid gap-10 lg:grid-cols-[0.9fr_0.8fr]">
-            <div>
-              <p className="text-xs font-semibold uppercase text-brand-wash">
-                {content.sustainability.eyebrow}
-              </p>
-              <h2 className="mt-4 font-display text-[clamp(2.5rem,5vw,5rem)] leading-none">
-                {content.sustainability.title}
-              </h2>
-              <p className="mt-6 max-w-xl leading-relaxed text-white/85">
-                {content.sustainability.body}
-              </p>
-            </div>
-            <div className="grid content-center gap-4">
-              {content.sustainability.stats.map((stat) => {
-                const Icon = getIcon(stat.icon);
-                return (
-                  <div key={stat.value} className={styles.sustainabilityStat}>
-                    <Icon size={32} aria-hidden />
-                    <div>
-                      <strong>{stat.value}</strong>
-                      <p>{stat.text}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
+      {content.sustainability && <SustainabilitySection content={content.sustainability} />}
 
       {content.applications && (
         <section className="section bg-white">

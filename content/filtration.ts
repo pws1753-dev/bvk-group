@@ -133,7 +133,7 @@ export const filtration = {
       { icon: "leaf", title: "Cleaner Processes" },
       { icon: "recycle", title: "Resource Efficient Filtration" },
       { icon: "globe", title: "Supporting a Sustainable Future" },
-    ],
+    ] as const,
     image: `${IMG}/sustainability.webp`,
   },
 

@@ -1,3 +1,4 @@
+import { SustainabilityBenefits } from "@/components/sections/SustainabilitySection";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -253,35 +254,7 @@ export default function FiltrationPage() {
         </div>
       </section>}
 
-      {/* ============ SUSTAINABILITY ============ */}
-      <section className="on-ink relative isolate overflow-hidden bg-ink py-10 lg:py-12">
-        <Image src={c.sustainability.image} alt="" fill sizes="100vw" className="-z-20 object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/30" />
-        <div className="shell grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
-          <div>
-            <p className="eyebrow text-brand">{c.sustainability.eyebrow}</p>
-            <h2 className="mt-3 font-display text-white">{c.sustainability.title}</h2>
-            <div className="mt-3 grid gap-2 text-sm leading-relaxed text-on-dark-muted">
-              {c.sustainability.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </div>
-          <ul className="grid gap-3 lg:justify-self-end">
-            {c.sustainability.items.map((item) => {
-              const Icon = IconOf(item.icon);
-              return (
-                <li key={item.title} className="flex items-center gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand/70 bg-ink/60 text-brand">
-                    <Icon aria-hidden className="h-4 w-4" />
-                  </span>
-                  <span className="text-sm font-medium text-white">{item.title}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+      <SustainabilityBenefits content={c.sustainability} />
 
       {/* ============ INDUSTRIES ============ */}
       <section className="bg-surface py-12 lg:py-16">

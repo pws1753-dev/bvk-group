@@ -18,7 +18,7 @@ import CtaSection from "@/components/sections/CtaSection";
 import { OG_DEFAULT } from "@/lib/seo/defaults";
 import { JsonLd, faqSchema } from "@/lib/seo/jsonLd";
 import { faqs as faqPageContent } from "@/content/pages/knowledge";
-import { renewableEnergyShare, renewableEnergyStatement } from "@/content/site-facts";
+import { sustainabilityBand } from "@/content/shared";
 
 const HYDROTECH_ABOUT = {
   title: "Precision mesh engineered for hydrogen and industrial applications",
@@ -95,10 +95,14 @@ export default async function HomePage() {
       <HomeRnd />
       <HomeApplications />
       <SustainabilitySection
-        title="Measured progress in renewable energy"
-        description={renewableEnergyStatement}
-        stats={[{ number: renewableEnergyShare, label: "Renewable-energy consumption" }]}
-        image={data.sustainability.image}
+        content={{
+          ...sustainabilityBand,
+          title: "Measured progress in renewable energy",
+          image: data.sustainability.image?.sourceUrl
+            ? { src: data.sustainability.image.sourceUrl, alt: "" }
+            : sustainabilityBand.image,
+        }}
+        showLink
       />
       <ResourcesSection downloads={data.downloads} />
       <FaqAccordion faqs={APPROVED_HOME_FAQS} />

@@ -4,6 +4,8 @@ import { ArrowRight, ArrowUpRight, Check, Download } from "lucide-react";
 import { getIcon } from "@/lib/content/icons";
 import type { LinkAction, SolutionPageContent } from "@/lib/content/types";
 import CtaBand from "@/components/sections/CtaBand";
+import ProcessSteps from "@/components/sections/ProcessSteps";
+import SustainabilitySection from "@/components/sections/SustainabilitySection";
 import GroupCompanies from "@/components/sections/GroupCompanies";
 import LeadershipTeam from "@/components/sections/LeadershipTeam";
 import InnerHeroImage from "@/components/sections/InnerHeroImage";
@@ -19,7 +21,7 @@ const SHOW_PUBLIC_SPEC_TABLES = false;
  * Deliberately a different design language from SolutionPage: the product
  * pages run on the blue print-collateral system, while these run on the
  * site's own ink-and-green tokens from globals.css — square corners, hairline
- * rules, flat cards, numbered editorial blocks and a vertical process spine.
+ * rules, flat cards and numbered editorial blocks.
  * It reads as the same company, not the same page.
  *
  * It takes the identical content object, so copy is written once and only the
@@ -297,42 +299,7 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
         </section>
       )}
 
-      {/* PROCESS — vertical spine, not horizontal circles. */}
-      {content.process && (
-        <section id="manufacturing-services" className="section scroll-mt-28 bg-surface-raised">
-          <div className={`shell ${styles.timelineLayout}`}>
-            <div>
-              <p className="eyebrow text-brand-deep">{content.process.eyebrow}</p>
-              <h2 className="display-section mt-6 text-balance text-ink">
-                <Headline title={content.process.title} accent={content.process.titleAccent} />
-              </h2>
-              <p className={styles.leadBody} style={{ marginTop: "1.5rem" }}>
-                {content.process.intro}
-              </p>
-            </div>
-
-            <ol className={styles.timeline}>
-              {content.process.steps.map((step, index) => {
-                const Icon = getIcon(step.icon);
-                return (
-                  <li key={step.title}>
-                    <span className={styles.timelineMark}>
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className={styles.timelineStep}>
-                        Step {String(index + 1).padStart(2, "0")}
-                      </p>
-                      <h3 className={styles.timelineTitle}>{step.title}</h3>
-                      <p className={styles.timelineText}>{step.text}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </section>
-      )}
+      {content.process && <ProcessSteps process={content.process} id="manufacturing-services" />}
 
       {/* PHOTO ROW — square frames with captions under, no gradients. */}
       {content.applications && (
@@ -404,28 +371,7 @@ export default function CorporatePage({ content }: { content: SolutionPageConten
         </section>
       )}
 
-      {/* SUSTAINABILITY — ink band with green numerals, no photo wash. */}
-      {content.sustainability && (
-        <section className={styles.sustainBand}>
-          <div className={`shell ${styles.sustain}`}>
-            <div>
-              <p className="eyebrow text-brand">{content.sustainability.eyebrow}</p>
-              <h2 className="display-section mt-6 text-balance text-white">
-                {content.sustainability.title}
-              </h2>
-              <p className={styles.checklistBody}>{content.sustainability.body}</p>
-            </div>
-            <dl className={styles.sustainStats}>
-              {content.sustainability.stats.map((stat) => (
-                <div key={stat.value}>
-                  <dt>{stat.text}</dt>
-                  <dd>{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )}
+      {content.sustainability && <SustainabilitySection content={content.sustainability} />}
 
       {/* CROSS-LINKS — ruled rows, not image tiles. */}
       {content.tiles && (

@@ -122,10 +122,6 @@
 .page section:has(> img) :global(.shell) { grid-template-columns: 1fr 300px; justify-content: space-between; gap: 100px; }
 .page section:has(> img) :global(.text-xl) { font-size: 18px; font-weight: 600; }
 .page section:has(> img) :global(.uppercase) { color: #e2eadf; }
-.sustainabilityStat { display: flex; gap: 20px; align-items: flex-start; padding: 20px 24px; border: 1px solid #ffffff40; background: #dcf6b226; backdrop-filter: blur(8px); border-radius: 7px; }
-.sustainabilityStat svg { flex-shrink: 0; margin-top: 5px; }
-.sustainabilityStat strong { font-size: 39px; line-height: 1.1; }
-.sustainabilityStat p { font-size: 12px; line-height: 1.5; margin-top: 8px; }
 .applications { display: grid; grid-template-columns: 29% 1fr; gap: 35px; }
 .applications h2 { font-size: 32px; }
 .applicationGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -138,9 +134,6 @@
 /* Process steps: icon, title and copy share one centre line. Margins are set
    here rather than with utilities because the global unlayered `p, h3 { margin: 0 }`
    reset overrides Tailwind margin classes. */
-.step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.stepTitle { margin: 20px 0 0; font-size: 15px; line-height: 1.3; font-weight: var(--weight-heading); color: #000; }
-.stepText { margin: 8px 0 0; max-width: 12.5rem; font-size: 12px; line-height: 1.55; color: var(--color-grey); text-align: center; }
 .strengths { display: grid; grid-template-columns: 1fr 1fr; gap: 35px 25px; }
 .strength { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-content: start; }
 .strength > span { grid-row: span 2; }
@@ -186,8 +179,6 @@
   .page .benefits p:first-child { font-size: 11px; }
   .diagram { margin-top: 25px; display: flex; flex-direction: column; } .diagram > img { order: -1; margin: 0 0 25px; }
   .callouts { gap: 20px; grid-template-columns: 1fr; padding: 0 8px; } .callouts > div { max-width: none; } .callouts > div::after { display: none; } .callouts:last-child { padding: 0 8px; margin-top: 20px; }
-  .page :global(.md\:grid-cols-5) { grid-template-columns: 1fr 1fr; gap: 30px 20px; } .page :global(.md\:grid-cols-5) > div:last-child { grid-column: 1 / -1; }
-  .page :global(.md\:grid-cols-4) { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
   .specTable th, .specTable td { padding: 12px 14px; } .specTable { font-size: 12px; }
   .page section:has(> img) { padding-block: 35px; } .page section:has(> img) :global(.shell) { grid-template-columns: 1fr; gap: 25px; } .page section:has(> img) h2 { font-size: 32px; }
   .applicationGrid { gap: 12px; } .applicationGrid :global(.h-36) { height: 135px; }
@@ -199,8 +190,6 @@
   .benefits { grid-template-columns: 1fr; }
   .heroFeatures { flex-direction: column; align-items: flex-start; gap: 10px; }
   .applicationGrid { grid-template-columns: 1fr; }
-  .page :global(.md\:grid-cols-5) { grid-template-columns: 1fr; }
-  .page :global(.md\:grid-cols-4) { grid-template-columns: 1fr; }
 }
 
 /* =============================================================================
@@ -224,7 +213,7 @@
 .page a[class*="rounded-md"] { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s, background-color .25s, border-color .25s, color .25s; }
 .page a[class*="rounded-md"]:active { transform: scale(.98); }
 .benefits > div, .strength, .applicationGrid article, .callouts > div::before, .tiles > a > span { transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, border-color .35s, background-color .35s, color .35s; }
-.benefits > div > span, .strength > span, .applicationGrid article span:global(.rounded-full), .step > div:first-child { transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .3s, color .3s, border-color .3s, box-shadow .35s; }
+.benefits > div > span, .strength > span, .applicationGrid article span:global(.rounded-full) { transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .3s, color .3s, border-color .3s, box-shadow .35s; }
 .applicationGrid article :global(img), .page :global(.min-h-\[24rem\]) :global(img), .page :global(.min-h-\[25rem\]) :global(img) { transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
 .specTable tbody tr { transition: background-color .2s; }
 .heroFeatures svg { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
@@ -241,7 +230,6 @@
   .applicationGrid article:hover :global(img) { transform: scale(1.08); }
   .page :global(.min-h-\[24rem\]):hover :global(img), .page :global(.min-h-\[25rem\]):hover :global(img) { transform: scale(1.04); }
   .callouts > div:hover::before { transform: scale(1.6); box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-brand) 22%, transparent); }
-  .step:hover > div:first-child { transform: translateY(-6px); background: var(--color-brand-deep); color: #fff; border-color: var(--color-brand-deep); box-shadow: 0 18px 30px -14px color-mix(in srgb, var(--color-brand-deep) 55%, transparent); }
   .tiles > a:hover > span:last-child { transform: translateX(5px) scale(1.1); background: var(--color-brand-deep); color: #fff; }
   .specTable tbody tr:hover { background: color-mix(in srgb, var(--color-brand-wash) 55%, #fff); }
   .breadcrumb a:hover { color: var(--color-brand-deep); }

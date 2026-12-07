@@ -1,3 +1,4 @@
+import type { ProcessStep } from "@/lib/content/types";
 import { docs } from "./assets";
 
 /**
@@ -216,7 +217,7 @@ export const fuelCell = {
         title: "Packaging & Delivery",
         text: "Products are prepared for safe handling, traceability and shipment to the customer.",
       },
-    ],
+    ] satisfies ProcessStep[],
   },
 
   quality: {
@@ -387,7 +388,7 @@ export const fuelCell = {
       { icon: "leaf", title: "Clean Energy Applications", text: "Solutions for hydrogen and fuel-cell technologies." },
       { icon: "recycle", title: "Resource-Conscious Engineering", text: "Material and geometry selected according to application needs." },
       { icon: "handshake", title: "Long-Term Partnership", text: "Engineering support from development through supply." },
-    ],
+    ] as const,
     image: `${IMG}/sustainability.webp`,
   },
 

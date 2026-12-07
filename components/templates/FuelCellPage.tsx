@@ -1,3 +1,5 @@
+import ProcessSteps from "@/components/sections/ProcessSteps";
+import { SustainabilityBenefits } from "@/components/sections/SustainabilitySection";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -300,34 +302,7 @@ export default function FuelCellPage() {
         </div>
       </section>
 
-      {/* ============ MANUFACTURING PROCESS ============ */}
-      <section className="section bg-surface">
-        <div className="shell">
-          <Heading eyebrow={c.process.eyebrow} title={c.process.title} intro={c.process.intro} center />
-
-          <div className="relative mt-14">
-            <div
-              aria-hidden
-              className="absolute left-[8%] right-[8%] top-7 hidden h-px bg-gradient-to-r from-brand/0 via-brand-deep/40 to-brand/0 lg:block"
-            />
-            <ol className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
-              {c.process.steps.map((step, index) => {
-                const Icon = IconOf(step.icon);
-                return (
-                  <li key={step.title} className="group text-center">
-                    <span className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-hairline bg-surface text-brand-deep transition-colors duration-300 group-hover:border-brand-deep group-hover:bg-brand-deep group-hover:text-white">
-                      <Icon aria-hidden className="h-6 w-6" />
-                    </span>
-                    <p className="pt-3 font-display text-brand-deep">{String(index + 1).padStart(2, "0")}</p>
-                    <h3 className="pt-1 font-display text-base leading-snug text-ink">{step.title}</h3>
-                    <p className="pt-2 text-grey">{step.text}</p>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </div>
-      </section>
+      <ProcessSteps process={c.process} />
 
       {/* ============ QUALITY & TESTING ============ */}
       <section className="section bg-surface-raised">
@@ -487,43 +462,7 @@ export default function FuelCellPage() {
         </div>
       </section>
 
-      {/* ============ SUSTAINABILITY ============ */}
-      <section className="on-ink section relative isolate overflow-hidden bg-ink">
-        <Image src={c.sustainability.image} alt="" fill sizes="100vw" className="-z-20 object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
-        <div className="shell grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          <div>
-            <p className="eyebrow text-brand">{c.sustainability.eyebrow}</p>
-            <h2 className="pt-4 font-display text-3xl leading-tight text-white lg:text-[2.5rem]">
-              {c.sustainability.title}
-            </h2>
-            <div className="grid gap-3 pt-5 text-on-dark-muted">
-              {c.sustainability.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </div>
-          <ul className="grid gap-4">
-            {c.sustainability.items.map((item) => {
-              const Icon = IconOf(item.icon);
-              return (
-                <li
-                  key={item.title}
-                  className="flex items-start gap-4 rounded-lg border border-white/10 bg-ink/75 p-5 backdrop-blur-sm"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand/60 text-brand">
-                    <Icon aria-hidden className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-base text-white">{item.title}</h3>
-                    <p className="pt-1 text-on-dark-muted">{item.text}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+      <SustainabilityBenefits content={c.sustainability} />
 
       {/* ============ TECHNICAL ENQUIRY CTA ============ */}
       <section id="enquiry-cta" className="section bg-surface">

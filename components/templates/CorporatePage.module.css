@@ -463,78 +463,6 @@
   background: var(--color-surface-raised);
 }
 
-/* ---------- TIMELINE ---------- */
-
-.timelineLayout {
-  display: grid;
-  grid-template-columns: 0.8fr 1fr;
-  gap: 5rem;
-  align-items: start;
-}
-
-.timeline {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 2.75rem;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 0.875rem;
-  top: 0.5rem;
-  bottom: 2.5rem;
-  width: 1px;
-  background: var(--color-hairline);
-}
-
-.timeline > li {
-  position: relative;
-  padding-bottom: 2.5rem;
-}
-
-.timeline > li:last-child {
-  padding-bottom: 0;
-}
-
-.timelineMark {
-  position: absolute;
-  left: -2.75rem;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  background: var(--color-ink);
-  color: var(--color-brand);
-}
-
-.timelineStep {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-grey-soft);
-}
-
-.timelineTitle {
-  margin-top: 0.4375rem;
-  font-family: var(--font-display);
-  font-weight: var(--weight-heading);
-  font-size: 1.1875rem;
-  color: var(--color-ink);
-}
-
-.timelineText {
-  margin-top: 0.5rem;
-  max-width: 48ch;
-  font-size: 0.875rem;
-  line-height: 1.7;
-  color: var(--color-grey);
-}
-
 /* ---------- PHOTO ROW ---------- */
 
 .photoRow {
@@ -602,49 +530,6 @@
   color: var(--color-grey);
 }
 
-/* ---------- SUSTAINABILITY ---------- */
-
-.sustainBand {
-  background: var(--color-ink);
-  color: #fff;
-  border-top: 1px solid var(--color-ink-line);
-}
-
-.sustain {
-  display: grid;
-  grid-template-columns: 1fr 0.7fr;
-  gap: 4.5rem;
-  align-items: center;
-  padding-block: 5.5rem;
-}
-
-.sustainStats {
-  display: grid;
-  gap: 1px;
-  background: var(--color-ink-line);
-  border: 1px solid var(--color-ink-line);
-  margin: 0;
-}
-
-.sustainStats > div {
-  background: var(--color-ink);
-  padding: 1.75rem 2rem;
-}
-
-.sustainStats dt {
-  font-size: 0.8125rem;
-  color: var(--color-on-dark-faint);
-}
-
-.sustainStats dd {
-  margin: 0.5rem 0 0;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 2.75rem;
-  line-height: 1;
-  color: var(--color-brand);
-}
-
 /* ---------- CROSS-LINK ROWS ---------- */
 
 .linkRows {
@@ -695,8 +580,7 @@
 /* ---------- RESPONSIVE ---------- */
 
 @media (max-width: 1100px) {
-  .lead,
-  .timelineLayout {
+  .lead {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
@@ -720,10 +604,6 @@
   .reasonGrid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .sustain {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
 }
 
 @media (max-width: 767px) {
@@ -740,8 +620,7 @@
   .factRow > .fact:not(:first-child) {
     padding-left: 1.25rem;
   }
-  .lead,
-  .timelineLayout {
+  .lead {
     gap: 2rem;
   }
   .numbered,
@@ -754,9 +633,6 @@
   }
   .photoRow {
     gap: 2.25rem;
-  }
-  .sustainStats dd {
-    font-size: 2.25rem;
   }
   .linkRows h3 {
     font-size: 1.0625rem;
@@ -785,7 +661,7 @@
 .heroInner > :nth-child(6) { animation-delay: 490ms; }
 .factBand { animation: corpRise .85s cubic-bezier(.22, 1, .36, 1) 520ms both; }
 
-.fact, .numbered > li, .reasonGrid article, .sustainStats > div, .checklistItems > li, .timelineStep, .timelineMark { transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .3s, border-color .3s, box-shadow .35s, color .3s; }
+.fact, .numbered > li, .reasonGrid article, .checklistItems > li { transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .3s, border-color .3s, box-shadow .35s, color .3s; }
 .photoFrame :global(img), .checklistMedia :global(img), .linkThumb :global(img) { transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
 .table tbody tr { transition: background-color .2s; }
 .numberedTitle, .reasonGrid h3, .factTitle { transition: color .25s; }
@@ -797,9 +673,7 @@
   .numbered > li:hover .numberedTitle { color: var(--color-brand-deep); }
   .reasonGrid article:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--color-brand-deep) 40%, transparent); box-shadow: 0 22px 36px -24px rgb(0 0 0 / .35); }
   .reasonGrid article:hover h3 { color: var(--color-brand-deep); }
-  .sustainStats > div:hover { transform: translateY(-3px); }
   .checklistItems > li:hover { transform: translateX(4px); }
-  .timelineStep:hover { transform: translateX(3px); }
   .photoRow figure:hover :global(img), .checklistMedia:hover :global(img), .linkRows a:hover .linkThumb :global(img) { transform: scale(1.06); }
   .table tbody tr:hover { background: color-mix(in srgb, var(--color-brand-wash) 55%, #fff); }
 }
