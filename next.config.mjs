@@ -9,6 +9,13 @@ const mediaHost = (() => {
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  async headers() {
+    return [{
+      source: "/:path*",
+      has: [{ type: "host", value: "tan-buffalo-769153\\.hostingersite\\.com" }],
+      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+    }];
+  },
   async redirects() {
     return [{ source: "/industrial-filtration", destination: "/filter-solutions", permanent: true }];
   },
