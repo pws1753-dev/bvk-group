@@ -62,6 +62,8 @@ export async function POST(request: Request) {
   if (throttled(ip, now)) return fail("Too many requests. Please try again in a few minutes.", 429);
 
   const eventId = Number(body.eventId);
+  if (!Number.isSafeInteger(eventId) || eventId <= 0) return fail("Select a valid event.", 400);
+
   const data = await getEventsData();
   if (!data.ok) return fail("Booking is temporarily unavailable. Please try again shortly.", 503);
   const event = data.events.find((e) => e.id === eventId);

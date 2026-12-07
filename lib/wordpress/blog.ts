@@ -98,6 +98,8 @@ export interface BlogPost {
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 const SAMPLE_SLUGS = new Set(["hello-world"]);
+// Preserve the body for reading time, but leave full SEO and custom fields to the detail route.
+const POST_LIST_FIELDS = "id,slug,status,title,excerpt,content,date,date_gmt,modified,modified_gmt,_links,_embedded";
 
 function base() {
   return wordpressOrigin();
@@ -241,12 +243,12 @@ function toPost(raw: any): BlogPost {
 export async function getPosts(limit = 24): Promise<BlogPost[]> {
   try {
     const response = await fetch(
-      `${base()}/wp-json/wp/v2/posts?per_page=${limit}&status=publish&_embed=wp:featuredmedia,wp:term,author`,
+      `${base()}/wp-json/wp/v2/posts?per_page=${limit}&status=publish&_embed=wp:featuredmedia,wp:term,author&_fields=${POST_LIST_FIELDS}`,
       { next: { revalidate: 120, tags: ["wp-posts"] } },
     );
     if (!response.ok) return [];
     const rows: any[] = await readJson(response);
-    return rows.filter((row) => !SAMPLE_SLUGS.has(row.slug)).map(toPost);
+    return rows.filter((row) => row.status === "publish" && !SAMPLE_SLUGS.has(row.slug)).map(toPost);
   } catch (error) {
     console.error("getPosts failed:", error);
     return [];
@@ -262,35 +264,36 @@ export async function getPostsPage(
 ): Promise<{ posts: BlogPost[]; totalPages: number }> {
   try {
     const response = await fetch(
-      `${base()}/wp-json/wp/v2/posts?per_page=${perPage}&page=${page}&status=publish&_embed=wp:featuredmedia,wp:term,author`,
+      `${base()}/wp-json/wp/v2/posts?per_page=${perPage}&page=${page}&status=publish&_embed=wp:featuredmedia,wp:term,author&_fields=${POST_LIST_FIELDS}`,
       { next: { revalidate: 120, tags: ["wp-posts"] } },
     );
-    if (!response.ok) return { posts: [], totalPages: 1 };
+    if (page > 1 && response.status === 400) {
+      const error = await readJson<{ code?: string }>(response);
+      if (error.code === "rest_post_invalid_page_number") return { posts: [], totalPages: 1 };
+    }
+    if (!response.ok) throw new Error("WordPress blog index returned HTTP " + response.status);
     const rows: any[] = await readJson(response);
     return {
-      posts: rows.filter((row) => !SAMPLE_SLUGS.has(row.slug)).map(toPost),
+      posts: rows.filter((row) => row.status === "publish" && !SAMPLE_SLUGS.has(row.slug)).map(toPost),
       totalPages: Math.max(1, Number(response.headers.get("x-wp-totalpages")) || 1),
     };
   } catch (error) {
-    console.error("getPostsPage failed:", error);
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
+    console.error("getPostsPage failed during build:", error);
     return { posts: [], totalPages: 1 };
   }
 }
 
 export async function getPost(slug: string): Promise<BlogPost | null> {
   if (SAMPLE_SLUGS.has(slug)) return null;
-  try {
-    const response = await fetch(
-      `${base()}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&status=publish&_embed=wp:featuredmedia,wp:term,author`,
-      { next: { revalidate: 120, tags: ["wp-posts", `wp-post-${slug}`] } },
-    );
-    if (!response.ok) return null;
-    const rows: any[] = await readJson(response);
-    return rows[0] ? toPost(rows[0]) : null;
-  } catch (error) {
-    console.error(`getPost(${slug}) failed:`, error);
-    return null;
-  }
+  const response = await fetch(
+    `${base()}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&status=publish&_embed=wp:featuredmedia,wp:term,author`,
+    { next: { revalidate: 120, tags: ["wp-posts", `wp-post-${slug}`] } },
+  );
+  if (!response.ok) throw new Error("WordPress article lookup returned HTTP " + response.status);
+  const rows: any[] = await readJson(response);
+  const post = rows.find((row) => row.slug === slug && row.status === "publish");
+  return post ? toPost(post) : null;
 }
 
 export interface BlogCategory {
@@ -304,16 +307,17 @@ export interface BlogCategory {
 export async function getCategories(): Promise<BlogCategory[]> {
   try {
     const response = await fetch(
-      `${base()}/wp-json/wp/v2/categories?per_page=100&hide_empty=true&orderby=count&order=desc`,
+      `${base()}/wp-json/wp/v2/categories?per_page=100&hide_empty=true&orderby=count&order=desc&_fields=id,name,slug,count`,
       { next: { revalidate: 120, tags: ["wp-posts"] } },
     );
-    if (!response.ok) return [];
-    const rows: any[] = await readJson(response);
+    if (!response.ok) throw new Error("WordPress categories returned HTTP " + response.status);
+    const rows: BlogCategory[] = await readJson(response);
     return rows
       .filter((row) => row.slug !== "uncategorized" && row.count > 0)
       .map((row) => ({ id: row.id, name: decode(row.name), slug: row.slug, count: row.count }));
   } catch (error) {
-    console.error("getCategories failed:", error);
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
+    console.error("getCategories failed during build:", error);
     return [];
   }
 }
@@ -324,14 +328,15 @@ export async function getPostsByCategory(slug: string): Promise<{ category: Blog
   if (!category) return { category: null, posts: [] };
   try {
     const response = await fetch(
-      `${base()}/wp-json/wp/v2/posts?categories=${category.id}&per_page=50&status=publish&_embed=wp:featuredmedia,wp:term,author`,
+      `${base()}/wp-json/wp/v2/posts?categories=${category.id}&per_page=50&status=publish&_embed=wp:featuredmedia,wp:term,author&_fields=${POST_LIST_FIELDS}`,
       { next: { revalidate: 120, tags: ["wp-posts"] } },
     );
-    if (!response.ok) return { category, posts: [] };
+    if (!response.ok) throw new Error("WordPress category posts returned HTTP " + response.status);
     const rows: any[] = await readJson(response);
-    return { category, posts: rows.filter((row) => !SAMPLE_SLUGS.has(row.slug)).map(toPost) };
+    return { category, posts: rows.filter((row) => row.status === "publish" && !SAMPLE_SLUGS.has(row.slug)).map(toPost) };
   } catch (error) {
-    console.error(`getPostsByCategory(${slug}) failed:`, error);
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
+    console.error("Category posts unavailable during build:", error);
     return { category, posts: [] };
   }
 }

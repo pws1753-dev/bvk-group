@@ -8,9 +8,9 @@ export const revalidate = 900;
 type PageProps = { params: Promise<{ page: string }> };
 
 /** Pages 2 and up of the blog index. Page 1 is /blog itself. */
-export async function generateStaticParams() {
-  const { totalPages } = await getPostsPage(1);
-  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({ page: String(i + 2) }));
+// Cache each route on first access without depending on WordPress during prerender.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

@@ -11,8 +11,9 @@ export const revalidate = 900;
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  return (await getCategories()).map((category) => ({ slug: category.slug }));
+// Cache each route on first access without depending on WordPress during prerender.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

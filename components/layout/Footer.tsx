@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import CtaBand from "@/components/sections/CtaBand";
@@ -104,8 +105,7 @@ export default function Footer({ menus, settings }: FooterProps) {
       <footer className="on-ink bg-ink text-on-dark">
         <div className="shell grid gap-8 py-8 lg:grid-cols-[1.3fr_repeat(3,1fr)_1.3fr] lg:gap-10">
           <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={LOGO} alt="BVK Hydrotech" width={170} height={85} className="h-8 w-auto" />
+            <Image src={LOGO} alt="BVK Hydrotech" width={64} height={32} className="h-8 w-auto" />
             <p className="max-w-xs pt-3 text-[0.8125rem] leading-snug text-on-dark-muted">
               BVK Hydrotech India Pvt. Ltd., a BVK Group company.
             </p>

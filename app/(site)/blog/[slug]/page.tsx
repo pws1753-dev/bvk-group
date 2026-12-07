@@ -43,9 +43,9 @@ function pickBlock(mode: "default" | "custom" | "hide", custom: PostBlock, site:
   return site;
 }
 
-export async function generateStaticParams() {
-  const posts = await getPosts();
-  return posts.map((post) => ({ slug: post.slug }));
+// Cache each route on first access without depending on WordPress during prerender.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

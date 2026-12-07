@@ -58,7 +58,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
         <span className="relative block aspect-[16/10] overflow-hidden">
           <PostImage post={post} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
           {post.category && post.image && (
-            <span className="absolute left-4 top-4 rounded-full bg-brand px-2.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wider text-white">
+            <span className="absolute left-4 top-4 rounded-full bg-brand-deep px-2.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wider text-white">
               {post.category.name}
             </span>
           )}
