@@ -28,7 +28,7 @@ export default function EventsMarquee({ items, className = "" }: { items: string
         {[false, true].map((copy) => (
           <ul key={String(copy)} className={styles.list} aria-hidden={copy || undefined}>
             {loop.map((text, i) => (
-              <li key={`${i}-${text}`} className={styles.item}>
+              <li key={`${i}-${text}`} className={styles.item} aria-hidden={copy || i >= items.length || undefined}>
                 {text}
               </li>
             ))}

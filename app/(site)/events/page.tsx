@@ -50,7 +50,7 @@ export default async function EventsPage() {
   const spotlight = settings.directory.spotlight ? pickSpotlight(data.events, today) : null;
 
   // Moving strip: the upcoming events, or the editor's own lines.
-  const marquee =
+  const eventLines =
     settings.marquee.mode === "off"
       ? []
       : settings.marquee.mode === "custom"
@@ -68,6 +68,10 @@ export default async function EventsPage() {
                 .filter(Boolean)
                 .join(" · "),
             );
+
+  const marquee = settings.marquee.mode === "auto" && eventLines.length === 0
+    ? [settings.directory.title, settings.directory.text].filter(Boolean)
+    : eventLines;
 
   const schemas = [
     breadcrumbSchema("Fairs & Events", "events"),

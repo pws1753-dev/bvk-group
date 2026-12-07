@@ -93,11 +93,11 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
           {[false, true].map((copy) => (
             <ul key={String(copy)} className={styles.list} aria-hidden={copy || undefined}>
               {loop.map((m, i) => (
-                <li key={`${i}-${m.text}`} className={styles.item}>
+                <li key={`${i}-${m.text}`} className={styles.item} aria-hidden={copy || i >= data.messages.length || undefined}>
                   <span>{m.text}</span>
                   {m.url &&
                     (m.url.startsWith("/") ? (
-                      <Link href={m.url} tabIndex={copy ? -1 : undefined} className={linkClass}>
+                      <Link href={m.url} tabIndex={copy || i >= data.messages.length ? -1 : undefined} className={linkClass}>
                         {m.label || "Learn more"}
                       </Link>
                     ) : (
@@ -105,7 +105,7 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
                         href={m.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        tabIndex={copy ? -1 : undefined}
+                        tabIndex={copy || i >= data.messages.length ? -1 : undefined}
                         className={linkClass}
                       >
                         {m.label || "Learn more"}

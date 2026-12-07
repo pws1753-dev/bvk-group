@@ -12,8 +12,13 @@
 }
 
 /* Hovering or focusing inside stops it, so a line can be read and clicked. */
-.strip:hover .track,
-.strip:focus-within .track {
+@media (hover: hover) and (pointer: fine) {
+  .strip:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.strip:has(:focus-visible) .track {
   animation-play-state: paused;
 }
 
@@ -53,7 +58,21 @@
     animation: none;
     width: auto;
   }
-  .list[aria-hidden="true"] {
+  .list {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .item {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+  .item::after,
+  .list[aria-hidden="true"],
+  .item[aria-hidden="true"] {
     display: none;
   }
 }
