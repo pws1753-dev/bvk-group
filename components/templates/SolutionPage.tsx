@@ -439,7 +439,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
       )}
 
       {content.tiles && (
-        <section className={styles.tiles}>
+        <section className={`shell ${styles.tiles}`} aria-label="Related solutions">
           {content.tiles.map((tile) => (
             <Link
               key={tile.title}
@@ -452,7 +452,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
                 fill
                 loading="eager"
                 quality={90}
-                sizes="(min-width: 1024px) 66vw, 100vw"
+                sizes="(min-width: 768px) 30vw, 100vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
               />
               <div

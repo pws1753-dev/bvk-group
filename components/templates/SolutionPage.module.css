@@ -15,15 +15,7 @@
 .page :global(.min-h-\[24rem\]) { min-height: 360px; }
 .featureMedia {
   aspect-ratio: 16 / 10;
-  max-height: 28rem;
-}
-@media (min-width: 768px) {
-  .featureMedia {
-    contain: size;
-    aspect-ratio: auto;
-    height: 100%;
-    max-height: 32rem;
-  }
+  max-height: 32rem;
 }
 .page :global(.lg\:grid-cols-\[0\.9fr_1\.1fr\]) { grid-template-columns: 1fr 1fr; gap: 64px; }
 .page :global(.text-base) { font-size: 15px; }
@@ -70,8 +62,7 @@
   line-height: 1.6;
 }
 .componentSplit, .componentStack {
-  max-width: 1120px;
-  margin: clamp(24px, 3vw, 40px) auto 0;
+  margin-top: clamp(24px, 3vw, 40px);
 }
 .componentSplit {
   display: grid;
@@ -122,11 +113,19 @@
   .componentSplit:has(.componentMedia) { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
   .componentStack .componentCards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (min-width: 1280px) {
+  .componentStack:has(figure) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .componentStack:has(figure) .componentCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .page .productGallery {
   background: var(--color-surface-raised);
   padding-block: clamp(3rem, 5vw, 5rem);
 }
-.productGallery > div { max-width: 80rem; }
 .galleryHeading { max-width: 43rem; }
 .galleryHeading p, .productGrid figcaption p {
   margin-top: 0.65rem;

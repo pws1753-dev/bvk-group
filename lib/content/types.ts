@@ -137,7 +137,7 @@ export interface SolutionPageContent {
     badge?: { title: string; text: string };
   };
 
-  /** Centre diagram with callouts down both sides. */
+  /** Component artwork and explanatory cards. */
   components?: {
     eyebrow: string;
     title: string;
@@ -212,7 +212,7 @@ export interface SolutionPageContent {
   /** Leadership portraits with LinkedIn links. */
   team?: TeamSection;
 
-  /** Three full-bleed cross-links. */
+  /** Image links to related pages. */
   tiles?: Tile[];
 
   cta?: {

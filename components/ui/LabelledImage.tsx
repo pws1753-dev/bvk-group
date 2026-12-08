@@ -12,7 +12,7 @@ const H = 900;
  * sharp, can be read by search engines and screen readers, and can be edited
  * in content/pages. Positions are percentages of a 16:9 frame; the pointer
  * targets (`dot`) are pixel positions on the 1600 x 900 artwork. The type
- * scales with the width of the frame, and below the sm breakpoint, where
+ * scales with the width of the frame, and below the md breakpoint, where
  * labels would be too small to read, they become a list under the image.
  */
 export default function LabelledImage({
@@ -39,7 +39,7 @@ export default function LabelledImage({
           src={src}
           alt={alt}
           fill
-          sizes="(min-width: 1280px) 1180px, 94vw"
+          sizes="(min-width: 1280px) 60vw, 90vw"
           className="object-contain"
         />
 
@@ -47,7 +47,7 @@ export default function LabelledImage({
           aria-hidden
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
         >
           {points.map((p, i) => (
             <g key={i}>
@@ -67,8 +67,8 @@ export default function LabelledImage({
 
         {labels.map((label) => (
           <div
-            key={label.title}
-            className="absolute hidden sm:block"
+            key={`${label.title}-${label.dot.join(",")}`}
+            className="absolute hidden md:block"
             style={{ left: `${label.x}%`, top: `${label.y}%`, width: `${label.w}%` }}
           >
             <p
@@ -93,9 +93,9 @@ export default function LabelledImage({
         ))}
       </div>
 
-      <ul className="mt-4 grid gap-3 sm:hidden">
+      <ul className="mt-4 grid gap-3 md:hidden">
         {labels.map((label) => (
-          <li key={label.title} className="flex items-start gap-3 text-sm">
+          <li key={`${label.title}-${label.dot.join(",")}`} className="flex items-start gap-3 text-sm">
             <span aria-hidden className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-deep" />
             <span>
               <span className="font-display text-ink">{label.title}</span>

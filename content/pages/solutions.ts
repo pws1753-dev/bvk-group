@@ -96,10 +96,10 @@ export const electrolyserSolutions: SolutionPageContent = {
       src: img.explodedStainless,
       alt: "Exploded electrolyser assembly with knitted mesh gas diffusion layers, woven cathode and anode electrodes, and a separator between end plates",
       labels: [
-        { title: "Knitted Mesh GDL", x: 18, y: 8, w: 15, dot: [385, 330] },
+        { title: "Knitted Mesh GDL", x: 13, y: 8, w: 15, dot: [385, 330] },
         { title: "Woven Mesh Electrode (Cathode)", x: 30, y: 3, w: 20, dot: [560, 285] },
         { title: "Woven Mesh Electrode (Anode)", x: 54, y: 3, w: 20, dot: [880, 285] },
-        { title: "Knitted Mesh GDL", x: 73, y: 8, w: 15, dot: [1060, 330] },
+        { title: "Knitted Mesh GDL", x: 76, y: 8, w: 15, dot: [1060, 330] },
         { title: "Separator", x: 44, y: 82, w: 20, dot: [735, 520] },
       ],
     },
@@ -561,12 +561,34 @@ export const fuelCellSolutions: SolutionPageContent = {
 export const catalystCoatedElectrodes: SolutionPageContent = {
   slug: "catalyst-coated-electrodes",
   breadcrumb: "Catalytic Mesh",
+  productGallery: {
+    title: "Mesh component geometries",
+    intro: "These BVK mesh samples show circular and tabbed profiles. The coating, material and final dimensions of an electrode are specified separately for each project.",
+    photos: [
+      {
+        src: productPhotos.circularSamples,
+        alt: "Circular BVK mesh samples with different diameters and weave textures",
+        title: "Circular mesh blanks",
+        caption: "Round profiles can be assessed against active area, sealing clearance and flatness requirements.",
+        width: 1291,
+        height: 1218,
+      },
+      {
+        src: productPhotos.tabbedDisc,
+        alt: "Circular BVK mesh sample with perimeter tabs",
+        title: "Tabbed mesh profile",
+        caption: "Perimeter tabs illustrate how the edge profile can be tailored to assembly and locating features.",
+        width: 1254,
+        height: 1254,
+      },
+    ],
+  },
   hero: {
     eyebrow: "Electrode substrates and catalyst support",
     title: "Catalytic",
     titleAccent: "Mesh",
     subtitle:
-      "Woven wire mesh substrates for project-specific catalytic coating and electrode development.",
+      "Woven mesh substrates and application-specific catalyst-coated electrodes for electrolyser development. Match the mesh, coating and finished geometry to your cell design.",
     features: [
       { icon: "layers", title: "Woven Substrates" },
       { icon: "spark", title: "Catalytic Coatings" },
@@ -589,29 +611,77 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
     eyebrow: "Overview",
     title: "A woven substrate for",
     titleAccent: "catalytic performance",
-    body: "BVK reviews the woven substrate, coating route and finished geometry together. Suitability and performance depend on the cell design and agreed validation.",
-    action: { label: "Start a Technical RFQ", href: "/contact#enquiry" },
+    body: "The woven metal mesh provides the conductive structure. The catalytic layer is applied after weaving and selected for the intended reaction. BVK reviews the substrate, coating route and finished part together because changes in open area, thickness or contact geometry can affect how the electrode fits and operates in the cell.",
+    action: { label: "Start a Technical RFQ", href: "/contact?solution=catalyst-coated-electrodes#enquiry" },
     image: { src: img.surfaceCoating, alt: "Surface coating line at the BVK manufacturing plant" },
     badge: { title: "Coated after weaving", text: "One integrated development route" },
   },
   components: {
-    eyebrow: "Development route",
-    title: "Built around the",
-    titleAccent: "application",
-    intro: "Every coated electrode begins with the cell duty and an agreed validation plan.",
+    eyebrow: "Electrode design",
+    title: "Choose the right mesh",
+    titleAccent: "for the cell",
+    intro: "Start with the electrode duty, then specify the substrate, coating interface and finished part.",
     image: { src: img.wovenMeshSurface, alt: "Precision woven wire mesh structure" },
     callouts: [
-      { title: "Application Review", text: "Chemistry, geometry, operating conditions and target function are reviewed first." },
-      { title: "Substrate Engineering", text: "Material and woven structure are selected around the required mechanical and flow behaviour." },
-      { title: "Post-Weave Coating", text: "The catalyst coating is applied after the weaving stage." },
-      { title: "Validation", text: "Testing requirements and acceptance criteria are agreed for the specific project." },
+      { title: "Alkaline cathode", text: "For hydrogen evolution, define the electrolyte, operating duty and how gas leaves the electrode surface." },
+      { title: "Alkaline anode", text: "For oxygen evolution, review the substrate and coating together against the oxidising conditions on the anode side." },
+      { title: "Substrate selection", text: "Nickel is a starting point for many alkaline projects. Confirm the grade, weave, wire diameter and open area against the cell requirements." },
+      { title: "Stack fit", text: "Use the drawing to define the active area, finished profile, edge condition and contact interfaces before sampling." },
     ],
   },
+  process: {
+    eyebrow: "Development route",
+    title: "From drawing to qualified sample",
+    intro: "Agree on the part geometry and acceptance criteria before moving to a coated sample.",
+    steps: [
+      { icon: "flask", title: "Define the duty", text: "Share the electrode side, cell architecture, electrolyte and operating conditions." },
+      { icon: "layers", title: "Select the weave", text: "Review substrate grade, open area, thickness and the required part profile." },
+      { icon: "spark", title: "Coat after weaving", text: "Agree on the coating route, required coverage and any areas that must remain bare." },
+      { icon: "shield", title: "Review the sample", text: "Check fit against the drawing and assess coating and cell performance against agreed criteria." },
+    ],
+  },
+  features: {
+    eyebrow: "Technical RFQ checklist",
+    title: "What to send our engineers",
+    body: "An application drawing and a short description of the operating conditions give the engineering team enough context to review a substrate and coating route.",
+    points: [
+      "Cell architecture, anode or cathode duty, electrolyte and operating temperature.",
+      "Drawing with the active area, tolerances, edge details and electrical contact locations.",
+      "Target mesh opening, wire diameter or open area, if already defined.",
+      "Coating requirements and the acceptance criteria for the first sample.",
+      "Prototype quantity and expected production volumes.",
+    ],
+    image: { src: img.meshTestingLab, alt: "BVK quality engineer inspecting a roll of woven mesh" },
+  },
+  faqs: [
+    {
+      question: "What is the difference between bare woven mesh and a catalyst-coated electrode?",
+      answer: "Bare woven mesh provides the conductive substrate and open structure. A catalyst-coated electrode adds an active layer selected for the intended reaction and operating environment.",
+    },
+    {
+      question: "Is the catalytic coating applied before or after weaving?",
+      answer: "The mesh is woven first. The catalytic coating is applied to the woven substrate as a separate step.",
+    },
+    {
+      question: "Can the same specification be used for an anode and a cathode?",
+      answer: "Specify each side separately. The anode and cathode carry out different reactions and face different conditions, so the material and coating must be reviewed for the intended side.",
+    },
+    {
+      question: "How should a coated mesh sample be qualified?",
+      answer: "Agree on fit and dimensional checks, coating coverage or adhesion where applicable, and the electrochemical test conditions and acceptance limits for the intended cell.",
+    },
+  ],
+  tiles: [
+    { title: "Electrolyser Solutions", href: "/electrolyser-solutions", image: { src: img.electrolyserSplash, alt: "" } },
+    { title: "Woven Mesh Solutions", href: "/woven-mesh-solutions", image: { src: productPhotos.neoWeave, alt: "" } },
+    { title: "Process & Treatments", href: "/process-treatments", image: { src: img.surfaceCoating, alt: "" } },
+  ],
   cta: standardCta({
     title: "Develop a catalyst-coated\nelectrode for your application",
-    body: "Share the cell design, operating conditions, preferred material and validation requirements with our engineering team.",
+    body: "Send your drawing, duty conditions and sample requirements for an engineering review.",
     eyebrow: "Technical enquiry",
     primaryLabel: "Start a Technical RFQ",
+    primaryHref: "/contact?solution=catalyst-coated-electrodes#enquiry",
   }),
 };
 

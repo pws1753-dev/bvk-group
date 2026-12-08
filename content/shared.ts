@@ -23,18 +23,20 @@ export function standardCta({
   brochure,
   eyebrow = "Let's build a cleaner tomorrow",
   primaryLabel = "Contact Our Team",
+  primaryHref = "/contact",
 }: {
   title: string;
   body: string;
   brochure?: string;
   eyebrow?: string;
   primaryLabel?: string;
+  primaryHref?: string;
 }): NonNullable<SolutionPageContent["cta"]> {
   return {
     eyebrow,
     title,
     body,
-    primary: { label: primaryLabel, href: "/contact" },
+    primary: { label: primaryLabel, href: primaryHref },
     secondary: brochure
       ? { label: "Download Brochure", href: brochure, external: true }
       : undefined,
