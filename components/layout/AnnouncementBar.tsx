@@ -17,6 +17,13 @@ const PIXELS_PER_SECOND = { slow: 38, normal: 60, fast: 95 } as const;
 const dismissedKey = "bvk-announcement-dismissed-session";
 
 const noSubscription = () => () => {};
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const readReducedMotion = () => window.matchMedia(motionQuery).matches;
+const subscribeToMotion = (notify: () => void) => {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+};
 const readDismissed = () => {
   try {
     return window.sessionStorage.getItem(dismissedKey) ?? "";
@@ -46,7 +53,10 @@ function AnnouncementLink({ message, tabIndex }: { message: AnnouncementMessage;
  */
 export default function AnnouncementBar({ data }: { data: Announcement }) {
   const [closedId, setClosedId] = useState("");
-  const [paused, setPaused] = useState(false);
+  const [playback, setPlayback] = useState<"auto" | "playing" | "paused">("auto");
+  const reducedMotion = useSyncExternalStore(subscribeToMotion, readReducedMotion, () => false);
+  const stationary = reducedMotion && playback !== "playing";
+  const paused = playback === "paused" || stationary;
   const dismissedId = useSyncExternalStore(noSubscription, readDismissed, () => "");
   const closed = data.dismissible && (closedId === data.id || dismissedId === data.id);
   const ref = useRef<HTMLDivElement>(null);
@@ -101,11 +111,12 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
   };
 
   return (
-    <div ref={ref} role="region" aria-label="Announcements" className={`relative z-[60] ${styles.bar} ${TONE[data.style]}`}>
+    <div ref={ref} role="region" aria-label="Announcements" data-playback={playback}
+      className={`relative z-[60] ${styles.bar} ${TONE[data.style]}`}>
       <div className={styles.strip} onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.scrollLeft = 0;
       }}>
-        <div className={styles.track} data-paused={paused || undefined} style={{ "--dur": `${seconds}s` } as React.CSSProperties}>
+        <div className={styles.track} data-paused={playback === "paused" || undefined} style={{ "--dur": `${seconds}s` } as React.CSSProperties}>
           {[false, true].map((copy) => (
             <ul key={String(copy)} className={styles.list} aria-hidden={copy || undefined}>
               {loop.map((m, i) => (
@@ -121,9 +132,8 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
       <div className={styles.controls}>
         <button
           type="button"
-          className={styles.rotationControl}
           aria-label={paused ? "Play announcements" : "Pause announcements"}
-          onClick={() => setPaused((value) => !value)}
+          onClick={() => setPlayback(paused ? "playing" : "paused")}
         >
           {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
         </button>

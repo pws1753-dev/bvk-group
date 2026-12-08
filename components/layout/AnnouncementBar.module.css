@@ -38,10 +38,6 @@
 
 .track[data-paused] { animation-play-state: paused; }
 
-@media (hover: hover) and (pointer: fine) {
-  .strip:hover .track { animation-play-state: paused; }
-}
-
 .list {
   display: flex;
   flex: none;
@@ -94,14 +90,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .strip {
+  .bar:not([data-playback="playing"]) .strip {
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .track { animation: none; }
-  .rotationControl,
-  .list[aria-hidden="true"],
-  .item[aria-hidden="true"] {
-    display: none !important;
+  .bar:not([data-playback="playing"]) .track { animation: none; }
+  .bar:not([data-playback="playing"]) :is(.list, .item)[aria-hidden="true"] {
+    display: none;
+  }
+  /* Explicit Play overrides the global reduced-motion animation reset. */
+  .bar[data-playback="playing"] .track {
+    animation-duration: var(--dur, 40s) !important;
+    animation-iteration-count: infinite !important;
   }
 }
