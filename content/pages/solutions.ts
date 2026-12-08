@@ -600,6 +600,7 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
     titleAccent: "application",
     intro: "Every coated electrode begins with the cell duty and an agreed validation plan.",
     image: { src: img.wovenMeshSurface, alt: "Precision woven wire mesh structure" },
+    compactImage: true,
     callouts: [
       { title: "Application Review", text: "Chemistry, geometry, operating conditions and target function are reviewed first." },
       { title: "Substrate Engineering", text: "Material and woven structure are selected around the required mechanical and flow behaviour." },

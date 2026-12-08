@@ -250,7 +250,9 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
                   height={864}
                   quality={90}
                   className={content.components.compactImage ? styles.diagramCompact : undefined}
-                  sizes="(min-width: 1280px) 1180px, 92vw"
+                  sizes={content.components.compactImage
+                    ? "(min-width: 1280px) 700px, (min-width: 768px) 60vw, (min-width: 520px) 480px, 92vw"
+                    : "(min-width: 1280px) 1180px, 92vw"}
                 />
                 <div className={styles.callouts}>
                   {content.components.callouts

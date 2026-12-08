@@ -165,8 +165,8 @@
   .callouts { gap: 40px; } .callouts:last-child { padding-left: 55px; }
 }
 @media (max-width: 900px) {
-  .heroLayout { display: flex; flex-direction: column; min-height: 0; } .heroLayout > div:first-child { padding: 22px 0 0; width: 100%; }
-  .heroImage { width: 100%; height: auto; max-width: 680px; aspect-ratio: 1.65; margin-top: 20px; align-self: center; }
+  .heroLayout { display: flex; flex-direction: column; gap: 20px; min-height: 0; } .heroLayout > div:first-child { padding: 22px 0 0; width: 100%; }
+  .heroImage { width: 100%; height: auto; max-width: 680px; aspect-ratio: 1.65; align-self: center; }
   .heroImage img { object-fit: contain; }
   .benefits { grid-template-columns: 1fr 1fr; gap: 16px; } .benefits > div { border-right: 0; }
   .applicationGrid { grid-template-columns: 1fr 1fr; }
@@ -184,6 +184,7 @@
   .page :global(.min-h-\[24rem\]), .page :global(.min-h-\[25rem\]) { min-height: 290px; }
   .page .benefits p:first-child { font-size: 11px; }
   .diagram { margin-top: 25px; display: flex; flex-direction: column; } .diagram > img { order: -1; margin: 0 0 25px; }
+  .diagram > .diagramCompact { width: min(100%, 480px); margin: 0 auto 24px; }
   .callouts { gap: 20px; grid-template-columns: 1fr; padding: 0 8px; } .callouts > div { max-width: none; } .callouts > div::after { display: none; } .callouts:last-child { padding: 0 8px; margin-top: 20px; }
   .specTable th, .specTable td { padding: 12px 14px; } .specTable { font-size: 12px; }
   .page section:has(> img) { padding-block: 35px; } .page section:has(> img) :global(.shell) { grid-template-columns: 1fr; gap: 25px; } .page section:has(> img) h2 { font-size: 32px; }
