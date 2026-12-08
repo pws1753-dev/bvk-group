@@ -122,7 +122,8 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               alt={hero.image.alt}
               fill
               preload
-              sizes="(min-width: 1024px) 760px, 100vw"
+              sizes="(min-width: 1024px) 600px, (min-width: 640px) 80vw, 100vw"
+              className="object-contain object-center"
             />
           </div>
         </div>
