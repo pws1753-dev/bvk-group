@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Pause, Play, X } from "lucide-react";
+import { Pause, Play, X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Announcement, AnnouncementMessage } from "@/lib/wordpress/announcement";
 import styles from "./AnnouncementBar.module.css";
@@ -13,7 +13,6 @@ const TONE = {
 } as const;
 
 const PIXELS_PER_SECOND = { slow: 38, normal: 60, fast: 95 } as const;
-const MOBILE_INTERVAL = { slow: 9500, normal: 7500, fast: 5500 } as const;
 
 const dismissedKey = "bvk-announcement-dismissed-session";
 
@@ -39,53 +38,6 @@ function AnnouncementLink({ message, tabIndex }: { message: AnnouncementMessage;
   );
 }
 
-function MobileAnnouncements({ messages, speed }: Pick<Announcement, "messages" | "speed">) {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const viewport = useRef<HTMLUListElement>(null);
-  const count = messages.length;
-
-  useEffect(() => {
-    if (paused || count < 2) return;
-    const mobile = window.matchMedia("(max-width: 767px)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const timer = window.setInterval(() => {
-      if (!mobile.matches || reducedMotion.matches || document.hidden) return;
-      if (viewport.current?.contains(document.activeElement)) return;
-      setActive((index) => (index + 1) % count);
-    }, MOBILE_INTERVAL[speed]);
-    return () => window.clearInterval(timer);
-  }, [count, paused, speed]);
-
-  return (
-    <div className={styles.mobile}>
-      <ul ref={viewport} className={styles.mobileViewport} aria-live={paused ? "polite" : "off"}>
-        {messages.map((message, index) => {
-          const current = index === active % count;
-          return (
-            <li key={`${index}-${message.text}`} className={styles.mobileSlide}
-              data-active={current ? "true" : undefined} aria-hidden={!current} inert={!current}>
-              <span>{message.text}</span>{" "}
-              <AnnouncementLink message={message} />
-            </li>
-          );
-        })}
-      </ul>
-      {count > 1 && (
-        <div className={styles.mobileControls}>
-          <button type="button" className={styles.rotationControl} onClick={() => setPaused((value) => !value)}
-            aria-label={paused ? "Play announcements" : "Pause announcements"}>
-            {paused ? <Play size={15} aria-hidden /> : <Pause size={15} aria-hidden />}
-          </button>
-          <button type="button" aria-label="Next announcement" onClick={() => setActive((index) => (index + 1) % count)}>
-            <ChevronRight size={17} aria-hidden />
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
 /**
  * Slim strip at the very top of every page, edited under Announcement Bar in
  * WordPress. It sits in the normal flow and scrolls away with the page; the
@@ -94,6 +46,7 @@ function MobileAnnouncements({ messages, speed }: Pick<Announcement, "messages" 
  */
 export default function AnnouncementBar({ data }: { data: Announcement }) {
   const [closedId, setClosedId] = useState("");
+  const [paused, setPaused] = useState(false);
   const dismissedId = useSyncExternalStore(noSubscription, readDismissed, () => "");
   const closed = data.dismissible && (closedId === data.id || dismissedId === data.id);
   const ref = useRef<HTMLDivElement>(null);
@@ -148,9 +101,11 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
   };
 
   return (
-    <div ref={ref} role="region" aria-label="Announcements" className={`relative z-[60] ${data.dismissible ? styles.dismissible : ""} ${TONE[data.style]}`}>
-      <div className={`${styles.strip} py-2 text-[0.8125rem] font-medium`}>
-        <div className={styles.track} style={{ "--dur": `${seconds}s` } as React.CSSProperties}>
+    <div ref={ref} role="region" aria-label="Announcements" className={`relative z-[60] ${styles.bar} ${TONE[data.style]}`}>
+      <div className={styles.strip} onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.scrollLeft = 0;
+      }}>
+        <div className={styles.track} data-paused={paused || undefined} style={{ "--dur": `${seconds}s` } as React.CSSProperties}>
           {[false, true].map((copy) => (
             <ul key={String(copy)} className={styles.list} aria-hidden={copy || undefined}>
               {loop.map((m, i) => (
@@ -163,17 +118,21 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
           ))}
         </div>
       </div>
-      <MobileAnnouncements key={data.id} messages={data.messages} speed={data.speed} />
-      {data.dismissible && (
+      <div className={styles.controls}>
         <button
           type="button"
-          onClick={close}
-          aria-label="Close announcement"
-          className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-inherit hover:bg-white/15"
+          className={styles.rotationControl}
+          aria-label={paused ? "Play announcements" : "Pause announcements"}
+          onClick={() => setPaused((value) => !value)}
         >
-          <X aria-hidden className="h-4 w-4" />
+          {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
         </button>
-      )}
+        {data.dismissible && (
+          <button type="button" onClick={close} aria-label="Close announcement">
+            <X size={15} aria-hidden />
+          </button>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,79 +1,33 @@
-/* The moving announcement strip above the header. */
+/* The announcement strip stays one line at every viewport width. */
+.bar {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
 
 .strip {
-  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  overflow: clip;
   white-space: nowrap;
 }
 
-.dismissible .strip {
-  padding-right: 2.5rem;
+.controls {
+  display: flex;
+  flex: none;
+  padding-inline: 4px;
 }
 
-.mobile {
-  display: none;
+.controls button {
+  display: grid;
+  width: 30px;
+  height: 36px;
+  place-items: center;
+  border-radius: 4px;
 }
 
-@media (max-width: 767px) {
-  .strip { display: none; }
-
-  .mobile {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 46px;
-    padding: 6px 8px 6px 12px;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.35;
-  }
-  .dismissible .mobile { padding-right: 2.5rem; }
-
-  .mobileViewport {
-    display: grid;
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .mobileSlide {
-    grid-area: 1 / 1;
-    align-self: center;
-    min-width: 0;
-    padding: 2px;
-    visibility: hidden;
-    overflow-wrap: anywhere;
-  }
-  /* Keep the utility strip compact despite the site's body-text type rule. */
-  .mobile .mobileViewport .mobileSlide,
-  .mobile .mobileViewport .mobileSlide :is(a, span) {
-    font-size: 12px !important;
-    line-height: 1.35 !important;
-  }
-  .mobileSlide[data-active] {
-    visibility: visible;
-    animation: slide-in 320ms ease-out both;
-  }
-  .mobileSlide a {
-    margin-inline-start: 0.5rem;
-  }
-  .mobileControls {
-    display: flex;
-    flex-shrink: 0;
-  }
-  .mobileControls button {
-    display: grid;
-    width: 26px;
-    height: 30px;
-    place-items: center;
-    border-radius: 4px;
-  }
-
-  @keyframes slide-in {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
-  }
+.controls button:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .track {
@@ -82,19 +36,15 @@
   animation: marquee var(--dur, 40s) linear infinite;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .strip:hover .track {
-    animation-play-state: paused;
-  }
-}
+.track[data-paused] { animation-play-state: paused; }
 
-.strip:has(:focus-visible) .track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .strip:hover .track { animation-play-state: paused; }
 }
 
 .list {
   display: flex;
-  flex-shrink: 0;
+  flex: none;
   align-items: center;
   margin: 0;
   padding: 0;
@@ -103,19 +53,27 @@
 
 .item {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: 0.75rem;
-  padding-inline: 1.5rem;
+  gap: 0.625rem;
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+  white-space: nowrap;
+}
+
+.bar .strip .item,
+.bar .strip .item :is(a, span) {
+  font-size: 0.8125rem !important;
+  line-height: 1.4 !important;
 }
 
 .item::after {
   content: "";
-  width: 0.3125rem;
-  height: 0.3125rem;
-  margin-left: 1.5rem;
-  border-radius: 999px;
+  flex: 0 0 0.25rem;
+  height: 0.25rem;
+  margin-inline-start: 0.75rem;
+  border-radius: 50%;
   background: currentColor;
-  opacity: 0.55;
+  opacity: 0.6;
 }
 
 @keyframes marquee {
@@ -123,28 +81,27 @@
   to { transform: translateX(-50%); }
 }
 
+.strip:has(:focus-visible) {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.strip:has(:focus-visible) .track { animation: none; }
+
+.strip:has(:focus-visible) .list[aria-hidden="true"],
+.strip:has(:focus-visible) .item[aria-hidden="true"] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .mobileSlide[data-active] { animation: none; }
-  .mobileControls .rotationControl { display: none; }
-  .track {
-    animation: none;
-    width: auto;
+  .strip {
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .list {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .item {
-    max-width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    white-space: normal;
-    text-align: center;
-  }
-  .item::after,
+  .track { animation: none; }
+  .rotationControl,
   .list[aria-hidden="true"],
   .item[aria-hidden="true"] {
-    display: none;
+    display: none !important;
   }
 }
