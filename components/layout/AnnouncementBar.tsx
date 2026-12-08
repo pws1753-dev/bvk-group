@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { X } from "lucide-react";
+import { ChevronRight, Pause, Play, X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import type { Announcement } from "@/lib/wordpress/announcement";
+import type { Announcement, AnnouncementMessage } from "@/lib/wordpress/announcement";
 import styles from "./AnnouncementBar.module.css";
 
 const TONE = {
@@ -13,6 +13,7 @@ const TONE = {
 } as const;
 
 const PIXELS_PER_SECOND = { slow: 38, normal: 60, fast: 95 } as const;
+const MOBILE_INTERVAL = { slow: 9500, normal: 7500, fast: 5500 } as const;
 
 const dismissedKey = "bvk-announcement-dismissed";
 
@@ -24,6 +25,66 @@ const readDismissed = () => {
     return "";
   }
 };
+
+function AnnouncementLink({ message, tabIndex }: { message: AnnouncementMessage; tabIndex?: number }) {
+  if (!message.url) return null;
+  const label = message.label || "Learn more";
+  const className = "font-semibold underline underline-offset-2";
+  return message.url.startsWith("/") ? (
+    <Link href={message.url} tabIndex={tabIndex} className={className}>{label}</Link>
+  ) : (
+    <a href={message.url} target="_blank" rel="noopener noreferrer" tabIndex={tabIndex} className={className}>
+      {label}
+    </a>
+  );
+}
+
+function MobileAnnouncements({ messages, speed }: Pick<Announcement, "messages" | "speed">) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const viewport = useRef<HTMLUListElement>(null);
+  const count = messages.length;
+
+  useEffect(() => {
+    if (paused || count < 2) return;
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = window.setInterval(() => {
+      if (!mobile.matches || reducedMotion.matches || document.hidden) return;
+      if (viewport.current?.contains(document.activeElement)) return;
+      setActive((index) => (index + 1) % count);
+    }, MOBILE_INTERVAL[speed]);
+    return () => window.clearInterval(timer);
+  }, [count, paused, speed]);
+
+  return (
+    <div className={styles.mobile}>
+      <ul ref={viewport} className={styles.mobileViewport} aria-live={paused ? "polite" : "off"}>
+        {messages.map((message, index) => {
+          const current = index === active;
+          return (
+            <li key={`${index}-${message.text}`} className={styles.mobileSlide}
+              data-active={current ? "true" : undefined} aria-hidden={!current} inert={!current}>
+              <span>{message.text}</span>
+              <AnnouncementLink message={message} />
+            </li>
+          );
+        })}
+      </ul>
+      {count > 1 && (
+        <div className={styles.mobileControls}>
+          <button type="button" className={styles.rotationControl} onClick={() => setPaused((value) => !value)}
+            aria-label={paused ? "Play announcements" : "Pause announcements"}>
+            {paused ? <Play size={15} aria-hidden /> : <Pause size={15} aria-hidden />}
+          </button>
+          <button type="button" aria-label="Next announcement" onClick={() => setActive((index) => (index + 1) % count)}>
+            <ChevronRight size={17} aria-hidden />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 /**
  * Slim strip at the very top of every page, edited under Announcement Bar in
@@ -56,11 +117,14 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
     update();
+    const observer = new ResizeObserver(schedule);
+    if (ref.current) observer.observe(ref.current);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      observer.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
       root.style.setProperty("--announce-offset", "0px");
     };
@@ -84,39 +148,23 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
     }
   };
 
-  const linkClass = "font-semibold underline underline-offset-2";
-
   return (
-    <div ref={ref} role="region" aria-label="Announcements" className={`relative z-[60] ${TONE[data.style]}`}>
-      <div className={`${styles.strip} py-2 text-[0.8125rem] font-medium ${data.dismissible ? "pr-10" : ""}`}>
+    <div ref={ref} role="region" aria-label="Announcements" className={`relative z-[60] ${data.dismissible ? styles.dismissible : ""} ${TONE[data.style]}`}>
+      <div className={`${styles.strip} py-2 text-[0.8125rem] font-medium`}>
         <div className={styles.track} style={{ "--dur": `${seconds}s` } as React.CSSProperties}>
           {[false, true].map((copy) => (
             <ul key={String(copy)} className={styles.list} aria-hidden={copy || undefined}>
               {loop.map((m, i) => (
                 <li key={`${i}-${m.text}`} className={styles.item} aria-hidden={copy || i >= data.messages.length || undefined}>
                   <span>{m.text}</span>
-                  {m.url &&
-                    (m.url.startsWith("/") ? (
-                      <Link href={m.url} tabIndex={copy || i >= data.messages.length ? -1 : undefined} className={linkClass}>
-                        {m.label || "Learn more"}
-                      </Link>
-                    ) : (
-                      <a
-                        href={m.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabIndex={copy || i >= data.messages.length ? -1 : undefined}
-                        className={linkClass}
-                      >
-                        {m.label || "Learn more"}
-                      </a>
-                    ))}
+                  <AnnouncementLink message={m} tabIndex={copy || i >= data.messages.length ? -1 : undefined} />
                 </li>
               ))}
             </ul>
           ))}
         </div>
       </div>
+      <MobileAnnouncements key={data.id} messages={data.messages} speed={data.speed} />
       {data.dismissible && (
         <button
           type="button"

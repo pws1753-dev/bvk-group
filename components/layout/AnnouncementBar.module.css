@@ -5,6 +5,75 @@
   white-space: nowrap;
 }
 
+.dismissible .strip {
+  padding-right: 2.5rem;
+}
+
+.mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .strip { display: none; }
+
+  .mobile {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 46px;
+    padding: 6px 8px 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .dismissible .mobile { padding-right: 2.5rem; }
+
+  .mobileViewport {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mobileSlide {
+    grid-area: 1 / 1;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 2px;
+    visibility: hidden;
+    overflow-wrap: anywhere;
+  }
+  .mobileSlide[data-active] {
+    visibility: visible;
+    animation: slide-in 320ms ease-out both;
+  }
+  .mobileSlide a {
+    flex-shrink: 0;
+    max-width: 35%;
+  }
+  .mobileControls {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .mobileControls button {
+    display: grid;
+    width: 26px;
+    height: 30px;
+    place-items: center;
+    border-radius: 4px;
+  }
+
+  @keyframes slide-in {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+}
+
 .track {
   display: flex;
   width: max-content;
@@ -53,6 +122,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mobileSlide[data-active] { animation: none; }
+  .mobileControls .rotationControl { display: none; }
   .track {
     animation: none;
     width: auto;
