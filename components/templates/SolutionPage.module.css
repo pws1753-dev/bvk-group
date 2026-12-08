@@ -52,8 +52,76 @@
 .benefits > div:last-child { border: 0; }
 .benefits p:first-child { font-size: 13px; line-height: 1.3; }
 .benefits p + p { font-size: 10px; color: var(--color-grey-mid); }
-.page .components { padding-bottom: 24px; }
-.components > div > div:first-child { max-width: 880px; }
+.page .components {
+  padding-block: clamp(42px, 5vw, 76px);
+  background: var(--color-surface-raised);
+  scroll-margin-top: 130px;
+}
+.componentHeading {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+.componentHeading h2 { margin-top: 10px; }
+.componentHeading p:last-child {
+  margin: 14px auto 0;
+  max-width: 58ch;
+  color: var(--color-grey);
+  line-height: 1.6;
+}
+.componentSplit, .componentStack {
+  max-width: 1120px;
+  margin: clamp(24px, 3vw, 40px) auto 0;
+}
+.componentSplit {
+  display: grid;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+}
+.componentStack { display: grid; gap: 20px; }
+.componentMedia {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 3 / 2;
+  justify-self: center;
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  background: white;
+}
+.componentMedia img {
+  box-sizing: border-box;
+  padding: clamp(12px, 2vw, 24px);
+  object-fit: contain;
+}
+.componentCards {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.componentCards li {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
+  background: white;
+}
+.componentCards p {
+  margin-top: 7px;
+  color: var(--color-grey);
+  font-size: 14px;
+  line-height: 1.55;
+}
+@media (min-width: 560px) {
+  .componentCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .componentSplit:has(.componentMedia) { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .componentStack .componentCards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .page .productGallery {
   background: var(--color-surface-raised);
   padding-block: clamp(3rem, 5vw, 5rem);
@@ -112,16 +180,6 @@
 @media (max-width: 580px) {
   .productGrid { grid-template-columns: minmax(0, 1fr); }
 }
-.diagram { margin-top: 45px; }
-.diagram > img { display: block; width: 100%; height: auto; margin: -40px 0 -35px; }
-.diagram > .diagramCompact { width: 60%; max-width: 700px; margin: -10px auto -10px; }
-.callouts { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 100px; padding: 0 24px; }
-.callouts > div { position: relative; border-left: 1px solid var(--color-brand); padding-left: 15px; max-width: 235px; }
-.callouts > div::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--color-brand); left: -5px; top: 3px; }
-.callouts > div::after { content: ""; position: absolute; top: 100%; left: -1px; height: 46px; border-left: 1px solid var(--color-brand); }
-.callouts p { color: var(--color-grey); font-size: 12px; line-height: 1.5; margin-top: 7px; }
-.callouts:last-child { padding-left: 100px; }
-.callouts:last-child > div::after { top: auto; bottom: 100%; }
 .page section:has(> img) { padding-block: 55px; margin-top: 25px; }
 .page section:has(> img) h2 { font-size: 42px; max-width: 490px; }
 .page section:has(> img) > img { opacity: 1; }
@@ -162,7 +220,6 @@
   .page :global(.lg\:grid-cols-\[0\.9fr_1\.1fr\]) { gap: 35px; }
   .benefits > div { padding: 5px 10px; gap: 8px; } .benefits span { width: 36px; height: 36px; }
   .applications { grid-template-columns: 1fr; } .applications > div:first-child { max-width: 540px; }
-  .callouts { gap: 40px; } .callouts:last-child { padding-left: 55px; }
 }
 @media (max-width: 900px) {
   .heroLayout { display: flex; flex-direction: column; gap: 20px; min-height: 0; } .heroLayout > div:first-child { padding: 22px 0 0; width: 100%; }
@@ -183,9 +240,6 @@
   .page :global(.text-base) { font-size: 14px; } .page :global(.uppercase) { font-size: 10px; }
   .page :global(.min-h-\[24rem\]), .page :global(.min-h-\[25rem\]) { min-height: 290px; }
   .page .benefits p:first-child { font-size: 11px; }
-  .diagram { margin-top: 25px; display: flex; flex-direction: column; } .diagram > img { order: -1; margin: 0 0 25px; }
-  .diagram > .diagramCompact { width: min(100%, 480px); margin: 0 auto 24px; }
-  .callouts { gap: 20px; grid-template-columns: 1fr; padding: 0 8px; } .callouts > div { max-width: none; } .callouts > div::after { display: none; } .callouts:last-child { padding: 0 8px; margin-top: 20px; }
   .specTable th, .specTable td { padding: 12px 14px; } .specTable { font-size: 12px; }
   .page section:has(> img) { padding-block: 35px; } .page section:has(> img) :global(.shell) { grid-template-columns: 1fr; gap: 25px; } .page section:has(> img) h2 { font-size: 32px; }
   .applicationGrid { gap: 12px; } .applicationGrid :global(.h-36) { height: 135px; }
@@ -219,7 +273,7 @@
 
 .page a[class*="rounded-md"] { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s, background-color .25s, border-color .25s, color .25s; }
 .page a[class*="rounded-md"]:active { transform: scale(.98); }
-.benefits > div, .strength, .applicationGrid article, .callouts > div::before, .tiles > a > span { transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, border-color .35s, background-color .35s, color .35s; }
+.benefits > div, .strength, .applicationGrid article, .tiles > a > span { transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, border-color .35s, background-color .35s, color .35s; }
 .benefits > div > span, .strength > span, .applicationGrid article span:global(.rounded-full) { transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .3s, color .3s, border-color .3s, box-shadow .35s; }
 .applicationGrid article :global(img), .page :global(.min-h-\[24rem\]) :global(img), .page :global(.min-h-\[25rem\]) :global(img) { transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
 .specTable tbody tr { transition: background-color .2s; }
@@ -236,7 +290,6 @@
   .applicationGrid article:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--color-brand-deep) 40%, transparent); box-shadow: 0 24px 40px -24px rgb(0 0 0 / .35); }
   .applicationGrid article:hover :global(img) { transform: scale(1.08); }
   .page :global(.min-h-\[24rem\]):hover :global(img), .page :global(.min-h-\[25rem\]):hover :global(img) { transform: scale(1.04); }
-  .callouts > div:hover::before { transform: scale(1.6); box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-brand) 22%, transparent); }
   .tiles > a:hover > span:last-child { transform: translateX(5px) scale(1.1); background: var(--color-brand-deep); color: #fff; }
   .specTable tbody tr:hover { background: color-mix(in srgb, var(--color-brand-wash) 55%, #fff); }
   .breadcrumb a:hover { color: var(--color-brand-deep); }

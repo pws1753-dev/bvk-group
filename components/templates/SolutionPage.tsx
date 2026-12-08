@@ -200,7 +200,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
       {content.components && (
         <section id="components" className={`section ${styles.components}`}>
           <div className="shell">
-            <div className="mx-auto max-w-3xl text-center">
+            <div className={styles.componentHeading}>
               <p className="text-xs font-semibold uppercase text-brand-deep">
                 {content.components.eyebrow}
               </p>
@@ -210,62 +210,35 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
                   accent={content.components.titleAccent}
                 />
               </h2>
-              <p className="mt-5 text-grey">{content.components.intro}</p>
+              <p>{content.components.intro}</p>
             </div>
 
-            {componentImage?.labels || hasProductGallery ? (
-              <div className="mt-12">
-                {componentImage?.labels && (
-                  <LabelledImage
+            <div className={componentImage?.labels || hasProductGallery ? styles.componentStack : styles.componentSplit}>
+              {componentImage?.labels ? (
+                <LabelledImage
+                  src={componentImage.src}
+                  alt={componentImage.alt}
+                  labels={componentImage.labels}
+                />
+              ) : !hasProductGallery && componentImage ? (
+                <div className={styles.componentMedia}>
+                  <Image
                     src={componentImage.src}
                     alt={componentImage.alt}
-                    labels={componentImage.labels}
+                    fill
+                    sizes="(min-width: 1200px) 480px, (min-width: 1000px) 40vw, (min-width: 540px) 480px, 92vw"
                   />
-                )}
-                <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {content.components.callouts.map((point) => (
-                    <li key={point.title} className="rounded-xl border border-hairline bg-surface p-5">
-                      <h3 className="font-display text-base text-ink">{point.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-grey">{point.text}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <div className={styles.diagram}>
-                <div className={styles.callouts}>
-                  {content.components.callouts
-                    .filter((_, i) => i % 2 === 0)
-                    .map((point) => (
-                      <div key={point.title}>
-                        <h3>{point.title}</h3>
-                        <p>{point.text}</p>
-                      </div>
-                    ))}
                 </div>
-                <Image
-                  src={content.components.image.src}
-                  alt={content.components.image.alt}
-                  width={1536}
-                  height={864}
-                  quality={90}
-                  className={content.components.compactImage ? styles.diagramCompact : undefined}
-                  sizes={content.components.compactImage
-                    ? "(min-width: 1280px) 700px, (min-width: 768px) 60vw, (min-width: 520px) 480px, 92vw"
-                    : "(min-width: 1280px) 1180px, 92vw"}
-                />
-                <div className={styles.callouts}>
-                  {content.components.callouts
-                    .filter((_, i) => i % 2 === 1)
-                    .map((point) => (
-                      <div key={point.title}>
-                        <h3>{point.title}</h3>
-                        <p>{point.text}</p>
-                      </div>
-                    ))}
-                </div>
-              </div>
-            )}
+              ) : null}
+              <ul className={styles.componentCards}>
+                {content.components.callouts.map((point) => (
+                  <li key={point.title}>
+                    <h3>{point.title}</h3>
+                    <p>{point.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       )}

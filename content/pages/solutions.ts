@@ -600,7 +600,6 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
     titleAccent: "application",
     intro: "Every coated electrode begins with the cell duty and an agreed validation plan.",
     image: { src: img.wovenMeshSurface, alt: "Precision woven wire mesh structure" },
-    compactImage: true,
     callouts: [
       { title: "Application Review", text: "Chemistry, geometry, operating conditions and target function are reviewed first." },
       { title: "Substrate Engineering", text: "Material and woven structure are selected around the required mechanical and flow behaviour." },
@@ -682,7 +681,6 @@ export const precisionMeshSolutions: SolutionPageContent = {
       src: "/bvk-assets/precision-mesh/01_precision_mesh_hero_transparent_1920x1080.webp",
       alt: "Roll of precision woven mesh",
     },
-    compactImage: true,
     callouts: [
       {
         title: "Material Selection",
@@ -932,7 +930,6 @@ export const wovenMeshSolutions: SolutionPageContent = {
       src: "/bvk-assets/woven-mesh/woven-curved-sheet.webp",
       alt: "Curved sheet of woven metal mesh showing the interlaced wire structure",
     },
-    compactImage: true,
     callouts: [
       {
         title: "Porosity Control",
@@ -1220,7 +1217,6 @@ export const knittedMeshSolutions: SolutionPageContent = {
       src: "/bvk-assets/knitted-mesh/01_Knitted_Mesh_Filter_Cartridge_Transparent.webp",
       alt: "Illustration: pleated knitted mesh filter cartridge with end caps",
     },
-    compactImage: true,
     callouts: [
       {
         title: "Low-Density Knit",
