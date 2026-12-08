@@ -231,12 +231,22 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
                 </div>
               ) : null}
               <ul className={styles.componentCards}>
-                {content.components.callouts.map((point) => (
-                  <li key={point.title}>
-                    <h3>{point.title}</h3>
-                    <p>{point.text}</p>
-                  </li>
-                ))}
+                {content.components.callouts.map((point) => {
+                  const Icon = point.icon ? getIcon(point.icon) : null;
+                  return (
+                    <li key={point.title}>
+                      <div className={styles.componentCardHeading}>
+                        {Icon && (
+                          <BrandIcon>
+                            <Icon aria-hidden size={17} />
+                          </BrandIcon>
+                        )}
+                        <h3>{point.title}</h3>
+                      </div>
+                      <p>{point.text}</p>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

@@ -100,6 +100,15 @@
   border-radius: 10px;
   background: white;
 }
+.componentCardHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.componentCardHeading > span {
+  width: 2rem;
+  height: 2rem;
+}
 .componentCards p {
   margin-top: 7px;
   color: var(--color-grey);
@@ -111,14 +120,23 @@
 }
 @media (min-width: 1000px) {
   .componentSplit:has(.componentMedia) { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
-  .componentStack .componentCards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .componentStack .componentCards:has(> :nth-child(3):last-child),
+  .componentStack .componentCards:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1120px) {
+  .componentStack:not(:has(figure)) .componentCards:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 @media (min-width: 1280px) {
   .componentStack:has(figure) {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: center;
   }
-  .componentStack:has(figure) .componentCards {
+  .componentStack:has(figure) .componentCards:has(> :nth-child(5)),
+  .componentStack:has(figure) .componentCards:has(> :nth-child(3):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -105,26 +105,32 @@ export const electrolyserSolutions: SolutionPageContent = {
     },
     callouts: [
       {
+        icon: "layers",
         title: "MEA & GDL Components",
         text: "Mesh components for membrane electrode assemblies and gas diffusion layers, reviewed against the stack design.",
       },
       {
+        icon: "spark",
         title: "Electrode Substrates & Catalyst Support",
         text: "Coating-ready woven substrates designed to carry the catalyst layer.",
       },
       {
+        icon: "waves",
         title: "Flow Control",
         text: "Porosity and wire profile tuned to manage gas and liquid movement.",
       },
       {
+        icon: "component",
         title: "Metal Elastic Elements",
         text: "Stack-conformable separators and elastic mesh parts in application-suitable metals.",
       },
       {
+        icon: "bolt",
         title: "Current Collection",
         text: "Conductive metal pathways for current collection and distribution.",
       },
       {
+        icon: "wrench",
         title: "Custom Components",
         text: "Cut, corrugated, flattened, coated or plated to drawing.",
       },
@@ -623,10 +629,10 @@ export const catalystCoatedElectrodes: SolutionPageContent = {
     intro: "Start with the electrode duty, then specify the substrate, coating interface and finished part.",
     image: { src: img.wovenMeshSurface, alt: "Precision woven wire mesh structure" },
     callouts: [
-      { title: "Alkaline cathode", text: "For hydrogen evolution, define the electrolyte, operating duty and how gas leaves the electrode surface." },
-      { title: "Alkaline anode", text: "For oxygen evolution, review the substrate and coating together against the oxidising conditions on the anode side." },
-      { title: "Substrate selection", text: "Nickel is a starting point for many alkaline projects. Confirm the grade, weave, wire diameter and open area against the cell requirements." },
-      { title: "Stack fit", text: "Use the drawing to define the active area, finished profile, edge condition and contact interfaces before sampling." },
+      { icon: "bolt", title: "Alkaline cathode", text: "For hydrogen evolution, define the electrolyte, operating duty and how gas leaves the electrode surface." },
+      { icon: "flask", title: "Alkaline anode", text: "For oxygen evolution, review the substrate and coating together against the oxidising conditions on the anode side." },
+      { icon: "layers", title: "Substrate selection", text: "Nickel is a starting point for many alkaline projects. Confirm the grade, weave, wire diameter and open area against the cell requirements." },
+      { icon: "ruler", title: "Stack fit", text: "Use the drawing to define the active area, finished profile, edge condition and contact interfaces before sampling." },
     ],
   },
   process: {
