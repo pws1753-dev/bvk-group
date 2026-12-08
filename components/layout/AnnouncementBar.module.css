@@ -12,21 +12,16 @@
   white-space: nowrap;
 }
 
-.controls {
-  display: flex;
-  flex: none;
-  padding-inline: 4px;
-}
-
-.controls button {
+.close {
   display: grid;
-  width: 30px;
+  flex: none;
+  width: 36px;
   height: 36px;
   place-items: center;
   border-radius: 4px;
 }
 
-.controls button:hover {
+.close:hover {
   background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
@@ -36,7 +31,7 @@
   animation: marquee var(--dur, 40s) linear infinite;
 }
 
-.track[data-paused] { animation-play-state: paused; }
+.strip:active .track { animation-play-state: paused; }
 
 .list {
   display: flex;
@@ -90,17 +85,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bar:not([data-playback="playing"]) .strip {
+  .strip {
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .bar:not([data-playback="playing"]) .track { animation: none; }
-  .bar:not([data-playback="playing"]) :is(.list, .item)[aria-hidden="true"] {
+  .track { animation: none; }
+  :is(.list, .item)[aria-hidden="true"] {
     display: none;
-  }
-  /* Explicit Play overrides the global reduced-motion animation reset. */
-  .bar[data-playback="playing"] .track {
-    animation-duration: var(--dur, 40s) !important;
-    animation-iteration-count: infinite !important;
   }
 }
