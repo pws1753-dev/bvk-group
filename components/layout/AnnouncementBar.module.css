@@ -40,21 +40,23 @@
   .mobileSlide {
     grid-area: 1 / 1;
     align-self: center;
-    display: flex;
-    align-items: center;
-    gap: 10px;
     min-width: 0;
     padding: 2px;
     visibility: hidden;
     overflow-wrap: anywhere;
+  }
+  /* Keep the utility strip compact despite the site's body-text type rule. */
+  .mobile .mobileViewport .mobileSlide,
+  .mobile .mobileViewport .mobileSlide :is(a, span) {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
   }
   .mobileSlide[data-active] {
     visibility: visible;
     animation: slide-in 320ms ease-out both;
   }
   .mobileSlide a {
-    flex-shrink: 0;
-    max-width: 35%;
+    margin-inline-start: 0.5rem;
   }
   .mobileControls {
     display: flex;

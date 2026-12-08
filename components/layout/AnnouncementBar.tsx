@@ -61,11 +61,11 @@ function MobileAnnouncements({ messages, speed }: Pick<Announcement, "messages" 
     <div className={styles.mobile}>
       <ul ref={viewport} className={styles.mobileViewport} aria-live={paused ? "polite" : "off"}>
         {messages.map((message, index) => {
-          const current = index === active;
+          const current = index === active % count;
           return (
             <li key={`${index}-${message.text}`} className={styles.mobileSlide}
               data-active={current ? "true" : undefined} aria-hidden={!current} inert={!current}>
-              <span>{message.text}</span>
+              <span>{message.text}</span>{" "}
               <AnnouncementLink message={message} />
             </li>
           );
