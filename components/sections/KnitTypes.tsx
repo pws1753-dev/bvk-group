@@ -4,34 +4,19 @@ import { ArrowUpRight } from "lucide-react";
 import ScrollCarousel from "@/components/ui/ScrollCarousel";
 import SectionHeading from "./SectionHeading";
 import { img, productPhotos } from "@/content/assets";
+import { navigation } from "@/content/navigation";
 
-/**
- * The same three mesh product families listed in the Solutions menu.
- */
-const FAMILIES = [
-  {
-    title: "Woven Mesh",
-    href: "/woven-mesh-solutions",
-    image: "/bvk-assets/woven-mesh/woven-roll.webp",
-    description: "A stable, repeatable opening for rated filtration and electrode support.",
-    specs: [["Scope", "Controlled-aperture mesh made to drawing"]],
-  },
-  {
-    title: "Knitted Mesh",
-    href: "/knitted-mesh-solutions",
-    image: productPhotos.knittedDetail,
-    description: "Single, double and multi-end knits for stacks, GDLs and elastic elements.",
-    specs: [["Scope", "Conformable knitted components made to drawing"]],
-  },
-  {
-    title: "Catalytic Mesh",
-    href: "/catalyst-coated-electrodes",
-    image: img.surfaceCoating,
-    description:
-      "Woven metal-mesh electrode substrates with application-specific catalytic coatings.",
-    specs: [["Scope", "Substrate and coating route reviewed together"]],
-  },
-];
+const images: Record<string, string> = {
+  "/woven-mesh-solutions": "/bvk-assets/woven-mesh/woven-roll.webp",
+  "/knitted-mesh-solutions": productPhotos.knittedDetail,
+  "/catalyst-coated-electrodes": img.surfaceCoating,
+  "/electrolyser-solutions": "/bvk-assets/02-electrolyser-solutions.webp",
+  "/fuel-cell-solutions": "/bvk-assets/03-fuel-cell-solutions.webp",
+  "/filter-solutions": "/bvk-assets/filtration/hero.webp",
+};
+
+const solutions = navigation.find((item) => item.key === "solutions");
+const families = [...(solutions?.groups ?? [])].reverse().flatMap((group) => group.links);
 
 export default function KnitTypes() {
   return (
@@ -40,13 +25,13 @@ export default function KnitTypes() {
         <SectionHeading
           tone="light"
           eyebrow="Technology"
-          title="Mesh products made for easy specification"
-          description="Explore woven mesh, knitted mesh and catalytic mesh for filtration, hydrogen stacks, fuel cells and industrial equipment. BVK helps match material, density and finish to your application."
+          title="Explore mesh products and solutions"
+          description="Compare woven, knitted and catalytic mesh, along with components for electrolysers, fuel cells and industrial filtration."
         />
 
         <div className="mt-14">
           <ScrollCarousel label="Mesh products">
-            {FAMILIES.map((family) => (
+            {families.map((family) => (
               <Link
                 key={family.href}
                 href={family.href}
@@ -54,7 +39,7 @@ export default function KnitTypes() {
               >
                 <div className="relative aspect-16/10 w-full overflow-hidden bg-white">
                   <Image
-                    src={family.image}
+                    src={images[family.href] ?? img.wovenMeshSurface}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 80vw"
@@ -62,17 +47,15 @@ export default function KnitTypes() {
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col p-7">
-                  <h3 className="font-display text-lg tracking-tight text-ink">{family.title}</h3>
+                <div className="flex flex-1 flex-col p-5 sm:p-7">
+                  <h3 className="font-display text-lg tracking-tight text-ink">{family.label}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-grey">{family.description}</p>
 
                   <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[0.8125rem]">
-                    {family.specs.map(([term, value]) => (
-                      <div key={term} className="flex gap-4">
-                        <dt className="w-24 shrink-0 font-semibold text-grey-soft">{term}</dt>
-                        <dd className="text-grey">{value}</dd>
-                      </div>
-                    ))}
+                    <div className="flex gap-4">
+                      <dt className="shrink-0 font-semibold text-grey-soft">Scope</dt>
+                      <dd className="text-grey">{family.spec}</dd>
+                    </div>
                   </dl>
 
                   <span className="mt-auto flex items-center gap-2 pt-7 text-[0.8125rem] font-semibold text-brand-deep">

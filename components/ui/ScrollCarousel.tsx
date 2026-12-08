@@ -17,15 +17,19 @@ export default function ScrollCarousel({
   label: string;
 }) {
   const track = useRef<HTMLUListElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
+  const [position, setPosition] = useState({ start: true, end: false, index: 0 });
 
   const update = useCallback(() => {
     const el = track.current;
     if (!el) return;
-    setEdge({
-      start: el.scrollLeft <= 4,
-      end: el.scrollLeft >= el.scrollWidth - el.clientWidth - 4,
-    });
+    const slide = el.firstElementChild as HTMLElement | null;
+    const step = (slide?.offsetWidth ?? 0) + (parseFloat(getComputedStyle(el).columnGap) || 0);
+    const start = el.scrollLeft <= 4;
+    const end = el.scrollLeft >= el.scrollWidth - el.clientWidth - 4;
+    const index = start ? 0 : end ? el.children.length - 1 : Math.round(el.scrollLeft / Math.max(step, 1));
+    setPosition((previous) => previous.start === start && previous.end === end && previous.index === index
+      ? previous
+      : { start, end, index });
   }, []);
 
   useEffect(() => {
@@ -56,37 +60,42 @@ export default function ScrollCarousel({
   const slides = Children.toArray(children);
 
   const button =
-    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-surface text-brand-deep shadow-[0_8px_24px_-8px_rgb(0_0_0/0.35)] transition hover:border-brand hover:bg-brand hover:text-white disabled:pointer-events-none disabled:opacity-0 sm:flex";
+    "flex size-10 items-center justify-center rounded-full border border-hairline bg-surface text-brand-deep transition hover:border-brand hover:bg-brand hover:text-white disabled:opacity-35";
 
   return (
     <div
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      className="relative [--slide:82%] sm:[--slide:48%] lg:[--slide:32%]"
+      className="relative [--slide:86%] sm:[--slide:48%] lg:[--slide:32%]"
     >
-      <button
-        type="button"
-        aria-label="Previous"
-        onClick={() => move(-1)}
-        disabled={edge.start}
-        className={`${button} left-2 lg:left-4`}
-      >
-        <ChevronLeft aria-hidden className="h-5 w-5" />
-      </button>
-      <button
-        type="button"
-        aria-label="Next"
-        onClick={() => move(1)}
-        disabled={edge.end}
-        className={`${button} right-2 lg:right-4`}
-      >
-        <ChevronRight aria-hidden className="h-5 w-5" />
-      </button>
+      <div className="mb-2 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          aria-label="Previous product"
+          onClick={() => move(-1)}
+          disabled={position.start}
+          className={button}
+        >
+          <ChevronLeft aria-hidden className="h-5 w-5" />
+        </button>
+        <span className="min-w-14 text-center tabular-nums text-grey">
+          {Math.min(position.index + 1, slides.length)} / {slides.length}
+        </span>
+        <button
+          type="button"
+          aria-label="Next product"
+          onClick={() => move(1)}
+          disabled={position.end}
+          className={button}
+        >
+          <ChevronRight aria-hidden className="h-5 w-5" />
+        </button>
+      </div>
 
       <ul
         ref={track}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((slide, index) => (
           <li

@@ -15,12 +15,12 @@ const TONE = {
 const PIXELS_PER_SECOND = { slow: 38, normal: 60, fast: 95 } as const;
 const MOBILE_INTERVAL = { slow: 9500, normal: 7500, fast: 5500 } as const;
 
-const dismissedKey = "bvk-announcement-dismissed";
+const dismissedKey = "bvk-announcement-dismissed-session";
 
 const noSubscription = () => () => {};
 const readDismissed = () => {
   try {
-    return window.localStorage.getItem(dismissedKey) ?? "";
+    return window.sessionStorage.getItem(dismissedKey) ?? "";
   } catch {
     return "";
   }
@@ -90,13 +90,12 @@ function MobileAnnouncements({ messages, speed }: Pick<Announcement, "messages" 
  * Slim strip at the very top of every page, edited under Announcement Bar in
  * WordPress. It sits in the normal flow and scrolls away with the page; the
  * fixed header slides up to the top edge as it does (the --announce-offset
- * variable). A visitor can close it, and it stays closed until the messages
- * change.
+ * variable). Closing it dismisses the current messages for this tab session.
  */
 export default function AnnouncementBar({ data }: { data: Announcement }) {
-  const [closedNow, setClosedNow] = useState(false);
+  const [closedId, setClosedId] = useState("");
   const dismissedId = useSyncExternalStore(noSubscription, readDismissed, () => "");
-  const closed = closedNow || (data.dismissible && dismissedId === data.id);
+  const closed = data.dismissible && (closedId === data.id || dismissedId === data.id);
   const ref = useRef<HTMLDivElement>(null);
 
   // Keep the fixed header just under the bar, and flush with the top once the
@@ -140,9 +139,9 @@ export default function AnnouncementBar({ data }: { data: Announcement }) {
   const seconds = Math.max(18, Math.round((chars * repeat * 9 + 600) / PIXELS_PER_SECOND[data.speed]));
 
   const close = () => {
-    setClosedNow(true);
+    setClosedId(data.id);
     try {
-      window.localStorage.setItem(dismissedKey, data.id);
+      window.sessionStorage.setItem(dismissedKey, data.id);
     } catch {
       /* ignore */
     }
